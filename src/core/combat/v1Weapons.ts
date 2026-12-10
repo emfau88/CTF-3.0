@@ -41,6 +41,13 @@ export type V1WeaponDamageResolver = (
   request: V1WeaponDamageRequest,
 ) => readonly GameEvent[];
 
+/** Flight speed of the straight projectile weapons in px/s. */
+export const DIRECT_PROJECTILE_SPEEDS = {
+  pulse: 836,
+  disc: 620,
+  shard: 560,
+} as const;
+
 export function fireV1Weapons(
   world: WorldState,
   actor: ActorState,
@@ -341,7 +348,7 @@ function fireArenaProjectile(
     "attack",
   );
   const radius = weaponId === "disc" ? 14 : weaponId === "pulse" ? 6 : 5;
-  const speed = weaponId === "pulse" ? 836 : weaponId === "disc" ? 620 : 560;
+  const speed = DIRECT_PROJECTILE_SPEEDS[weaponId];
   const offset = actor.radius + radius + 3;
   const homingTarget = weaponId === "shard"
     ? selectShardTarget(world, actor, direction, definition.range)

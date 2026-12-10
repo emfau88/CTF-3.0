@@ -6,7 +6,11 @@ import {
   type BotCombatConfig,
 } from "./BotCombatConfig";
 import type { ArenaWeaponId } from "../weapons";
-import { deterministicSignedUnit } from "./botDeterministicRandom";
+import { DIRECT_PROJECTILE_SPEEDS } from "../combat";
+import {
+  deterministicSignedUnit,
+  deterministicUnit,
+} from "./botDeterministicRandom";
 import {
   assessCombatOpportunity,
   BOT_WEAPON_READY_SCORE_BONUS,
@@ -26,6 +30,14 @@ export { distanceBetween, hasLineOfSight } from "./BotCombatOpportunity";
 
 /** v2: a held weapon is replaced early only by a clearly better one. */
 export const BOT_WEAPON_SWITCH_SCORE_MARGIN = .08;
+/** v2: sight lost for longer than this costs reaction time again. */
+export const BOT_REACQUIRE_AFTER_MS = 400;
+/** v2: sideways target speed at which the aim error reaches its maximum. */
+const AIM_ERROR_FULL_LATERAL_SPEED = 228;
+/** v2: distance at which the aim error reaches its maximum. */
+const AIM_ERROR_FULL_DISTANCE = 600;
+/** v2: longest lead the bot computes for pulse and disc. */
+const DIRECT_MAX_LEAD_SECONDS = .8;
 
 export class TdmBotCombatController {
   private targetReactionRemainingMs = 0;
@@ -38,6 +50,8 @@ export class TdmBotCombatController {
   private activeWeaponId: BotWeaponId | null = null;
   private activeWeaponHeldMs = 0;
   private activeWeaponLifeKey: string | null = null;
+  private lineOfSightLostMs = 0;
+  private directShotSequence = 0;
 
   constructor(
     private readonly config: BotCombatConfig = V2_BOT_COMBAT_CONFIG,
@@ -76,6 +90,9 @@ export class TdmBotCombatController {
     }
 
     this.updateReactionTarget(target, deltaMs);
+    if (this.difficulty.fairness) {
+      this.updateReacquireReaction(lineOfSight, deltaMs, this.difficulty.fairness);
+    }
     if (lineOfSight) this.updateRailTarget(target, deltaMs);
     else this.resetRailTarget();
     if (this.targetReactionRemainingMs > 0) return null;
@@ -92,10 +109,14 @@ export class TdmBotCombatController {
     if (weaponId === "rocket") {
       this.rocketDecisionCooldownMs = this.config.rocketDecisionCooldownMs;
     }
+    const fairness = this.difficulty.fairness;
     const direction = weaponId === "rail"
       ? this.createRailAim(actor, target, directAim, distance)
       : weaponId === "rocket"
       ? this.createRocketAim(actor, target, snapshot)
+      : fairness &&
+          (weaponId === "pulse" || weaponId === "disc" || weaponId === "shard")
+      ? this.createDirectAim(actor, target, weaponId, fairness)
       : directAim;
     return {
       action: "fireWeapon",
@@ -103,7 +124,12 @@ export class TdmBotCombatController {
       actorId: actor.id,
       direction,
       payload: weaponId === "grenade"
-        ? { weaponId, targetPosition: { ...target.position } }
+        ? {
+          weaponId,
+          targetPosition: fairness
+            ? this.scatterGrenadeTarget(actor, target, fairness)
+            : { ...target.position },
+        }
         : { weaponId },
     };
   }
@@ -117,6 +143,86 @@ export class TdmBotCombatController {
     this.activeWeaponId = null;
     this.activeWeaponHeldMs = 0;
     this.activeWeaponLifeKey = null;
+    this.lineOfSightLostMs = 0;
+    this.directShotSequence = 0;
+  }
+
+  /**
+   * v2: the target memory keeps a bot locked on for 1.25 s after losing
+   * sight. When sight returns after more than 400 ms, part of the reaction
+   * time applies again instead of an instant shot.
+   */
+  private updateReacquireReaction(
+    lineOfSight: boolean,
+    deltaMs: number,
+    fairness: BotFairnessTuning,
+  ): void {
+    if (!lineOfSight) {
+      this.lineOfSightLostMs += Math.max(0, deltaMs);
+      return;
+    }
+    if (this.lineOfSightLostMs > BOT_REACQUIRE_AFTER_MS) {
+      this.targetReactionRemainingMs = Math.max(
+        this.targetReactionRemainingMs,
+        this.difficulty.reactionMs * fairness.reacquireReactionShare,
+      );
+    }
+    this.lineOfSightLostMs = 0;
+  }
+
+  /**
+   * v2 aim for pulse, shard and disc: partial lead (pulse and disc only) and
+   * an error that grows with the target's sideways speed and distance.
+   */
+  private createDirectAim(
+    actor: Readonly<ActorState>,
+    target: Readonly<ActorState>,
+    weaponId: "pulse" | "disc" | "shard",
+    fairness: BotFairnessTuning,
+  ): WorldPosition {
+    const sequence = this.directShotSequence++;
+    const leadSeconds = weaponId === "shard"
+      ? 0
+      : interceptTimeSeconds(
+        actor.position,
+        target.position,
+        target.velocity,
+        DIRECT_PROJECTILE_SPEEDS[weaponId],
+        DIRECT_MAX_LEAD_SECONDS,
+      ) * fairness.directLeadFactor;
+    const aimPoint = {
+      x: target.position.x + target.velocity.x * leadSeconds,
+      y: target.position.y + target.velocity.y * leadSeconds,
+    };
+    const aim = directionBetween(actor.position, aimPoint);
+    const toTarget = directionBetween(actor.position, target.position);
+    const lateralSpeed = Math.abs(
+      target.velocity.x * toTarget.y - target.velocity.y * toTarget.x,
+    );
+    const distance = distanceBetween(actor.position, target.position);
+    const amplitude = fairness.directAimErrorRad *
+      (.4 + .6 * clamp01(lateralSpeed / AIM_ERROR_FULL_LATERAL_SPEED)) *
+      (.6 + .4 * clamp01(distance / AIM_ERROR_FULL_DISTANCE));
+    const sample = deterministicSignedUnit(
+      `${actor.id}:${actor.lifeId}:${target.id}:${target.lifeId}:${sequence}:direct`,
+    );
+    return rotateDirection(aim, sample * amplitude);
+  }
+
+  /** v2: a lobbed grenade lands somewhere within grenadeScatterPx of the target. */
+  private scatterGrenadeTarget(
+    actor: Readonly<ActorState>,
+    target: Readonly<ActorState>,
+    fairness: BotFairnessTuning,
+  ): WorldPosition {
+    const sequence = this.directShotSequence++;
+    const key = `${actor.id}:${actor.lifeId}:${target.id}:${target.lifeId}:${sequence}:grenade`;
+    const angle = deterministicUnit(`${key}:angle`) * Math.PI * 2;
+    const radius = fairness.grenadeScatterPx * Math.sqrt(deterministicUnit(`${key}:radius`));
+    return {
+      x: target.position.x + Math.cos(angle) * radius,
+      y: target.position.y + Math.sin(angle) * radius,
+    };
   }
 
   /** v2: the weapon the bot currently holds (null before the first choice). */

@@ -34,6 +34,20 @@ export interface BotFairnessTuning {
   readonly evadeChance: number;
   /** A projectile must have been in flight this long before the bot reacts. */
   readonly evadeReactionMs: number;
+  /**
+   * Maximum aim error of pulse, shard and disc in radians. The actual error
+   * grows with the target's sideways speed and its distance.
+   */
+  readonly directAimErrorRad: number;
+  /** Share of the target's movement that the bot leads with pulse and disc. */
+  readonly directLeadFactor: number;
+  /** Maximum distance a lobbed grenade lands from the aimed point. */
+  readonly grenadeScatterPx: number;
+  /**
+   * After losing sight of a target for more than 400 ms, this share of the
+   * reaction time applies again before the bot fires.
+   */
+  readonly reacquireReactionShare: number;
 }
 
 export interface BotDifficultyProfile {
@@ -179,16 +193,28 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     weaponHoldMinMs: 1_200,
     evadeChance: .15,
     evadeReactionMs: 450,
+    directAimErrorRad: 0.1571, // 9°
+    directLeadFactor: .2,
+    grenadeScatterPx: 70,
+    reacquireReactionShare: 1,
   },
   normal: {
     weaponHoldMinMs: 800,
     evadeChance: .45,
     evadeReactionMs: 300,
+    directAimErrorRad: 0.0873, // 5°
+    directLeadFactor: .6,
+    grenadeScatterPx: 45,
+    reacquireReactionShare: .6,
   },
   strong: {
     weaponHoldMinMs: 500,
     evadeChance: .75,
     evadeReactionMs: 180,
+    directAimErrorRad: 0.0436, // 2.5°
+    directLeadFactor: .9,
+    grenadeScatterPx: 25,
+    reacquireReactionShare: .4,
   },
 };
 
