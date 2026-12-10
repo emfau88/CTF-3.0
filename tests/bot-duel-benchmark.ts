@@ -73,7 +73,12 @@ export interface BotDuelOutcome {
   readonly durationMs: number;
   readonly damageToBot: number;
   readonly damageToProxy: number;
+  /** Bot shots with another weapon than its previous shot less than 500 ms before. */
+  readonly botQuickSwitches: number;
 }
+
+/** Two shots with different weapons closer than this count as interleaving. */
+export const BOT_DUEL_QUICK_SWITCH_MS = 500;
 
 export interface BotDuelCellResult {
   readonly scenarioId: string;
@@ -89,6 +94,7 @@ export interface BotDuelCellResult {
   readonly averageDuelSeconds: number;
   readonly proxyDps: number;
   readonly botDps: number;
+  readonly botQuickSwitchesPerDuel: number;
 }
 
 export interface BotDuelReport {
@@ -121,6 +127,7 @@ export function runBotDuelBenchmark(options: BotDuelOptions = {}): BotDuelReport
       let totalMs = 0;
       let damageToBot = 0;
       let damageToProxy = 0;
+      let botQuickSwitches = 0;
       for (let index = 0; index < duelsPerCell; index++) {
         const outcome = runBotDuel(map, lane, scenario, profile, 1_000 + index * 7_919);
         if (outcome.winner === "proxy") proxyWins++;
@@ -129,6 +136,7 @@ export function runBotDuelBenchmark(options: BotDuelOptions = {}): BotDuelReport
         totalMs += outcome.durationMs;
         damageToBot += outcome.damageToBot;
         damageToProxy += outcome.damageToProxy;
+        botQuickSwitches += outcome.botQuickSwitches;
       }
       const totalSeconds = totalMs / 1_000;
       cells.push({
@@ -145,6 +153,7 @@ export function runBotDuelBenchmark(options: BotDuelOptions = {}): BotDuelReport
         averageDuelSeconds: Math.round(totalMs / duelsPerCell / 100) / 10,
         proxyDps: Math.round(damageToBot / totalSeconds),
         botDps: Math.round(damageToProxy / totalSeconds),
+        botQuickSwitchesPerDuel: Math.round(botQuickSwitches / duelsPerCell * 10) / 10,
       });
     }
   }
@@ -237,12 +246,26 @@ export function runBotDuel(
   let damageToBot = 0;
   let damageToProxy = 0;
   let timeMs = 0;
+  let botQuickSwitches = 0;
+  let lastBotShot: { readonly weaponId: unknown; readonly timeMs: number } | null = null;
   for (let frame = 1; frame <= BOT_DUEL_MAX_FRAMES; frame++) {
     timeMs = frame * BOT_DUEL_FRAME_MS;
     const botView: WorldSnapshot = scenario.botSeesProjectiles
       ? snapshot
       : { ...snapshot, projectiles: snapshot.projectiles.filter((projectile) => projectile.teamId === "red") };
     const botActions = controller.readActions(botView, BOT_DUEL_FRAME_MS);
+    for (const action of botActions) {
+      if (action.action !== "fireWeapon") continue;
+      const weaponId = (action.payload as { readonly weaponId?: unknown } | undefined)?.weaponId;
+      if (
+        lastBotShot &&
+        lastBotShot.weaponId !== weaponId &&
+        timeMs - lastBotShot.timeMs < BOT_DUEL_QUICK_SWITCH_MS
+      ) {
+        botQuickSwitches++;
+      }
+      lastBotShot = { weaponId, timeMs };
+    }
     const proxyNow = findActor(snapshot.actors, "blue-player");
     const botNow = findActor(snapshot.actors, "red-player");
     const dx = botNow.position.x - proxyNow.position.x;
@@ -311,10 +334,11 @@ export function runBotDuel(
         durationMs: timeMs,
         damageToBot,
         damageToProxy,
+        botQuickSwitches,
       };
     }
   }
-  return { winner: "timeout", durationMs: timeMs, damageToBot, damageToProxy };
+  return { winner: "timeout", durationMs: timeMs, damageToBot, damageToProxy, botQuickSwitches };
 }
 
 export function formatBotDuelMarkdown(
@@ -350,11 +374,13 @@ export function formatBotDuelMarkdown(
     "",
     "## Details",
     "",
-    "| Szenario | Stufe | Proxy-Sieg | Bot-Sieg | Zeitlimit | Ø Duell | Proxy-DPS | Bot-DPS |",
-    "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "Schnelle Wechsel: Bot-Schüsse mit einer anderen Waffe als der vorige Schuss, weniger als 500 ms danach (Interleaving), Mittel je Duell.",
+    "",
+    "| Szenario | Stufe | Proxy-Sieg | Bot-Sieg | Zeitlimit | Ø Duell | Proxy-DPS | Bot-DPS | Schnelle Wechsel |",
+    "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   );
   for (const cell of report.cells) {
-    lines.push(`| ${cell.scenarioId} | ${cell.difficulty} | ${cell.proxyWinPct} % | ${cell.botWinPct} % | ${cell.timeoutPct} % | ${cell.averageDuelSeconds} s | ${cell.proxyDps} | ${cell.botDps} |`);
+    lines.push(`| ${cell.scenarioId} | ${cell.difficulty} | ${cell.proxyWinPct} % | ${cell.botWinPct} % | ${cell.timeoutPct} % | ${cell.averageDuelSeconds} s | ${cell.proxyDps} | ${cell.botDps} | ${cell.botQuickSwitchesPerDuel} |`);
   }
   return `${lines.join("\n")}\n`;
 }

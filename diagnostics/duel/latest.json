@@ -1,13 +1,14 @@
 {
-  "runId": "2026-12-10T17-51-28-441Z",
-  "timestamp": "2026-12-10T17:51:28.441Z",
+  "runId": "2026-12-10T18-25-39-276Z",
+  "timestamp": "2026-12-10T18:25:39.276Z",
   "git": {
-    "commit": "9794575fa6241f47845fb85352316564789e8d1c",
-    "branch": "gameplay/m1-duel-benchmark",
+    "commit": "be0b02ab4de1f21502bb2a462a2a2485ed64a51e",
+    "branch": "gameplay/m1-bot-weapon-hold",
     "dirty": true
   },
   "elapsedSeconds": 16.8,
   "mapId": "helix-canopy-v2",
+  "botRules": "legacy",
   "frameMs": 16,
   "duelsPerCell": 40,
   "lanes": {
@@ -46,7 +47,8 @@
       "timeoutPct": 8,
       "averageDuelSeconds": 7,
       "proxyDps": 14,
-      "botDps": 5
+      "botDps": 5,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-pulse-300",
@@ -61,7 +63,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 6.1,
       "proxyDps": 16,
-      "botDps": 5
+      "botDps": 5,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-pulse-300",
@@ -76,7 +79,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 6.1,
       "proxyDps": 16,
-      "botDps": 5
+      "botDps": 5,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-pulse-300-no-evasion",
@@ -91,7 +95,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 5.1,
       "proxyDps": 20,
-      "botDps": 4
+      "botDps": 4,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-pulse-300-no-evasion",
@@ -106,7 +111,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 4.6,
       "proxyDps": 22,
-      "botDps": 5
+      "botDps": 5,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-pulse-300-no-evasion",
@@ -121,7 +127,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 4.6,
       "proxyDps": 22,
-      "botDps": 4
+      "botDps": 4,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "average-pulse-300",
@@ -136,7 +143,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 5.7,
       "proxyDps": 15,
-      "botDps": 14
+      "botDps": 14,
+      "botQuickSwitchesPerDuel": 0.9
     },
     {
       "scenarioId": "average-pulse-300",
@@ -151,7 +159,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 5.9,
       "proxyDps": 14,
-      "botDps": 14
+      "botDps": 14,
+      "botQuickSwitchesPerDuel": 0.9
     },
     {
       "scenarioId": "average-pulse-300",
@@ -166,7 +175,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 5.6,
       "proxyDps": 15,
-      "botDps": 15
+      "botDps": 15,
+      "botQuickSwitchesPerDuel": 0.9
     },
     {
       "scenarioId": "average-pulse-300-no-evasion",
@@ -181,7 +191,8 @@
       "timeoutPct": 5,
       "averageDuelSeconds": 6.3,
       "proxyDps": 14,
-      "botDps": 11
+      "botDps": 11,
+      "botQuickSwitchesPerDuel": 0.8
     },
     {
       "scenarioId": "average-pulse-300-no-evasion",
@@ -196,7 +207,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 5.7,
       "proxyDps": 16,
-      "botDps": 13
+      "botDps": 13,
+      "botQuickSwitchesPerDuel": 1
     },
     {
       "scenarioId": "average-pulse-300-no-evasion",
@@ -211,7 +223,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 5.7,
       "proxyDps": 15,
-      "botDps": 13
+      "botDps": 13,
+      "botQuickSwitchesPerDuel": 1
     },
     {
       "scenarioId": "average-pulse-160",
@@ -226,7 +239,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 2.2,
       "proxyDps": 42,
-      "botDps": 40
+      "botDps": 40,
+      "botQuickSwitchesPerDuel": 1.5
     },
     {
       "scenarioId": "average-pulse-160",
@@ -241,7 +255,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 2.1,
       "proxyDps": 42,
-      "botDps": 44
+      "botDps": 44,
+      "botQuickSwitchesPerDuel": 1.5
     },
     {
       "scenarioId": "average-pulse-160",
@@ -256,7 +271,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 2,
       "proxyDps": 41,
-      "botDps": 47
+      "botDps": 47,
+      "botQuickSwitchesPerDuel": 1.4
     },
     {
       "scenarioId": "good-shard-300",
@@ -271,7 +287,8 @@
       "timeoutPct": 5,
       "averageDuelSeconds": 6.1,
       "proxyDps": 15,
-      "botDps": 13
+      "botDps": 13,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-shard-300",
@@ -286,7 +303,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 5.6,
       "proxyDps": 16,
-      "botDps": 15
+      "botDps": 15,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "good-shard-300",
@@ -301,7 +319,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 5.5,
       "proxyDps": 16,
-      "botDps": 16
+      "botDps": 16,
+      "botQuickSwitchesPerDuel": 0
     },
     {
       "scenarioId": "average-shard-300",
@@ -316,7 +335,8 @@
       "timeoutPct": 5,
       "averageDuelSeconds": 5.3,
       "proxyDps": 18,
-      "botDps": 15
+      "botDps": 15,
+      "botQuickSwitchesPerDuel": 1.1
     },
     {
       "scenarioId": "average-shard-300",
@@ -331,7 +351,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 4.5,
       "proxyDps": 22,
-      "botDps": 17
+      "botDps": 17,
+      "botQuickSwitchesPerDuel": 1
     },
     {
       "scenarioId": "average-shard-300",
@@ -346,7 +367,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 4.5,
       "proxyDps": 21,
-      "botDps": 17
+      "botDps": 17,
+      "botQuickSwitchesPerDuel": 1
     },
     {
       "scenarioId": "average-pulse-shard-300",
@@ -361,7 +383,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 4.5,
       "proxyDps": 13,
-      "botDps": 20
+      "botDps": 20,
+      "botQuickSwitchesPerDuel": 22.5
     },
     {
       "scenarioId": "average-pulse-shard-300",
@@ -376,7 +399,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 4.9,
       "proxyDps": 11,
-      "botDps": 19
+      "botDps": 19,
+      "botQuickSwitchesPerDuel": 24.8
     },
     {
       "scenarioId": "average-pulse-shard-300",
@@ -391,7 +415,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 4.6,
       "proxyDps": 12,
-      "botDps": 20
+      "botDps": 20,
+      "botQuickSwitchesPerDuel": 24.3
     },
     {
       "scenarioId": "good-pulse-shard-300",
@@ -406,7 +431,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 5.1,
       "proxyDps": 14,
-      "botDps": 18
+      "botDps": 18,
+      "botQuickSwitchesPerDuel": 30.1
     },
     {
       "scenarioId": "good-pulse-shard-300",
@@ -421,7 +447,8 @@
       "timeoutPct": 0,
       "averageDuelSeconds": 4.8,
       "proxyDps": 15,
-      "botDps": 20
+      "botDps": 20,
+      "botQuickSwitchesPerDuel": 31
     },
     {
       "scenarioId": "good-pulse-shard-300",
@@ -436,7 +463,8 @@
       "timeoutPct": 3,
       "averageDuelSeconds": 4.9,
       "proxyDps": 14,
-      "botDps": 20
+      "botDps": 20,
+      "botQuickSwitchesPerDuel": 32.3
     }
   ]
 }
