@@ -32,6 +32,7 @@ export {
   type V1WeaponConfig,
 } from "./V1WeaponConfig";
 export {
+  DIRECT_PROJECTILE_SPEEDS,
   fireV1Weapons,
   type V1WeaponDamageRequest,
   type V1WeaponDamageResolver,

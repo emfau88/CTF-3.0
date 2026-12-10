@@ -229,3 +229,129 @@ test("v2 dodge chance matches the profile over many projectiles", () => {
     assert.ok(Math.abs(share - fairness.evadeChance) < .08, `${id}: ${share} vs ${fairness.evadeChance}`);
   }
 });
+
+function angleBetween(a: { x: number; y: number }, b: { x: number; y: number }): number {
+  return Math.abs(Math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y));
+}
+
+/** Aim errors of the first shots against a target strafing sideways. */
+function directAimErrors(profile: BotDifficultyProfile, lateralSpeed: number): number[] {
+  const { world, bot, target } = createDuelWorld(400);
+  world.map = { ...world.map!, weaponRoster: ["pulse"] };
+  bot.weapons.shardAmmo = 0;
+  target.velocity = { x: 0, y: lateralSpeed };
+  const combat = new TdmBotCombatController(undefined, profile);
+  const errors: number[] = [];
+  for (let timeMs = FRAME_MS; timeMs <= 6_000 && errors.length < 30; timeMs += FRAME_MS) {
+    setWeaponCooldown(bot.weapons, "pulse", Math.max(0, weaponCooldown(bot.weapons, "pulse") - FRAME_MS));
+    world.timeMs = timeMs;
+    const action = combat.readAction(bot, target, createWorldSnapshot(world), FRAME_MS);
+    if (!action?.direction) continue;
+    errors.push(angleBetween(action.direction, { x: 1, y: 0 }));
+    setWeaponCooldown(bot.weapons, "pulse", ARENA_WEAPON_CATALOG.pulse.cooldownMs);
+  }
+  return errors;
+}
+
+test("v2 direct aim errs more on easier difficulties and against strafing targets", () => {
+  const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+  // Standing target: no lead, the error alone decides.
+  const casual = mean(directAimErrors(BOT_DIFFICULTY_PROFILES_V2.casual, 0));
+  const strong = mean(directAimErrors(BOT_DIFFICULTY_PROFILES_V2.strong, 0));
+  assert.ok(casual > strong * 2, `casual ${casual} vs strong ${strong}`);
+  for (const id of ["casual", "normal", "strong"] as const) {
+    const fairness = BOT_DIFFICULTY_PROFILES_V2[id].fairness!;
+    const still = directAimErrors(BOT_DIFFICULTY_PROFILES_V2[id], 0);
+    // Never beyond the profile maximum.
+    assert.ok(Math.max(...still) <= fairness.directAimErrorRad + 1e-9, id);
+  }
+  // Legacy aims exactly at a standing target.
+  assert.ok(directAimErrors(BOT_DIFFICULTY_PROFILES.normal, 0).every((error) => error < 1e-9));
+});
+
+test("v2 leads strafing targets only partly, by difficulty", () => {
+  // Aim angle above the line of sight = lead; mean over many shots removes the noise.
+  const meanLead = (id: "casual" | "strong") => {
+    const { world, bot, target } = createDuelWorld(400);
+    world.map = { ...world.map!, weaponRoster: ["pulse"] };
+    bot.weapons.shardAmmo = 0;
+    target.velocity = { x: 0, y: 228 };
+    const combat = new TdmBotCombatController(undefined, BOT_DIFFICULTY_PROFILES_V2[id]);
+    const leads: number[] = [];
+    for (let timeMs = FRAME_MS; timeMs <= 9_000 && leads.length < 40; timeMs += FRAME_MS) {
+      setWeaponCooldown(bot.weapons, "pulse", Math.max(0, weaponCooldown(bot.weapons, "pulse") - FRAME_MS));
+      world.timeMs = timeMs;
+      const action = combat.readAction(bot, target, createWorldSnapshot(world), FRAME_MS);
+      if (!action?.direction) continue;
+      leads.push(Math.atan2(action.direction.y, action.direction.x));
+      setWeaponCooldown(bot.weapons, "pulse", ARENA_WEAPON_CATALOG.pulse.cooldownMs);
+    }
+    return leads.reduce((sum, value) => sum + value, 0) / leads.length;
+  };
+  // Full lead at 400 px with 836 px/s against 228 px/s: about 15.8°.
+  const full = Math.atan2(228 * (400 / Math.sqrt(836 * 836 - 228 * 228)), 400);
+  const casual = meanLead("casual");
+  const strong = meanLead("strong");
+  assert.ok(strong > casual, `strong ${strong} vs casual ${casual}`);
+  assert.ok(strong < full, "strong does not over-lead");
+  assert.ok(casual < full * .5, "casual leads little");
+});
+
+test("v2 grenades scatter around the target within the profile radius", () => {
+  for (const id of ["casual", "strong"] as const) {
+    const { world, bot, target } = createDuelWorld(260);
+    world.map = { ...world.map!, weaponRoster: ["grenade"] };
+    bot.weapons.grenadeAmmo = 40;
+    bot.weapons.pulseAmmo = 0;
+    bot.weapons.shardAmmo = 0;
+    const combat = new TdmBotCombatController(undefined, BOT_DIFFICULTY_PROFILES_V2[id]);
+    const offsets: number[] = [];
+    for (let timeMs = FRAME_MS; timeMs <= 30_000 && offsets.length < 12; timeMs += FRAME_MS) {
+      setWeaponCooldown(bot.weapons, "grenade", Math.max(0, weaponCooldown(bot.weapons, "grenade") - FRAME_MS));
+      world.timeMs = timeMs;
+      const action = combat.readAction(bot, target, createWorldSnapshot(world), FRAME_MS);
+      const payload = action?.payload as { weaponId?: string; targetPosition?: { x: number; y: number } } | undefined;
+      if (payload?.weaponId !== "grenade" || !payload.targetPosition) continue;
+      offsets.push(Math.hypot(payload.targetPosition.x - target.position.x, payload.targetPosition.y - target.position.y));
+      setWeaponCooldown(bot.weapons, "grenade", ARENA_WEAPON_CATALOG.grenade.cooldownMs);
+    }
+    assert.ok(offsets.length >= 3, `${id} throws grenades (${offsets.length})`);
+    const scatter = BOT_DIFFICULTY_PROFILES_V2[id].fairness!.grenadeScatterPx;
+    assert.ok(offsets.every((offset) => offset <= scatter + 1e-9), id);
+    assert.ok(offsets.some((offset) => offset > 1), `${id} does not throw perfectly`);
+  }
+});
+
+/** Delay of the first shot after a wall between bot and target disappears. */
+function reacquireDelayMs(profile: BotDifficultyProfile, hiddenMs: number): number {
+  const { world, bot, target } = createDuelWorld(400);
+  world.map = { ...world.map!, weaponRoster: ["pulse"] };
+  bot.weapons.shardAmmo = 0;
+  const wall = { id: "cover", x: 480, y: 200, width: 40, height: 200 };
+  const combat = new TdmBotCombatController(undefined, profile);
+  // Frame-aligned, so the first visible frame is exactly showAt.
+  const hideAt = FRAME_MS * 64;
+  const showAt = hideAt + Math.round(hiddenMs / FRAME_MS) * FRAME_MS;
+  for (let timeMs = FRAME_MS; timeMs <= showAt + 2_000; timeMs += FRAME_MS) {
+    world.geometry = { ...world.geometry, solids: timeMs >= hideAt && timeMs < showAt ? [wall] : [] };
+    // Keep the weapon ready so only the reaction decides.
+    setWeaponCooldown(bot.weapons, "pulse", 0);
+    world.timeMs = timeMs;
+    const action = combat.readAction(bot, target, createWorldSnapshot(world), FRAME_MS, true);
+    if (action && timeMs >= showAt) return timeMs - showAt;
+  }
+  return Number.POSITIVE_INFINITY;
+}
+
+test("v2 bots need part of their reaction time again after losing sight", () => {
+  // Legacy: the remembered target is fired at in the first visible frame.
+  assert.equal(reacquireDelayMs(BOT_DIFFICULTY_PROFILES.normal, 800), 0);
+  for (const id of ["casual", "normal", "strong"] as const) {
+    const profile = BOT_DIFFICULTY_PROFILES_V2[id];
+    const expected = profile.reactionMs * profile.fairness!.reacquireReactionShare;
+    const delay = reacquireDelayMs(profile, 800);
+    assert.ok(delay >= expected - FRAME_MS && delay <= expected + 2 * FRAME_MS, `${id}: ${delay} vs ${expected}`);
+    // A short break of sight (under 400 ms) costs nothing.
+    assert.equal(reacquireDelayMs(profile, 300), 0, `${id} short break`);
+  }
+});
