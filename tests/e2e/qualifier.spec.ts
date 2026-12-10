@@ -10,6 +10,12 @@ async function openFreshMenu(page: import("@playwright/test").Page): Promise<voi
 }
 
 test("fresh Career starts the guided qualifier in one click and can recover to training", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.addEventListener("v2-match-state", (event) => {
+      (window as unknown as { e2eMatchPhase?: string }).e2eMatchPhase =
+        (event as CustomEvent<{ phase?: string }>).detail?.phase;
+    });
+  });
   await openFreshMenu(page);
 
   await page.locator("#v2-menu-league").click();
@@ -25,6 +31,15 @@ test("fresh Career starts the guided qualifier in one click and can recover to t
   await expect(guide).toBeVisible();
   await expect(guide).toContainText("0/5");
   await expect(page.locator("#game canvas")).toBeVisible({ timeout: 15_000 });
+  // Only the player can finish the steps, and only once the start countdown
+  // is over. Loading the map plus the countdown can take longer than the
+  // default timeout on CI, so wait for the running match first.
+  await expect.poll(
+    async () => page.evaluate(() =>
+      (window as unknown as { e2eMatchPhase?: string }).e2eMatchPhase ?? ""
+    ),
+    { timeout: 30_000 },
+  ).toBe("running");
   // Hold W until the guide confirms the step, as a player would.
   await page.keyboard.down("KeyW");
   await expect(guide.locator("h2")).toHaveText("Aim");
