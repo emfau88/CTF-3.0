@@ -1,43 +1,44 @@
 # Premium-Map Bot-Audit
 
-- Lauf: 2026-12-10T17-52-05-356Z
-- Zeitpunkt: 2026-12-10T17:52:05.356Z
-- Git: 9794575fa6241f47845fb85352316564789e8d1c (dirty)
+- Lauf: 2026-12-10T18-49-40-136Z
+- Zeitpunkt: 2026-12-10T18:49:40.136Z
+- Git: 076e29bd64ba9b5e7fd7c07ebb095a9090c6e330 (dirty)
 - Matrix: 3 Maps x 3 Modi x 3 Teamgroessen x 10 Laeufe
 - Teamgroessen: 1v1, 2v2, 4v4
 - Dauer je Lauf: 60000 ms bei 34 ms/Frame
+- Bot-Regeln: legacy
 
 ## Aggregierte Ergebnisse
 
-| Map | Modus | Team | Laeufe | Kritisch | Warnungen | Score Avg | Flag-Pickups Avg | Captures Avg | Weg/s | max. Move-Stall | max. stiller Hold | max. waffenloser Hold | blockierte Ziele | Pfadfehler | KI p95 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| helix-canopy-v2 | TDM | 1v1 | 10 | 0 | 0 | 4.2 | 0 | 0 | 125.95 | 68 ms | 2516 ms | 1224 ms | 2.3 % | 0 % | 0.4631 ms |
-| helix-canopy-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.7 | 0 | 0 | 132.12 | 170 ms | 2720 ms | 1224 ms | 1.9 % | 0 % | 0.632 ms |
-| helix-canopy-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.2 | 0 | 0 | 147.28 | 136 ms | 2516 ms | 1156 ms | 10.9 % | 0 % | 1.2073 ms |
-| helix-canopy-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 1.3 | 1.7 | 1.3 | 196.17 | 102 ms | 340 ms | 0 ms | 0 % | 0 % | 0.5122 ms |
-| helix-canopy-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 1.7 | 1.8 | 1.7 | 193.32 | 68 ms | 748 ms | 0 ms | 2.2 % | 0 % | 0.748 ms |
-| helix-canopy-v2 | Classic CTF | 4v4 | 10 | 0 | 4 | 0.5 | 1.1 | 0.5 | 188.54 | 272 ms | 816 ms | 0 ms | 1.1 % | 0 % | 1.3493 ms |
-| helix-canopy-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 201.93 | 34 ms | 374 ms | 0 ms | 0 % | 0 % | 0.6181 ms |
-| helix-canopy-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3.8 | 8.2 | 3.8 | 188.91 | 34 ms | 952 ms | 0 ms | 0.1 % | 0 % | 0.8562 ms |
-| helix-canopy-v2 | One Flag | 4v4 | 10 | 0 | 0 | 3.4 | 10.1 | 3.4 | 187.53 | 170 ms | 816 ms | 0 ms | 1.7 % | 0 % | 1.2545 ms |
-| drowned-sun-temple-v2 | TDM | 1v1 | 10 | 0 | 0 | 3 | 0 | 0 | 140.76 | 102 ms | 1904 ms | 1020 ms | 2.6 % | 0 % | 0.4702 ms |
-| drowned-sun-temple-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.9 | 0 | 0 | 158.22 | 204 ms | 3162 ms | 1020 ms | 5.7 % | 0 % | 0.6578 ms |
-| drowned-sun-temple-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.5 | 0 | 0 | 175.49 | 170 ms | 1938 ms | 1394 ms | 11.1 % | 0 % | 1.3027 ms |
-| drowned-sun-temple-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 1.6 | 2.8 | 1.6 | 201.54 | 68 ms | 850 ms | 0 ms | 1.1 % | 0 % | 0.5474 ms |
-| drowned-sun-temple-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 1 | 1.8 | 1 | 200.02 | 136 ms | 1122 ms | 0 ms | 1.6 % | 0 % | 0.8293 ms |
-| drowned-sun-temple-v2 | Classic CTF | 4v4 | 10 | 0 | 5 | 0.2 | 0.7 | 0.2 | 197.31 | 238 ms | 816 ms | 0 ms | 0.7 % | 0 % | 1.3712 ms |
-| drowned-sun-temple-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 204.81 | 34 ms | 374 ms | 0 ms | 0 % | 0 % | 0.5486 ms |
-| drowned-sun-temple-v2 | One Flag | 2v2 | 10 | 0 | 0 | 4.3 | 8.2 | 4.3 | 196.25 | 34 ms | 1020 ms | 0 ms | 0 % | 0 % | 0.9511 ms |
-| drowned-sun-temple-v2 | One Flag | 4v4 | 10 | 0 | 0 | 2.8 | 11.9 | 2.8 | 194.55 | 204 ms | 1224 ms | 0 ms | 3.4 % | 0 % | 1.4518 ms |
-| flow-circuit-v2 | TDM | 1v1 | 10 | 0 | 0 | 2.8 | 0 | 0 | 123.92 | 136 ms | 2754 ms | 1224 ms | 1.1 % | 0 % | 0.5132 ms |
-| flow-circuit-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.2 | 0 | 0 | 145.92 | 34 ms | 2584 ms | 1224 ms | 2.2 % | 0 % | 0.7504 ms |
-| flow-circuit-v2 | TDM | 4v4 | 10 | 0 | 0 | 17.2 | 0 | 0 | 166.58 | 170 ms | 2924 ms | 1088 ms | 5.7 % | 0 % | 1.5269 ms |
-| flow-circuit-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 0.5 | 1.9 | 0.5 | 202.69 | 34 ms | 612 ms | 0 ms | 0.3 % | 0 % | 0.8298 ms |
-| flow-circuit-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 0.7 | 1.2 | 0.7 | 197.11 | 238 ms | 986 ms | 0 ms | 1.7 % | 0 % | 1.0583 ms |
-| flow-circuit-v2 | Classic CTF | 4v4 | 10 | 0 | 8 | 0 | 0.2 | 0 | 196.07 | 170 ms | 816 ms | 0 ms | 0.4 % | 0 % | 1.7904 ms |
-| flow-circuit-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 206.33 | 34 ms | 646 ms | 0 ms | 0 % | 0 % | 0.833 ms |
-| flow-circuit-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3 | 9.6 | 3 | 195.93 | 102 ms | 1462 ms | 0 ms | 0 % | 0 % | 1.0461 ms |
-| flow-circuit-v2 | One Flag | 4v4 | 10 | 0 | 0 | 2.4 | 10.8 | 2.4 | 194.71 | 170 ms | 1190 ms | 0 ms | 1 % | 0 % | 1.6567 ms |
+| Map | Modus | Team | Laeufe | Kritisch | Warnungen | Score Avg | Flag-Pickups Avg | Captures Avg | Weg/s | max. Move-Stall | max. stiller Hold | max. waffenloser Hold | blockierte Ziele | Pfadfehler | Sturz-Tode | KI p95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| helix-canopy-v2 | TDM | 1v1 | 10 | 0 | 0 | 4.2 | 0 | 0 | 125.95 | 68 ms | 2516 ms | 1224 ms | 2.3 % | 0 % | 0 | 0.4795 ms |
+| helix-canopy-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.7 | 0 | 0 | 132.12 | 170 ms | 2720 ms | 1224 ms | 1.9 % | 0 % | 0 | 0.64 ms |
+| helix-canopy-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.2 | 0 | 0 | 147.28 | 136 ms | 2516 ms | 1156 ms | 10.9 % | 0 % | 0 | 1.2797 ms |
+| helix-canopy-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 1.3 | 1.7 | 1.3 | 196.17 | 102 ms | 340 ms | 0 ms | 0 % | 0 % | 0 | 0.5749 ms |
+| helix-canopy-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 1.7 | 1.8 | 1.7 | 193.32 | 68 ms | 748 ms | 0 ms | 2.2 % | 0 % | 0 | 0.8614 ms |
+| helix-canopy-v2 | Classic CTF | 4v4 | 10 | 0 | 4 | 0.5 | 1.1 | 0.5 | 188.54 | 272 ms | 816 ms | 0 ms | 1.1 % | 0 % | 0 | 1.415 ms |
+| helix-canopy-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 201.93 | 34 ms | 374 ms | 0 ms | 0 % | 0 % | 0 | 0.6406 ms |
+| helix-canopy-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3.8 | 8.2 | 3.8 | 188.91 | 34 ms | 952 ms | 0 ms | 0.1 % | 0 % | 0 | 0.9311 ms |
+| helix-canopy-v2 | One Flag | 4v4 | 10 | 0 | 0 | 3.4 | 10.1 | 3.4 | 187.53 | 170 ms | 816 ms | 0 ms | 1.7 % | 0 % | 0 | 1.3222 ms |
+| drowned-sun-temple-v2 | TDM | 1v1 | 10 | 0 | 0 | 3 | 0 | 0 | 140.76 | 102 ms | 1904 ms | 1020 ms | 2.6 % | 0 % | 3 | 0.509 ms |
+| drowned-sun-temple-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.9 | 0 | 0 | 158.22 | 204 ms | 3162 ms | 1020 ms | 5.7 % | 0 % | 6 | 0.6769 ms |
+| drowned-sun-temple-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.5 | 0 | 0 | 175.49 | 170 ms | 1938 ms | 1394 ms | 11.1 % | 0 % | 4 | 1.3299 ms |
+| drowned-sun-temple-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 1.6 | 2.8 | 1.6 | 201.54 | 68 ms | 850 ms | 0 ms | 1.1 % | 0 % | 0 | 0.5406 ms |
+| drowned-sun-temple-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 1 | 1.8 | 1 | 200.02 | 136 ms | 1122 ms | 0 ms | 1.6 % | 0 % | 0 | 0.8903 ms |
+| drowned-sun-temple-v2 | Classic CTF | 4v4 | 10 | 0 | 5 | 0.2 | 0.7 | 0.2 | 197.31 | 238 ms | 816 ms | 0 ms | 0.7 % | 0 % | 3 | 1.5073 ms |
+| drowned-sun-temple-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 204.81 | 34 ms | 374 ms | 0 ms | 0 % | 0 % | 0 | 0.5553 ms |
+| drowned-sun-temple-v2 | One Flag | 2v2 | 10 | 0 | 0 | 4.3 | 8.2 | 4.3 | 196.25 | 34 ms | 1020 ms | 0 ms | 0 % | 0 % | 0 | 0.9333 ms |
+| drowned-sun-temple-v2 | One Flag | 4v4 | 10 | 0 | 0 | 2.8 | 11.9 | 2.8 | 194.55 | 204 ms | 1224 ms | 0 ms | 3.4 % | 0 % | 1 | 1.4648 ms |
+| flow-circuit-v2 | TDM | 1v1 | 10 | 0 | 0 | 2.8 | 0 | 0 | 123.92 | 136 ms | 2754 ms | 1224 ms | 1.1 % | 0 % | 0 | 0.5272 ms |
+| flow-circuit-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.2 | 0 | 0 | 145.92 | 34 ms | 2584 ms | 1224 ms | 2.2 % | 0 % | 0 | 0.8198 ms |
+| flow-circuit-v2 | TDM | 4v4 | 10 | 0 | 0 | 17.2 | 0 | 0 | 166.58 | 170 ms | 2924 ms | 1088 ms | 5.7 % | 0 % | 0 | 1.6009 ms |
+| flow-circuit-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 0.5 | 1.9 | 0.5 | 202.69 | 34 ms | 612 ms | 0 ms | 0.3 % | 0 % | 0 | 0.7953 ms |
+| flow-circuit-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 0.7 | 1.2 | 0.7 | 197.11 | 238 ms | 986 ms | 0 ms | 1.7 % | 0 % | 2 | 1.105 ms |
+| flow-circuit-v2 | Classic CTF | 4v4 | 10 | 0 | 8 | 0 | 0.2 | 0 | 196.07 | 170 ms | 816 ms | 0 ms | 0.4 % | 0 % | 0 | 1.9229 ms |
+| flow-circuit-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 206.33 | 34 ms | 646 ms | 0 ms | 0 % | 0 % | 0 | 0.836 ms |
+| flow-circuit-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3 | 9.6 | 3 | 195.93 | 102 ms | 1462 ms | 0 ms | 0 % | 0 % | 0 | 1.1039 ms |
+| flow-circuit-v2 | One Flag | 4v4 | 10 | 0 | 0 | 2.4 | 10.8 | 2.4 | 194.71 | 170 ms | 1190 ms | 0 ms | 1 % | 0 % | 0 | 1.8128 ms |
 
 ## CTF-Kommandowirkung
 
