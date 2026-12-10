@@ -629,7 +629,10 @@ der Abnahme von M1.
 - 2026-12-10, weitere Owner-Rückmeldungen, offen:
   - Die Helix-Terminals sind als runde Kuppel gezeichnet, aber als Rechteck
     von 124 × 104 px kollidierend (M3, Lesbarkeit).
-  - Waffentasten feuern beim Auswählen (Entscheidung des Owners offen).
+  - Waffentasten feuerten beim Auswählen. Owner-Entscheidung vom selben
+    Tag: Die Buchstabentasten wählen nur noch aus, gefeuert wird nur mit
+    Linksklick. Das ersetzt die Direktfeuer-Kürzel aus der
+    Steuerungs-Korrektur vom 2026-09-04.
   - Pulse und Shard sind optisch zu ähnlich.
   - Perspektive: Grafik schräg von oben, Kollision flach; das erschwert das
     Einschätzen von Schusslinien. Prüfung in M3 mit Overlay und

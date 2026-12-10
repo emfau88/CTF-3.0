@@ -445,7 +445,7 @@ export class PhaserDiagnosticInputAdapter implements InputAdapterPort {
       selectedWeaponId: this.selectedWeaponId,
       roster: this.activeWeaponIds(),
       available: (weaponId) => this.weaponAvailable(weaponId),
-      directTriggers: [
+      selectKeys: [
         {
           weaponId: "rocket",
           held: this.keys.rocket.isDown,

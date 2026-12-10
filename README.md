@@ -214,8 +214,8 @@ shortcuts and the contested Forge Heart at its center.
 Every arena gives each fighter the unlimited **Arc Lash** as a dependable
 standard weapon, then adds at most three contested pickup weapons. The mouse
 wheel cycles through weapons that are currently usable and left click fires
-the selected weapon. The displayed weapon keys remain direct-fire shortcuts
-and also select that weapon for the next click.
+the selected weapon. The displayed weapon keys select that weapon without
+firing it.
 
 | Weapon | In-game art | Combat role |
 | --- | --- | --- |
@@ -247,13 +247,13 @@ them. Arc Lash is always available and never consumes ammunition.
 | Mouse wheel | Select Arc Lash or a collected weapon with ammunition |
 | Left click | Fire the selected weapon |
 | `Space` | Jump |
-| `Q` | Direct-fire and select Rocket when available |
-| `E` | Direct-fire and select Rail when available |
-| `F` | Direct-fire and select Arc Lash |
-| `R` | Direct-fire and select Pulse Repeater when available |
-| `C` | Direct-fire and select Ricochet Disc when available |
-| `G` | Direct-fire and select Lob Grenade when available |
-| `X` | Direct-fire and select Shardcaster when available |
+| `Q` | Select Rocket when available |
+| `E` | Select Rail when available |
+| `F` | Select Arc Lash |
+| `R` | Select Pulse Repeater when available |
+| `C` | Select Ricochet Disc when available |
+| `G` | Select Lob Grenade when available |
+| `X` | Select Shardcaster when available |
 | `Home` | Re-center the manually panned spectator camera |
 | `Shift` + `R` | Restart a finished match |
 | `1` / `2` / `3` | Defend / Follow / Attack squad command |

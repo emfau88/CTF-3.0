@@ -12,7 +12,7 @@ import { createQualifierWorld, QUALIFIER_TDM_CONFIG } from "../src/qualifier";
 import { resolveDesktopWeaponFire } from
   "../src/adapters/phaser/desktopWeaponControls";
 
-function pulseShotTimes(qualifier: boolean, directKey: boolean, deltaMs: number) {
+function pulseShotTimes(qualifier: boolean, deltaMs: number) {
   let remainingAmmo = 0;
   let roster: readonly ArenaWeaponId[] = [];
   const runtime = new GameplayCoreRuntime({
@@ -37,10 +37,8 @@ function pulseShotTimes(qualifier: boolean, directKey: boolean, deltaMs: number)
     const fire = resolveDesktopWeaponFire({
       selectedWeaponId: "pulse", roster,
       available: (id) => id === "pulse" || id === "whip",
-      directTriggers: directKey
-        ? [{ weaponId: "pulse", held: true, wasHeld: frame > 1 }]
-        : [],
-      pointerHeld: !directKey, pointerWasHeld: frame > 1 && !directKey,
+      selectKeys: [],
+      pointerHeld: true, pointerWasHeld: frame > 1,
     });
     const result = runtime.advance({
       sequence: frame, timeMs: frame * deltaMs, deltaMs,
@@ -58,16 +56,12 @@ function pulseShotTimes(qualifier: boolean, directKey: boolean, deltaMs: number)
   return { shotTimes, remainingAmmo };
 }
 
-test("Qualifier and regular Helix use the same Pulse cadence for held mouse and R", () => {
+test("Qualifier and regular Helix use the same Pulse cadence for the held mouse", () => {
   assert.equal(ARENA_WEAPON_CATALOG.pulse.cooldownMs, 160);
   for (const deltaMs of [10, 16, 33]) {
-    const reference = pulseShotTimes(false, false, deltaMs);
+    const reference = pulseShotTimes(false, deltaMs);
     assert.ok(reference.shotTimes.length >= 6);
-    for (const qualifier of [false, true]) {
-      for (const directKey of [false, true]) {
-        assert.deepEqual(pulseShotTimes(qualifier, directKey, deltaMs), reference);
-      }
-    }
+    assert.deepEqual(pulseShotTimes(true, deltaMs), reference);
     for (let index = 1; index < reference.shotTimes.length; index++) {
       const interval = reference.shotTimes[index]! - reference.shotTimes[index - 1]!;
       assert.ok(interval >= 160 && interval < 160 + deltaMs);
