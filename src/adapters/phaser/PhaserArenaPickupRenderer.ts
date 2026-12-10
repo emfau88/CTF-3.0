@@ -5,6 +5,7 @@ import { ensureArenaWeaponTextures } from "./PhaserArenaWeaponTextures";
 
 interface ArenaPickupView {
   readonly container: Phaser.GameObjects.Container;
+  readonly pad: Phaser.GameObjects.Image;
   readonly energy: Phaser.GameObjects.Image;
   readonly glow: Phaser.GameObjects.Sprite;
   readonly icon: Phaser.GameObjects.Image;
@@ -33,22 +34,24 @@ export class PhaserArenaPickupRenderer {
       const view = this.views.get(pickup.id) ?? this.createView(pickup);
       view.container.setPosition(pickup.position.x, pickup.position.y);
       const active = pickup.lifeState === "active";
+      const deathDrop = pickup.origin === "death-drop";
       const wave = Math.sin(this.scene.time.now * .003 + pickup.position.x * .02);
       const pulse = wave * .008;
       const color = pickupPadColor(pickup.type);
+      view.pad.setVisible(!deathDrop);
       view.energy
-        .setVisible(active)
+        .setVisible(active && !deathDrop)
         .setTint(color)
         .setAlpha(.58 + wave * .1)
         .setScale(.255 + wave * .009);
       view.glow
-        .setVisible(true)
+        .setVisible(!deathDrop)
         .setTint(color)
         .setAlpha(active ? .62 + wave * .08 : .08)
         .setScale(.29 + wave * .008);
       view.icon
         .setVisible(active)
-        .setY((isWeaponPickup(pickup.type) ? -5 : -7) + wave * 1.5)
+        .setY(deathDrop ? 0 : (isWeaponPickup(pickup.type) ? -5 : -7) + wave * 1.5)
         .setScale(pickupIconScale(pickup.type) + pulse);
       syncPickupState(view, pickup, color);
     }
@@ -98,6 +101,7 @@ export class PhaserArenaPickupRenderer {
     container.add([pad, energy, glow, stateRing, icon, respawnLabel]);
     const view = {
       container,
+      pad,
       energy,
       glow,
       icon,
@@ -149,28 +153,25 @@ function syncPickupState(
   const active = pickup.lifeState === "active";
   const deathDrop = pickup.origin === "death-drop";
   const progressBucket = deathDrop
-    ? Math.ceil((pickup.expiresRemainingMs ?? 0) / 100)
+    ? -1
     : active ? -1 : Math.ceil(pickup.respawnRemainingMs / 100);
   const signature = `${pickup.lifeState}:${pickup.value}:${progressBucket}:${pickup.origin}`;
   if (signature === view.stateSignature) return;
   view.stateSignature = signature;
   view.stateRing.clear();
-  const seconds = deathDrop
-    ? Math.max(1, Math.ceil((pickup.expiresRemainingMs ?? 0) / 1000))
-    : Math.max(1, Math.ceil(pickup.respawnRemainingMs / 1000));
+  // A combat drop is the weapon alone, not a temporary map spawn station.
+  if (deathDrop) {
+    view.respawnLabel.setVisible(false).setText("");
+    return;
+  }
+  const seconds = Math.max(1, Math.ceil(pickup.respawnRemainingMs / 1000));
   view.respawnLabel
-    .setVisible(deathDrop || !active)
-    .setText(deathDrop ? `${pickup.value} · ${seconds}s` : seconds.toString());
-  if (active && !deathDrop) return;
+    .setVisible(!active)
+    .setText(seconds.toString());
+  if (active) return;
   const radius = 29;
   view.stateRing.lineStyle(1.5, color, .22).strokeCircle(0, 2, radius);
-  const progress = deathDrop
-    ? Phaser.Math.Clamp(
-      (pickup.expiresRemainingMs ?? 0) / (pickup.expiresAfterMs ?? 1),
-      0,
-      1,
-    )
-    : pickup.respawnDelayMs > 0
+  const progress = pickup.respawnDelayMs > 0
     ? Phaser.Math.Clamp(
       1 - pickup.respawnRemainingMs / pickup.respawnDelayMs,
       0,

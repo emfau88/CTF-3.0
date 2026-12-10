@@ -3,20 +3,22 @@
 ## Dokumentstatus
 
 - **Status:** ACTIVE – CANONICAL ROADMAP
-- **Letzte Aktualisierung:** 2026-09-30
+- **Letzte Aktualisierung:** 2026-10-07
 - **Aktive Phasen:** Phase 5 – Produktvalidierung und Phase 6 – Karriereausbau
   (beide `IN PROGRESS`)
-- **Nächstes Gate:** lokalen Ergebnisdialog-Fix veröffentlichen und danach den
-  echten Owner-Durchlauf des Sechs-Match-Wegs fortsetzen; externe First-Run-Tests
-  bleiben anschließend offen
-- **Kanonischer Integrationsstand:** `main` @ `5c176dd` (PR #7, 2026-09-21)
-- **Veröffentlichter Stand:** GitHub Pages @ `5c176dd`; Deploy #57 am
-  2026-09-21 mit Build und Deployment erfolgreich abgeschlossen
-- **Fix-Branch:** `codex/league-result-dialog-viewport` basiert auf
-  `main` @ `5c176dd`; der lokal geprüfte Dialog-Fix ist noch nicht auf Pages.
-  Sonstiger lokaler WIP bleibt außerhalb des Release-Scopes.
-- **Nächste geplante Umsetzung:** nach Veröffentlichung des Dialog-Fixes erst
-  Owner-Feedback zu Proving → Contender und die ausdrückliche Apex-Entscheidung;
+- **Nächstes Gate:** echten Owner-Durchlauf des Sechs-Match-Wegs fortsetzen und
+  Combat-/Versorgungsfeedback auswerten; externe First-Run-Tests bleiben offen.
+- **Kanonischer Integrationsstand:** `main` @ `9794575` (PR #9, 2026-09-30;
+  per GitHub-API am 2026-10-07 geprüft).
+- **Veröffentlichter Stand:** GitHub Pages @ `9794575`; Run `36772659966`
+  am 2026-09-30 erfolgreich. Dialog-Fix, Helix-Kraftfelder und reine
+  Audio-Dateiumbenennung sind integriert.
+- **Fix-Branch:** `codex/league-result-dialog-viewport`; die zusätzliche
+  Todes-Drop-Darstellungskorrektur vom 2026-10-07 ist lokal, noch nicht
+  committed oder veröffentlicht. Sonstiger lokaler WIP bleibt außerhalb
+  des Release-Scopes.
+- **Nächste geplante Umsetzung:** erst Owner-Feedback zu Proving → Contender
+  und die ausdrückliche Apex-Entscheidung;
   Bulk 5 bleibt bis dahin gesperrt.
   Der technische Stand steht im [Bulk-Plan](release/PHASE_6_CAREER_EXPANSION_PLAN.md).
 
@@ -471,6 +473,26 @@ Qualifier-Canvas lud die neue Kartenvariante ohne Konsolenfehler.
   Browser-E2E bestanden. Der Owner muss den Fix nach Veröffentlichung selbst
   erneut prüfen; Audio blieb unangetastet.
 
+### Owner-Feedback: Pulse-Feuerrate und Todes-Drop-Darstellung (2026-10-07)
+
+- Der Owner empfindet den Pulse Repeater im Qualifier als langsamer als im
+  folgenden Helix-Karrierematch. Der gemeinsame Katalog und Runtimepfad
+  enthalten keine Qualifier-spezifische Feuerrate: 160 ms Cooldown,
+  Projektiltempo 836 und maximal 54 Schuss gelten für beide.
+- Ein Vergleichstest der echten Runtime mit gehaltenem Linksklick und R
+  bestätigt identische Schusszeiten und Munitionsverbräuche bei 10-, 16- und
+  33-ms-Frames. Das erklärt den subjektiven Eindruck noch nicht; kein
+  Balancewert wurde auf Verdacht verändert.
+- Bestätigter Darstellungsfehler: Todes-Drops erbten Map-Spawn-Pad,
+  Pad-Energie, Glow, Kreis, Countdown und Spawn-Partikel. Lokal zeigt ein
+  Drop jetzt ausschließlich das Waffenbild an seiner Position. Feste
+  Map-Pickups behalten ihre bisherige Spawn-/Respawn-Darstellung.
+- Vier-Sekunden-Lebensdauer, exakte Restmunition, Teilaufnahme, Sturz-Ausschluss
+  und Flaggenregeln bleiben unverändert. Keine Audioarbeit.
+- Technischer Prüfstand und verbleibende Grenzen stehen im
+  [QA-Nachweis](qa/2026-10-07_COMBAT_FEEDBACK.md). Die Veröffentlichung und
+  erneute Owner-Abnahme sind noch offen; Phase 5 bleibt `IN PROGRESS`.
+
 ### Testaufbau
 
 - zunächst wiederholte Solo-Abnahme durch den Entwickler/Owner; externe
@@ -480,6 +502,24 @@ Qualifier-Canvas lud die neue Kartenvariante ohne Konsolenfehler.
 - Messung von Zeit bis Gameplay, Steuerungsverwirrung,
   Qualifier-Abschluss, Match-1→2-Übergang, Circuit-Abschluss,
   Recruitment-Nutzung, Combat-Gefühl und freiwilligem Weiterspielwunsch.
+
+### Vorgemerkte Idee: aufgezeichneter Owner-Spieltest (2026-10-03)
+
+Status: lediglich als Idee vorgemerkt, keine Umsetzungsfreigabe und kein neues
+Release-Gate. Ein optionaler lokaler Diagnosemodus könnte einen frischen
+Owner-Durchlauf vom Qualifier durch die ersten drei Karriere-Matches
+aufzeichnen, ohne den bestehenden Spielstand zu überschreiben.
+
+Gewünschte Messwerte: Schüsse, Treffer und tatsächlicher Schaden je Waffe und
+Akteur; aktive Spielzeit, Lebensdauer und Zeit vom ersten Schaden bis zum Tod;
+Munitionserhalt und -verbrauch, Restmunition beim Tod und aktive Zeit ohne
+Fernkampfmunition; Pickup-Verfügbarkeit, -Sammler und -Positionen sowie
+Objective-Beiträge. Mehrfachtreffer und Flächenschaden müssen getrennt von
+einer schussbezogenen Trefferquote ausgewertet werden. Ein lokaler Export
+über mehrere Matchwechsel hinweg genügt zunächst; Replay, Server und
+Statistik-Dashboard sind nicht vorgesehen. Die Daten sollen die Owner-Eindrücke
+zu Botstärke, Versorgung und Überlebenszeit überprüfen, ersetzen aber keine
+unabhängigen Anfänger-Spieltests.
 
 ### Entscheidungsgate
 
@@ -729,6 +769,7 @@ und Veröffentlichungsstand ist im Dokumentstatus und Änderungsverlauf belegt.
 
 | Datum | Änderung |
 | --- | --- |
+| 2026-10-07 | Owner-Feedback geprüft: Pulse Repeater hat im Qualifier und regulären Helix-Match dieselbe Runtime-Feuerrate (Vergleich von Linksklick/R und drei Framezeiten). Nur Todes-Drop-Darstellung lokal korrigiert: keine Spawnstation, Ringe, Labels oder Spawn-Partikel; Drops behalten Munition und vier Sekunden Lebensdauer. Veröffentlichungsangaben nach API-Abgleich auf `main`/Pages `9794575` berichtigt. Neue Korrektur noch nicht veröffentlicht; Produktabnahme bleibt offen. |
 | 2026-09-30 | Auf ausdrücklichen Owner-Wunsch alle 17 eingecheckten WAV-Dateien funktionsbezogen umbenannt, Ladepfade angepasst und Alt-/Neunamen in `ASSET_PROVENANCE.md` gesichert. Die Audiodaten blieben byteidentisch. Das war eine eng begrenzte Ausnahme von der Audio-Sperre; Klangbearbeitung, Ersatz und Rechteprüfung bleiben Phase 9. Sechs ungetrackte Audio-WIP-Dateien blieben unangetastet. |
 | 2026-09-27 | Owner-Spieltest nach Proving-Match 1 durch abgeschnittenen Fortschrittsdialog blockiert. Ursache in CSS-Containing-Blocks lokal behoben und durch Viewport-Geometrie im vollständigen Karriere-Browsertest abgesichert; 257 Unit-Tests, Typecheck, Build und 13 Browser-E2E grün. Noch keine Veröffentlichung oder erneute Owner-Abnahme behauptet. |
 | 2026-09-27 | Veröffentlichungsstand abgeglichen: PR #7 ist als `5c176dd` in `main` integriert; Pages-Deploy #57 für denselben Commit bestand Build und Deployment. Proving → Contender ist öffentlich spielbar, Apex bleibt gesperrt. Phase 5, Owner-Sechs-Match-Abnahme und spätere Release-Gates bleiben offen; Status und README wurden ohne Gameplay- oder Audioänderung korrigiert. |
