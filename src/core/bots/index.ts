@@ -82,11 +82,16 @@ export {
 export {
   BOT_ARCHETYPE_PERSONALITIES,
   BOT_DIFFICULTY_PROFILES,
+  BOT_DIFFICULTY_PROFILES_V2,
+  BOT_RULES_VERSIONS,
+  isBotRulesVersion,
+  resolveBotDifficultyProfile,
   createBotArchetypePersonality,
   createBotPersonality,
   isBotArchetypeId,
   type BotArchetypeId,
   type BotDifficultyId,
+  type BotRulesVersion,
   type BotDifficultyProfile,
   type BotPersonality,
 } from "./BotDifficulty";

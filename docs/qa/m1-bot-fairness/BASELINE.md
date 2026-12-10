@@ -13,6 +13,23 @@
 | `npm run map:probe` | ca. 20 s | `diagnostics/maps/latest.{json,md}` |
 | `npm run bot:audit:premium` | ca. 3–4 min | `diagnostics/bots/premium/latest.{json,md}` |
 
+Beide Bot-Messungen akzeptieren `-- --bot-rules v2`. Die Ergebnisse landen
+dann unter `diagnostics/duel/v2/` bzw. `diagnostics/bots/premium/v2/`; die
+Baseline-Dateien oben bleiben unberührt.
+
+## Labor-Schalter im Spiel
+
+| URL-Zusatz | Wirkung |
+| --- | --- |
+| `?lab=bots-v2` | Bots nutzen die Regeln `v2`. Die Badge „LAB · Bots v2“ erscheint oben links im Match. |
+| `?lab=bots-v2,telemetry` | zusätzlich Owner-Telemetrie (ab PR 3) |
+| `?lab=off` | zurück zum ausgelieferten Verhalten |
+
+Der Schalter wird im Browser gespeichert (`localStorage`, Schlüssel
+`core-arena.lab.v1`). Er gilt also auch nach dem Wechsel über das Menü, bis
+`?lab=off` aufgerufen wird. Ohne Schalter sieht und spielt niemand etwas
+anderes als bisher.
+
 ## 1. Bot-Duell-Benchmark (Helix, 1v1, 40 Duelle je Zelle)
 
 Skript-Proxy gegen echten `TdmBotController`.

@@ -18,9 +18,10 @@ import { OneFlagBotController } from "./OneFlagBotController";
 import { TdmBotController } from "./TdmBotController";
 import { ArenaBotTeamCoordinator } from "./BotTeamCoordinator";
 import {
-  BOT_DIFFICULTY_PROFILES,
+  resolveBotDifficultyProfile,
   type BotDifficultyId,
   type BotPersonality,
+  type BotRulesVersion,
 } from "./BotDifficulty";
 
 export interface ArenaBotControllerGroupOptions {
@@ -33,6 +34,8 @@ export interface ArenaBotControllerGroupOptions {
   >;
   readonly difficultyByActorId?: Readonly<Record<string, BotDifficultyId>>;
   readonly personalityByActorId?: Readonly<Record<string, BotPersonality>>;
+  /** Bot rule set; defaults to the shipped `legacy` behaviour. */
+  readonly botRules?: BotRulesVersion;
 }
 
 export interface ArenaBotDifficultyAssignment {
@@ -57,6 +60,7 @@ export class ArenaBotControllerGroup implements BotActionSource {
     private readonly controllers: readonly BotActionSource[],
     private readonly coordinator?: ArenaBotTeamCoordinator,
     readonly difficultyAssignments: readonly ArenaBotDifficultyAssignment[] = [],
+    readonly botRules: BotRulesVersion = "legacy",
   ) {}
 
   get size(): number {
@@ -97,6 +101,7 @@ export function createArenaBotControllerGroup(
     difficultyByTeam = {},
     difficultyByActorId = {},
     personalityByActorId = {},
+    botRules = "legacy",
   } = options;
   const difficultyAssignments = participants.map((participant) => ({
     actorId: participant.actorId,
@@ -113,7 +118,7 @@ export function createArenaBotControllerGroup(
   const difficultyProfileByActorId = new Map(
     difficultyAssignments.map((assignment) => [
       assignment.actorId,
-      BOT_DIFFICULTY_PROFILES[assignment.difficultyId],
+      resolveBotDifficultyProfile(assignment.difficultyId, botRules),
     ]),
   );
   const coordinator = new ArenaBotTeamCoordinator(
@@ -127,7 +132,7 @@ export function createArenaBotControllerGroup(
   const controllers = participants.map((participant) => {
     const difficultyId = assignmentByActorId.get(participant.actorId) ??
       "normal";
-    const difficulty = BOT_DIFFICULTY_PROFILES[difficultyId];
+    const difficulty = resolveBotDifficultyProfile(difficultyId, botRules);
     if (modeId === "team-deathmatch") {
       return new TdmBotController(
         participant.actorId,
@@ -176,6 +181,7 @@ export function createArenaBotControllerGroup(
     controllers,
     coordinator,
     difficultyAssignments,
+    botRules,
   );
 }
 
