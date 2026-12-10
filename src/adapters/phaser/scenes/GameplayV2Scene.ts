@@ -317,6 +317,7 @@ export class GameplayV2Scene extends Phaser.Scene {
         useMobileControls ? "mobile" : "desktop",
         collisionDiagnostics,
         characterRosterPresentation,
+        humanActorIds,
       ),
       audio: new PhaserArenaAudioPort(this, "blue-player"),
       diagnostics: hud,

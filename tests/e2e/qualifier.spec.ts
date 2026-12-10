@@ -25,25 +25,23 @@ test("fresh Career starts the guided qualifier in one click and can recover to t
   await expect(guide).toBeVisible();
   await expect(guide).toContainText("0/5");
   await expect(page.locator("#game canvas")).toBeVisible({ timeout: 15_000 });
+  // Hold W until the guide confirms the step, as a player would.
   await page.keyboard.down("KeyW");
-  await page.waitForTimeout(120);
-  await page.keyboard.up("KeyW");
   await expect(guide.locator("h2")).toHaveText("Aim");
+  await page.keyboard.up("KeyW");
   await page.mouse.move(500, 320);
   await page.waitForTimeout(120);
   await page.mouse.move(560, 360);
   await expect(guide.locator("h2")).toHaveText("Arc Lash");
   await page.mouse.down();
-  await page.waitForTimeout(120);
-  await page.mouse.up();
   await expect(guide.locator("h2")).toHaveText("Pickup weapon");
+  await page.mouse.up();
   await page.keyboard.down("Space");
-  await page.waitForTimeout(120);
-  await page.keyboard.up("Space");
   await expect.poll(async () => page.evaluate(() => {
     const raw = localStorage.getItem("core-arena.qualifier.v1");
     return raw ? JSON.parse(raw).activeAttempt?.completedActions?.join(",") ?? "" : "";
   })).toMatch(/move.*aim.*arc-lash.*jump/);
+  await page.keyboard.up("Space");
 
   await page.locator("#v2-game-menu-button").click();
   await page.locator("#v2-pause-main-menu").click();

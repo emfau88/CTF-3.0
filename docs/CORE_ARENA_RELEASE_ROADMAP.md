@@ -603,6 +603,16 @@ der Abnahme von M1.
   erreicht; das DPS-Kriterium für Pulse+Shard wird knapp verfehlt
   (begründet). Offen ist nur der Owner-Blindtest. Bericht:
   [Ergebnisse](qa/m1-bot-fairness/RESULTS.md).
+- 2026-12-10, Owner-Beobachtung aus dem ersten Spieltest: Bot-Figuren
+  flimmerten zu Matchbeginn in der Basis.
+  - Ursache 1: Das Sprite folgte der rohen Steuereingabe. Beim Abstandhalten
+    zu einem Teamkameraden schaltet die Eingabe alle paar Frames um.
+  - Ursache 2: Die Bots dachten schon während des Start-Countdowns und
+    begannen mit einem Befreiungszucken.
+  - Behoben ohne Änderung des Bot-Verhaltens: Bot-Sprites folgen der
+    tatsächlichen Bewegung, und Bots denken im Countdown nicht.
+  - Eine Glättung des Abstandhaltens selbst wurde verworfen, weil sie im
+    Premium-Audit Classic CTF verschlechterte.
 
 ## Phase 6 – Karriereausbau, Variante B
 

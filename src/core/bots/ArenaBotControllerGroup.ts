@@ -71,6 +71,10 @@ export class ArenaBotControllerGroup implements BotActionSource {
     snapshot: WorldSnapshot,
     deltaMs: number,
   ): readonly CoreActionIntent[] {
+    // All fighters are locked during the start countdown. Bots that kept
+    // thinking would count the frozen time as being stuck and open the match
+    // with an escape move.
+    if (snapshot.match?.phase === "starting") return [];
     return this.controllers.flatMap((controller) =>
       controller.readActions(snapshot, deltaMs)
     );

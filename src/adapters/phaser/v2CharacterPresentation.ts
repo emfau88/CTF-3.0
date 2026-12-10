@@ -220,8 +220,8 @@ export function v2CharacterFrame(
   skin: V2CharacterSkinConfig,
   actor: Readonly<ActorState>,
   state: V2CharacterAnimationState,
+  direction: V2CharacterDirection = v2CharacterDirection(actor),
 ): number {
-  const direction = v2CharacterDirection(actor);
   const columns = v2CharacterColumns(skin, state, direction);
   return v2CharacterDirectionRow(direction) * skin.columns +
     (columns[0] ?? 0);
@@ -256,6 +256,49 @@ export function v2CharacterDirection(
   return Math.abs(direction.x) >= Math.abs(direction.y)
     ? direction.x >= 0 ? "right" : "left"
     : direction.y >= 0 ? "down" : "up";
+}
+
+/** Below this speed (px/s) a bot sprite keeps its facing. */
+export const V2_BOT_FACING_MIN_SPEED = 60;
+/** A bot sprite turns to the other axis only once that axis is this much faster. */
+export const V2_BOT_FACING_AXIS_HYSTERESIS = 1.25;
+
+/**
+ * Facing of a bot sprite.
+ *
+ * A bot steers with a raw input that can switch direction every few frames,
+ * e.g. while it keeps its distance to a teammate. Its movement stays smooth,
+ * but a sprite that followed the input flickered between two rows. A bot
+ * sprite therefore faces the way the bot actually moves, keeps its facing
+ * while the bot stands, and changes between horizontal and vertical rows only
+ * once one axis clearly dominates. Human players keep the direct input facing.
+ */
+export class V2BotCharacterFacing {
+  private current: V2CharacterDirection | null = null;
+
+  update(actor: Readonly<ActorState>): V2CharacterDirection {
+    if (actor.lifeState !== "active") {
+      this.current = null;
+      return v2CharacterDirection(actor);
+    }
+    const { x, y } = actor.velocity;
+    if (Math.hypot(x, y) < V2_BOT_FACING_MIN_SPEED) {
+      this.current ??= v2CharacterDirection(actor);
+      return this.current;
+    }
+    const horizontal = Math.abs(x) >= Math.abs(y);
+    const currentHorizontal = this.current === "left" ||
+      this.current === "right";
+    const keepAxis = this.current !== null &&
+      horizontal !== currentHorizontal &&
+      Math.max(Math.abs(x), Math.abs(y)) <
+        Math.min(Math.abs(x), Math.abs(y)) * V2_BOT_FACING_AXIS_HYSTERESIS;
+    const useHorizontal = keepAxis ? currentHorizontal : horizontal;
+    this.current = useHorizontal
+      ? x >= 0 ? "right" : "left"
+      : y >= 0 ? "down" : "up";
+    return this.current;
+  }
 }
 
 export function v2CharacterDirectionRow(
