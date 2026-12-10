@@ -585,6 +585,12 @@ der Abnahme von M1.
 - 2026-12-10, PR #12: `npm run bot:duel` und `npm run map:probe` sind im Repo.
   Sie reproduzieren die Audit-Werte exakt. Ausgangswerte und Zielwerte stehen
   in der [Baseline](qa/m1-bot-fairness/BASELINE.md).
+- 2026-12-10, PR #13: Labor-Schalter `?lab=` mit Bot-Regel-Versionen
+  `legacy`/`v2`. Ohne Schalter ist das Verhalten bitgleich (Duell 27/27,
+  Premium-Audit identisch).
+- 2026-12-10, PR 3: Owner-Telemetrie, Fragebogen, lokaler JSON-Export und
+  Blindmodus A-B-B-A-B-A; Auswertung mit `npm run playtest:summary`.
+  Anleitung: [Owner-Spieltest](qa/m1-bot-fairness/OWNER_PLAYTEST.md).
 
 ## Phase 6 – Karriereausbau, Variante B
 
