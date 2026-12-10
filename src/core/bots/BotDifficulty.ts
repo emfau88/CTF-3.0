@@ -27,6 +27,13 @@ export interface BotFairnessTuning {
    * this long before switching to a clearly better weapon.
    */
   readonly weaponHoldMinMs: number;
+  /**
+   * Chance to dodge a projectile that would hit. Decided once per projectile,
+   * deterministically, so a bot sometimes simply gets hit.
+   */
+  readonly evadeChance: number;
+  /** A projectile must have been in flight this long before the bot reacts. */
+  readonly evadeReactionMs: number;
 }
 
 export interface BotDifficultyProfile {
@@ -170,12 +177,18 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
 export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning>> = {
   casual: {
     weaponHoldMinMs: 1_200,
+    evadeChance: .15,
+    evadeReactionMs: 450,
   },
   normal: {
     weaponHoldMinMs: 800,
+    evadeChance: .45,
+    evadeReactionMs: 300,
   },
   strong: {
     weaponHoldMinMs: 500,
+    evadeChance: .75,
+    evadeReactionMs: 180,
   },
 };
 

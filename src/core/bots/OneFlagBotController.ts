@@ -27,6 +27,7 @@ import type { BotDecisionTrace } from "./BotDecisionUtility";
 import type { BotCombatAssessment } from "./BotCombatOpportunity";
 import { BotTargetSelector } from "./BotTargetSelector";
 import {
+  BotProjectileMemory,
   planLocalBotSteering,
   type BotLocalSteering,
 } from "./BotLocalMovement";
@@ -63,6 +64,7 @@ export class OneFlagBotController {
   private readonly decision: OneFlagBotDecisionController;
   private lastDebugState: OneFlagBotControllerDebugState;
   private readonly targetSelector: BotTargetSelector;
+  private readonly projectileMemory = new BotProjectileMemory();
   private readonly combat: TdmBotCombatController;
   private readonly navigator: BotNavigator;
   private readonly landmarkRoute = new BotLandmarkRoutePlanner();
@@ -195,6 +197,7 @@ export class OneFlagBotController {
         navigation.direction,
         snapshot,
         this.personality,
+        { fairness: this.difficulty.fairness, memory: this.projectileMemory },
       );
     this.lastDebugState = {
       actorId: actor.id,

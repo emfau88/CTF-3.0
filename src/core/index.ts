@@ -40,6 +40,8 @@ export {
   createBotPersonality,
   isBotArchetypeId,
   navigationPathExists,
+  BotProjectileMemory,
+  projectileThreatens,
   planLocalBotSteering,
   selectBotRouteLandmark,
   selectBotStrategicPickup,
