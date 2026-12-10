@@ -966,11 +966,17 @@ body.v2-map-preview > :not(#game) { display: none !important; }
 .v2-playtest-panel.is-hidden { display: none; }
 .v2-playtest-heading {
   color: rgb(236 214 150);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+.v2-playtest-intro {
+  margin: 0;
+  color: rgb(239 227 192 / .85);
+  font-size: 12px;
+}
+.v2-playtest-status.is-incomplete { color: rgb(255 196 120); }
 .v2-playtest-question {
   display: grid;
   grid-template-columns: minmax(120px, 170px) auto 1fr;

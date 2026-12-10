@@ -33,9 +33,12 @@ export function showPlaytestPanel(
   const heading = document.createElement("div");
   heading.className = "v2-playtest-heading";
   heading.textContent = report.match.blind
-    ? `Spieltest · Variante ${report.match.blind.label} · Match ${report.match.blind.matchNumber}/${report.match.blind.total}`
-    : "Spieltest";
-  root.append(heading);
+    ? `Spieltest-Fragebogen · Variante ${report.match.blind.label} · Match ${report.match.blind.matchNumber}/${report.match.blind.total}`
+    : "Spieltest-Fragebogen";
+  const intro = document.createElement("p");
+  intro.className = "v2-playtest-intro";
+  intro.textContent = "Bitte alle vier Fragen beantworten (1–7), dann speichern.";
+  root.append(heading, intro);
 
   for (const question of PLAYTEST_RATING_QUESTIONS) {
     root.append(createRatingRow(question, (value) => {
@@ -71,7 +74,11 @@ export function showPlaytestPanel(
     persist();
     const fileName = playtestReportFileName(report);
     downloadJson(fileName, report);
-    status.textContent = `Gespeichert: ${fileName}`;
+    const open = PLAYTEST_RATING_QUESTIONS.length - Object.keys(ratings).length;
+    status.textContent = open > 0
+      ? `Gespeichert: ${fileName} – ${open} von ${PLAYTEST_RATING_QUESTIONS.length} Fragen offen. Bitte ergänzen und erneut speichern.`
+      : `Gespeichert: ${fileName}`;
+    status.classList.toggle("is-incomplete", open > 0);
   });
 
   const exportAll = document.createElement("button");

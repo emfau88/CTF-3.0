@@ -78,7 +78,8 @@ test("blind playtest hides the rule set, exports locally and advances the varian
   await expect(page.locator("#v2-result-overlay")).toBeVisible();
   const panel = page.locator("#v2-playtest-panel");
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText("Variante A · Match 1/6");
+  await expect(panel).toContainText("Spieltest-Fragebogen · Variante A · Match 1/6");
+  await expect(panel).toContainText("Bitte alle vier Fragen beantworten");
   await expect(panel).not.toContainText(/legacy|v2/i);
   await panel.locator('[data-rating="fairness:5"]').click();
   await expect(panel.locator('[data-rating="fairness:5"]')).toHaveAttribute("aria-checked", "true");
@@ -87,6 +88,7 @@ test("blind playtest hides the rule set, exports locally and advances the varian
   await page.locator("#v2-playtest-save").click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^core-arena-playtest-.*-variante-A\.json$/);
+  await expect(panel.locator(".v2-playtest-status")).toContainText("3 von 4 Fragen offen");
   const { readFile } = await import("node:fs/promises");
   const report = JSON.parse(await readFile(await download.path(), "utf8"));
   expect(report.kind).toBe("core-arena-playtest");
