@@ -483,7 +483,7 @@ export class PhaserArenaRendererPort implements RendererPort {
     if (this.spawnPadParticleTimerMs <= 0) {
       this.spawnPadParticleTimerMs = 95;
       for (const pickup of snapshot.pickups) {
-        if (pickup.lifeState !== "active") continue;
+        if (pickup.lifeState !== "active" || pickup.origin === "death-drop") continue;
         const lifeMs = Phaser.Math.Between(620, 920);
         const color = pickupPadColor(pickup.type);
         const view = this.acquireSpawnPadParticleView();
