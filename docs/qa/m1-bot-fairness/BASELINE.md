@@ -99,6 +99,8 @@ Details: `diagnostics/bots/premium/latest.md`.
 
 ## Zielwerte für Meilenstein 1 (Bot-Regeln `v2`)
 
+Die Messung gegen diese Ziele steht in den [Ergebnissen](RESULTS.md).
+
 - **Stufen:** Easy < Normal < Hard, Abstand Easy–Hard mindestens 20 Punkte im Pulse-Duell gegen „average“.
 - **Interleaving:**
   - Im Pulse+Shard-Duell gibt es höchstens 1 schnellen Wechsel je Duell.
