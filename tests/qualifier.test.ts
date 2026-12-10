@@ -126,6 +126,40 @@ test("qualifier tutorial confirms real input and player pickup actions", () => {
   }), ["move", "aim", "arc-lash", "pickup", "jump"]);
 });
 
+test("qualifier tutorial ignores the bots' input in the same frame", () => {
+  const botFrame: CoreInputFrame = {
+    sequence: 1,
+    timeMs: 16,
+    deltaMs: 16,
+    actions: ["blue-player-2", "red-player", "red-player-2"].flatMap((actorId) => [
+      { action: "move" as const, phase: "held" as const, actorId, magnitude: 1 },
+      {
+        action: "fireWeapon" as const,
+        phase: "pressed" as const,
+        actorId,
+        payload: { weaponId: "whip" },
+      },
+      { action: "jump" as const, phase: "pressed" as const, actorId },
+    ]),
+  };
+  assert.deepEqual(detectQualifierTutorialActions({
+    frame: botFrame,
+    events: [],
+    aimMoved: false,
+  }), []);
+  assert.deepEqual(detectQualifierTutorialActions({
+    frame: {
+      ...botFrame,
+      actions: [
+        ...botFrame.actions,
+        { action: "move", phase: "held", actorId: "blue-player", magnitude: 1 },
+      ],
+    },
+    events: [],
+    aimMoved: false,
+  }), ["move"]);
+});
+
 test("qualifier guide renders action-confirmed hints in English and German", () => {
   document.body.innerHTML = '<aside id="v2-qualifier-guide" class="is-hidden"></aside>';
   setUiLanguage("en");

@@ -228,16 +228,20 @@ export function detectQualifierTutorialActions(input: {
   readonly aimMoved: boolean;
 }): readonly TutorialAction[] {
   const detected = new Set<TutorialAction>();
-  if (input.frame.actions.some((action) =>
+  // The frame also carries the bots' input; only the player's own counts.
+  const playerActions = input.frame.actions.filter((action) =>
+    action.actorId === undefined || action.actorId === "blue-player"
+  );
+  if (playerActions.some((action) =>
     action.action === "move" && (action.magnitude ?? 0) >= .35
   )) detected.add("move");
   if (input.aimMoved) detected.add("aim");
-  if (input.frame.actions.some((action) => {
+  if (playerActions.some((action) => {
     if (action.action !== "fireWeapon" || action.phase !== "pressed") return false;
     const payload = action.payload as { weaponId?: unknown } | undefined;
     return payload?.weaponId === "whip";
   })) detected.add("arc-lash");
-  if (input.frame.actions.some((action) =>
+  if (playerActions.some((action) =>
     action.action === "jump" && action.phase === "pressed"
   )) detected.add("jump");
   if (input.events.some((event) => {
