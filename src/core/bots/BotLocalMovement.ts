@@ -1,6 +1,47 @@
 import type { ActorState, WorldPosition } from "../actors";
+import type { ProjectileState } from "../combat";
 import type { WorldSnapshot } from "../world";
-import type { BotPersonality } from "./BotDifficulty";
+import type { BotFairnessTuning, BotPersonality } from "./BotDifficulty";
+import { deterministicUnit } from "./botDeterministicRandom";
+
+/** v2: extra distance beyond both radii that still counts as a hit. */
+export const BOT_EVADE_HIT_MARGIN = 10;
+
+/**
+ * v2: remembers since when each hostile projectile is in flight, so a bot
+ * reacts only after its reaction time. Owned by one bot controller.
+ */
+export class BotProjectileMemory {
+  private readonly firstSeenMs = new Map<string, number>();
+
+  observe(projectiles: readonly Readonly<ProjectileState>[], timeMs: number): void {
+    const present = new Set<string>();
+    for (const projectile of projectiles) {
+      present.add(projectile.id);
+      if (!this.firstSeenMs.has(projectile.id)) {
+        this.firstSeenMs.set(projectile.id, timeMs);
+      }
+    }
+    for (const id of this.firstSeenMs.keys()) {
+      if (!present.has(id)) this.firstSeenMs.delete(id);
+    }
+  }
+
+  ageMs(projectileId: string, timeMs: number): number {
+    const firstSeen = this.firstSeenMs.get(projectileId);
+    return firstSeen === undefined ? 0 : Math.max(0, timeMs - firstSeen);
+  }
+
+  reset(): void {
+    this.firstSeenMs.clear();
+  }
+}
+
+/** v2 evasion inputs; without them (or with legacy rules) evasion is unchanged. */
+export interface BotEvasionContext {
+  readonly fairness: BotFairnessTuning | null;
+  readonly memory: BotProjectileMemory;
+}
 
 export interface BotLocalSteering {
   readonly direction: WorldPosition;
@@ -17,12 +58,21 @@ export function planLocalBotSteering(
   desiredDirection: WorldPosition,
   snapshot: WorldSnapshot,
   personality: BotPersonality,
+  evasion?: BotEvasionContext,
 ): BotLocalSteering {
-  const projectileEvasion = nearestProjectileEvasion(
-    actor,
-    snapshot,
-    personality,
-  );
+  const projectileEvasion = evasion?.fairness
+    ? fairProjectileEvasion(
+      actor,
+      snapshot,
+      personality,
+      evasion.fairness,
+      evasion.memory,
+    )
+    : nearestProjectileEvasion(
+      actor,
+      snapshot,
+      personality,
+    );
   if (projectileEvasion) {
     return {
       direction: projectileEvasion,
@@ -94,6 +144,110 @@ function nearestProjectileEvasion(
   return [preferred, alternate].find((direction) =>
     directionHasClearance(actor, direction, snapshot)
   ) ?? null;
+}
+
+function isEvadableHostileProjectile(
+  actor: Readonly<ActorState>,
+  projectile: Readonly<ProjectileState>,
+): boolean {
+  return projectile.lifeState === "active" &&
+    projectile.teamId !== actor.teamId &&
+    projectile.weaponId !== "basic-autoshoot" &&
+    projectile.weaponId !== "diagnostic-blaster";
+}
+
+/**
+ * v2 evasion. Unlike the legacy rule (dodge every approaching projectile
+ * near the bot at once) a bot only dodges a projectile that
+ * - is predicted to hit it,
+ * - has been in flight for the bot's reaction time, and
+ * - passed the bot's per-projectile dodge roll.
+ */
+function fairProjectileEvasion(
+  actor: Readonly<ActorState>,
+  snapshot: WorldSnapshot,
+  personality: BotPersonality,
+  fairness: BotFairnessTuning,
+  memory: BotProjectileMemory,
+): WorldPosition | null {
+  const hostile = snapshot.projectiles.filter((projectile) =>
+    isEvadableHostileProjectile(actor, projectile)
+  );
+  memory.observe(hostile, snapshot.timeMs);
+  const threat = hostile
+    .map((projectile) => ({
+      projectile,
+      distance: Math.hypot(
+        projectile.position.x - actor.position.x,
+        projectile.position.y - actor.position.y,
+      ),
+    }))
+    .filter(({ projectile, distance }) =>
+      distance <= Math.max(110, projectile.splashRadius ?? 0) + 70 &&
+      projectileThreatens(actor, projectile) &&
+      memory.ageMs(projectile.id, snapshot.timeMs) >= fairness.evadeReactionMs &&
+      deterministicUnit(`${actor.id}:${actor.lifeId}:${projectile.id}:evade`) <
+        fairness.evadeChance
+    )
+    .sort((left, right) =>
+      left.distance - right.distance ||
+      left.projectile.id.localeCompare(right.projectile.id)
+    )[0];
+  if (!threat) return null;
+  const projectile = threat.projectile;
+  if (projectile.lob) {
+    // Leave the blast area of a lobbed grenade instead of side-stepping it.
+    const away = normalize({
+      x: actor.position.x - projectile.lob.target.x,
+      y: actor.position.y - projectile.lob.target.y,
+    });
+    const escape = away.x === 0 && away.y === 0
+      ? { x: personality.lateralBias, y: 0 }
+      : away;
+    return [
+      escape,
+      { x: -escape.y, y: escape.x },
+      { x: escape.y, y: -escape.x },
+    ].find((direction) => directionHasClearance(actor, direction, snapshot)) ??
+      null;
+  }
+  const velocity = normalize(projectile.velocity);
+  const side = personality.lateralBias;
+  const preferred = { x: -velocity.y * side, y: velocity.x * side };
+  const alternate = { x: -preferred.x, y: -preferred.y };
+  return [preferred, alternate].find((direction) =>
+    directionHasClearance(actor, direction, snapshot)
+  ) ?? null;
+}
+
+/** Hit prediction for v2 evasion. */
+export function projectileThreatens(
+  actor: Readonly<ActorState>,
+  projectile: Readonly<ProjectileState>,
+): boolean {
+  if (projectile.lob) {
+    const landing = projectile.lob.landed ? projectile.position : projectile.lob.target;
+    return Math.hypot(
+      actor.position.x - landing.x,
+      actor.position.y - landing.y,
+    ) < (projectile.splashRadius ?? 0) + actor.radius;
+  }
+  if (projectile.homing?.targetActorId === actor.id) return true;
+  const relative = {
+    x: actor.position.x - projectile.position.x,
+    y: actor.position.y - projectile.position.y,
+  };
+  const speedSquared = projectile.velocity.x * projectile.velocity.x +
+    projectile.velocity.y * projectile.velocity.y;
+  if (speedSquared <= .0001) return false;
+  const closestTime = (relative.x * projectile.velocity.x +
+    relative.y * projectile.velocity.y) / speedSquared;
+  if (closestTime < 0) return false;
+  const missX = relative.x - projectile.velocity.x * closestTime;
+  const missY = relative.y - projectile.velocity.y * closestTime;
+  const hitDistance = actor.radius + projectile.radius + BOT_EVADE_HIT_MARGIN +
+    (projectile.splashRadius ?? 0) * .5;
+  return Math.hypot(missX, missY) < hitDistance;
 }
 
 function directionHasClearance(

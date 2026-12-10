@@ -103,7 +103,11 @@ export {
   type OneFlagBotTacticalRole,
 } from "./BotTeamCoordinator";
 export {
+  BOT_EVADE_HIT_MARGIN,
+  BotProjectileMemory,
   planLocalBotSteering,
+  projectileThreatens,
+  type BotEvasionContext,
   type BotLocalSteering,
 } from "./BotLocalMovement";
 export {

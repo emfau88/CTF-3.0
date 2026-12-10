@@ -6,6 +6,7 @@ import {
   type BotCombatConfig,
 } from "./BotCombatConfig";
 import type { ArenaWeaponId } from "../weapons";
+import { deterministicSignedUnit } from "./botDeterministicRandom";
 import {
   assessCombatOpportunity,
   BOT_WEAPON_READY_SCORE_BONUS,
@@ -412,15 +413,6 @@ function nearestRocketSurfacePoint(
     }
   }
   return best?.point ?? null;
-}
-
-function deterministicSignedUnit(key: string): number {
-  let hash = 2166136261;
-  for (let index = 0; index < key.length; index++) {
-    hash ^= key.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0) / 0xffffffff * 2 - 1;
 }
 
 function rotateDirection(
