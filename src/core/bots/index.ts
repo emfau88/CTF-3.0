@@ -103,7 +103,10 @@ export {
   type OneFlagBotTacticalRole,
 } from "./BotTeamCoordinator";
 export {
+  BOT_COMBAT_STRAFE_MAX_MS,
+  BOT_COMBAT_STRAFE_MIN_MS,
   BOT_EVADE_HIT_MARGIN,
+  BotCombatStrafe,
   BotProjectileMemory,
   planLocalBotSteering,
   projectileThreatens,

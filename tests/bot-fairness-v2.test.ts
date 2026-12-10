@@ -10,6 +10,8 @@ import {
   setWeaponCooldown,
   TdmBotCombatController,
   weaponCooldown,
+  BOT_COMBAT_STRAFE_MAX_MS,
+  BotCombatStrafe,
   BotProjectileMemory,
   createBotPersonality,
   planLocalBotSteering,
@@ -354,4 +356,82 @@ test("v2 bots need part of their reaction time again after losing sight", () => 
     // A short break of sight (under 400 ms) costs nothing.
     assert.equal(reacquireDelayMs(profile, 300), 0, `${id} short break`);
   }
+});
+
+/** Steering of a bot holding its position against the target for `durationMs`. */
+function holdSteering(
+  fairness: BotFairnessTuning | null,
+  durationMs: number,
+  configure?: (world: WorldState) => void,
+): { readonly reason: string; readonly direction: { x: number; y: number } }[] {
+  const { world, bot, target } = createDuelWorld(300);
+  configure?.(world);
+  const personality = createBotPersonality(bot.id, 1);
+  const memory = new BotProjectileMemory();
+  const strafe = new BotCombatStrafe();
+  const frames: { reason: string; direction: { x: number; y: number } }[] = [];
+  for (let timeMs = 0; timeMs < durationMs; timeMs += FRAME_MS) {
+    world.timeMs = timeMs;
+    const steering = planLocalBotSteering(bot, { x: 0, y: 0 }, createWorldSnapshot(world), personality, {
+      fairness,
+      memory,
+      strafe,
+      holdAgainst: target.position,
+    });
+    frames.push({ reason: steering.reason, direction: { ...steering.direction } });
+  }
+  return frames;
+}
+
+test("legacy bots stand still while holding; v2 bots strafe by difficulty", () => {
+  assert.ok(holdSteering(null, 5_000).every((frame) => frame.reason === "none"));
+  const shares: number[] = [];
+  for (const id of ["casual", "normal", "strong"] as const) {
+    const fairness = BOT_DIFFICULTY_PROFILES_V2[id].fairness!;
+    // Many lives average out the per-segment rolls.
+    let strafing = 0;
+    let total = 0;
+    for (let life = 0; life < 30; life++) {
+      const frames = holdSteering(fairness, 8_000, (world) => {
+        world.actors[0]!.lifeId = life + 1;
+      });
+      strafing += frames.filter((frame) => frame.reason === "combat-strafe").length;
+      total += frames.length;
+    }
+    const share = strafing / total;
+    shares.push(share);
+    assert.ok(Math.abs(share - fairness.combatStrafeShare) < .12, `${id}: ${share}`);
+  }
+  assert.ok(shares[0]! < shares[1]! && shares[1]! < shares[2]!);
+});
+
+test("v2 strafing runs sideways to the target and changes direction", () => {
+  const fairness = { ...BOT_DIFFICULTY_PROFILES_V2.strong.fairness!, combatStrafeShare: 1 };
+  const frames = holdSteering(fairness, 6_000).filter((frame) => frame.reason === "combat-strafe");
+  assert.ok(frames.length > 0);
+  // Target is straight to the right: strafing is purely vertical.
+  assert.ok(frames.every((frame) => Math.abs(frame.direction.x) < 1e-9 && Math.abs(Math.abs(frame.direction.y) - 1) < 1e-9));
+  const signs = frames.map((frame) => Math.sign(frame.direction.y));
+  const changes = signs.slice(1).filter((sign, index) => sign !== signs[index]).length;
+  // 6 s with 700-1400 ms segments: at least 4 changes of direction.
+  assert.ok(changes >= 6_000 / BOT_COMBAT_STRAFE_MAX_MS - 1, `changes ${changes}`);
+});
+
+test("v2 strafing never runs into a gap or wall", () => {
+  const fairness = { ...BOT_DIFFICULTY_PROFILES_V2.strong.fairness!, combatStrafeShare: 1 };
+  // Pit just above the bot, wall just below: no sideways room at all.
+  const boxedIn = holdSteering(fairness, 3_000, (world) => {
+    world.geometry = {
+      ...world.geometry,
+      gaps: [{ id: "pit", x: 200, y: 180, width: 200, height: 80 }],
+      solids: [{ id: "wall", x: 200, y: 340, width: 200, height: 40 }],
+    };
+  });
+  assert.ok(boxedIn.every((frame) => frame.reason !== "combat-strafe"));
+  // Pit above only: the bot strafes downwards only.
+  const pitAbove = holdSteering(fairness, 3_000, (world) => {
+    world.geometry = { ...world.geometry, gaps: [{ id: "pit", x: 200, y: 180, width: 200, height: 80 }] };
+  }).filter((frame) => frame.reason === "combat-strafe");
+  assert.ok(pitAbove.length > 0);
+  assert.ok(pitAbove.every((frame) => frame.direction.y > 0));
 });

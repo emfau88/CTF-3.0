@@ -29,6 +29,7 @@ import type { BotDecisionTrace } from "./BotDecisionUtility";
 import type { BotCombatAssessment } from "./BotCombatOpportunity";
 import { BotTargetSelector } from "./BotTargetSelector";
 import {
+  BotCombatStrafe,
   BotProjectileMemory,
   planLocalBotSteering,
   type BotLocalSteering,
@@ -65,6 +66,7 @@ export class ClassicCtfBotController {
   private lastDebugState: ClassicCtfBotControllerDebugState;
   private readonly targetSelector: BotTargetSelector;
   private readonly projectileMemory = new BotProjectileMemory();
+  private readonly combatStrafe = new BotCombatStrafe();
   private readonly combat: TdmBotCombatController;
   private readonly navigator: BotNavigator;
   private readonly landmarkRoute = new BotLandmarkRoutePlanner();
@@ -193,7 +195,14 @@ export class ClassicCtfBotController {
         navigation.direction,
         snapshot,
         this.personality,
-        { fairness: this.difficulty.fairness, memory: this.projectileMemory },
+        {
+          fairness: this.difficulty.fairness,
+          memory: this.projectileMemory,
+          strafe: this.combatStrafe,
+          holdAgainst: navigationTarget?.holdPosition && combatTarget
+            ? combatTarget.position
+            : null,
+        },
       );
     this.lastDebugState = {
       actorId: actor.id,

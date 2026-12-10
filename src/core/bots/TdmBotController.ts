@@ -39,6 +39,7 @@ import {
 } from "./BotCombatOpportunity";
 import { BotTargetSelector } from "./BotTargetSelector";
 import {
+  BotCombatStrafe,
   BotProjectileMemory,
   planLocalBotSteering,
   type BotLocalSteering,
@@ -85,6 +86,7 @@ export class TdmBotController {
   private lastDebugState: TdmBotControllerDebugState;
   private readonly targetSelector: BotTargetSelector;
   private readonly projectileMemory = new BotProjectileMemory();
+  private readonly combatStrafe = new BotCombatStrafe();
   private readonly intentArbiter = new BotUtilityArbiter<TdmBotIntent>();
   private readonly combat: TdmBotCombatController;
   private readonly navigator: BotNavigator;
@@ -272,7 +274,12 @@ export class TdmBotController {
         navigation.direction,
         snapshot,
         this.personality,
-        { fairness: this.difficulty.fairness, memory: this.projectileMemory },
+        {
+          fairness: this.difficulty.fairness,
+          memory: this.projectileMemory,
+          strafe: this.combatStrafe,
+          holdAgainst: holdPosition ? target.position : null,
+        },
       );
     this.lastDebugState = {
       actorId: actor.id,
