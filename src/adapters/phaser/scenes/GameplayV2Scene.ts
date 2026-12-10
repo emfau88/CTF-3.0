@@ -8,7 +8,7 @@ import {
   type V2PlayerSkinId,
 } from "../../../v2Route";
 import { prefersV2TouchControls } from "../../../v2Controls";
-import { loadLabSettings } from "../../../labSettings";
+import { loadLabSession } from "../../../labSession";
 import {
   ArenaBotControllerGroup,
   ClassicCtfMode,
@@ -32,7 +32,15 @@ import {
   V2_ACTOR_LIFECYCLE_CONFIG,
   V2_COLLISION_GROUNDWORK_CONFIG,
   V2_GAMEPLAY_RUNTIME_TIMING_CONFIG,
+  createPlaytestTelemetryState,
+  recordPlaytestFrame,
+  summarizePlaytestTelemetry,
+  type PlaytestTelemetryState,
 } from "../../../core";
+import {
+  PLAYTEST_REQUEST_EVENT,
+  PLAYTEST_TELEMETRY_EVENT,
+} from "../../../playtestReport";
 import {
   AugmentedInputAdapter,
   type InputAdapterPort,
@@ -83,6 +91,7 @@ export class GameplayV2Scene extends Phaser.Scene {
   private pauseForOverlay = false;
   private skipNextFrame = false;
   private lastReportedMatchSignature = "";
+  private playtestTelemetry?: PlaytestTelemetryState;
   private traversalSmokeOverlay?: PhaserBotTraversalSmokeOverlay;
   private mapPreviewRenderer?: PhaserArenaRendererPort;
   private mapPreviewResize?: () => void;
@@ -171,6 +180,10 @@ export class GameplayV2Scene extends Phaser.Scene {
     const humanActorIds = route.players === "bot"
       ? ["blue-player"]
       : ["blue-player", "red-player"];
+    const labSession = loadLabSession();
+    this.playtestTelemetry = labSession.settings.telemetry
+      ? createPlaytestTelemetryState(humanActorIds)
+      : undefined;
     const teamSizes = resolveV2TeamSizes(route);
     const botParticipants = createArenaRoster(teamSizes).filter(
       (participant) => !humanActorIds.includes(participant.actorId),
@@ -209,7 +222,7 @@ export class GameplayV2Scene extends Phaser.Scene {
           red: route.redBotDifficulty,
         },
         personalityByActorId: leaguePersonalityByActorId,
-        botRules: loadLabSettings().botRules,
+        botRules: labSession.botRules,
       });
     this.sound.mute = route.sfx === "off";
     const runtime = new GameplayCoreRuntime({
@@ -330,6 +343,7 @@ export class GameplayV2Scene extends Phaser.Scene {
     this.publishMatchState();
     window.addEventListener("v2-sfx-changed", this.handleSfxChanged);
     window.addEventListener("v2-overlay-state", this.handleOverlayState);
+    window.addEventListener(PLAYTEST_REQUEST_EVENT, this.handlePlaytestRequest);
     this.pauseForVisibility = document.hidden || !document.hasFocus();
     window.addEventListener(
       CORE_ARENA_LIFECYCLE_EVENT,
@@ -363,6 +377,14 @@ export class GameplayV2Scene extends Phaser.Scene {
     const frame = this.inputAdapter.readFrame(delta);
     const aimMoved = this.readQualifierAimMovement();
     const result = this.bridge.advance(frame);
+    if (this.playtestTelemetry) {
+      recordPlaytestFrame(
+        this.playtestTelemetry,
+        this.bridge.snapshot,
+        result.events,
+        this.isActorOnScreen,
+      );
+    }
     if (this.qualifierActive) {
       for (const action of detectQualifierTutorialActions({
         frame,
@@ -380,6 +402,8 @@ export class GameplayV2Scene extends Phaser.Scene {
   private shutdown(): void {
     window.removeEventListener("v2-sfx-changed", this.handleSfxChanged);
     window.removeEventListener("v2-overlay-state", this.handleOverlayState);
+    window.removeEventListener(PLAYTEST_REQUEST_EVENT, this.handlePlaytestRequest);
+    this.playtestTelemetry = undefined;
     window.removeEventListener(
       CORE_ARENA_LIFECYCLE_EVENT,
       this.handlePlatformLifecycle,
@@ -488,6 +512,25 @@ export class GameplayV2Scene extends Phaser.Scene {
       detail: { action },
     }));
   }
+
+  /** Owner playtest: answers the result dialog with this match's telemetry. */
+  private readonly handlePlaytestRequest = (): void => {
+    if (!this.playtestTelemetry) return;
+    window.dispatchEvent(new CustomEvent(PLAYTEST_TELEMETRY_EVENT, {
+      detail: summarizePlaytestTelemetry(this.playtestTelemetry),
+    }));
+  };
+
+  /** Whether an actor was inside the visible camera area (with its radius). */
+  private readonly isActorOnScreen = (actorId: string): boolean | undefined => {
+    const actor = this.bridge?.snapshot.actors.find((candidate) => candidate.id === actorId);
+    const view = this.cameras.main?.worldView;
+    if (!actor || !view || view.width <= 0 || view.height <= 0) return undefined;
+    return actor.position.x + actor.radius >= view.x &&
+      actor.position.x - actor.radius <= view.right &&
+      actor.position.y + actor.radius >= view.y &&
+      actor.position.y - actor.radius <= view.bottom;
+  };
 
   private publishMatchState(): void {
     const hudState = this.bridge?.hudState;

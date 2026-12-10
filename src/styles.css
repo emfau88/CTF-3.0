@@ -947,6 +947,96 @@ body.v2-map-preview > :not(#game) { display: none !important; }
 .v2-result-card .v2-stats-table-wrap { margin-top: 5px; border-color: rgb(148 195 187 / .2); background: rgb(3 12 16 / .36); }
 .v2-result-card .v2-stats-table th { background: rgb(255 255 255 / .055); color: #9ab0ac; }
 .v2-result-card .v2-stats-table td { border-bottom-color: rgb(255 255 255 / .07); }
+
+/* Owner playtest questionnaire; only present with the `telemetry` lab switch. */
+.v2-result-card:has(.v2-playtest-panel:not(.is-hidden)) {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+.v2-playtest-panel {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid rgb(216 184 103 / .45);
+  border-radius: 8px;
+  background: rgb(40 32 12 / .35);
+  color: #efe3c0;
+  text-align: left;
+}
+.v2-playtest-panel.is-hidden { display: none; }
+.v2-playtest-heading {
+  color: rgb(236 214 150);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.v2-playtest-question {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+}
+.v2-playtest-label { font-size: 13px; font-weight: 700; }
+.v2-playtest-scale { display: flex; gap: 3px; }
+.v2-playtest-scale button {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgb(216 184 103 / .4);
+  border-radius: 4px;
+  background: rgb(0 0 0 / .25);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v2-playtest-scale button:hover { border-color: rgb(236 214 150); }
+.v2-playtest-scale button[aria-checked="true"] {
+  border-color: rgb(236 214 150);
+  background: rgb(216 184 103);
+  color: #1d1708;
+}
+.v2-playtest-hint { color: rgb(239 227 192 / .6); font-size: 11px; }
+.v2-playtest-comment {
+  min-height: 34px;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 1px solid rgb(216 184 103 / .35);
+  border-radius: 4px;
+  background: rgb(0 0 0 / .25);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+.v2-playtest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.v2-playtest-actions button {
+  height: 32px;
+  min-height: 0;
+  padding: 0 12px;
+  border: 1px solid rgb(216 184 103 / .6);
+  border-radius: 6px;
+  background: rgb(216 184 103);
+  color: #1d1708;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.v2-playtest-actions button.v2-menu-secondary {
+  background: transparent;
+  color: #efe3c0;
+}
+.v2-playtest-status { color: rgb(239 227 192 / .75); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .v2-playtest-question { grid-template-columns: 1fr; }
+}
 .v2-result-card .v2-stats-team-header td { background: rgb(255 255 255 / .035); border-bottom-color: rgb(255 255 255 / .07); }
 .v2-result-card .v2-stats-team-blue .v2-stats-player-name { color: #8db7ff; }
 .v2-result-card .v2-stats-team-red .v2-stats-player-name { color: #ff9e91; }

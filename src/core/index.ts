@@ -203,9 +203,20 @@ export {
 } from "./runtime";
 export {
   createMatchStatsState,
+  createPlaytestTelemetryState,
+  PLAYTEST_ATTACKER_WINDOW_MS,
+  PLAYTEST_ENGAGEMENT_GAP_MS,
+  PLAYTEST_INSTANT_DEATH_MS,
   recordMatchEvents,
+  recordPlaytestFrame,
+  summarizePlaytestTelemetry,
   type MatchStatEntry,
   type MatchStatsState,
+  type PlaytestHumanSummary,
+  type PlaytestTelemetryState,
+  type PlaytestTelemetrySummary,
+  type PlaytestVisibilityCheck,
+  type PlaytestWeaponCounter,
 } from "./stats";
 export {
   awardScore,

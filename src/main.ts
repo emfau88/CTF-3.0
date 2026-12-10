@@ -37,6 +37,7 @@ import {
 } from "./v2Menu";
 import {
   readV2RouteState,
+  resolveV2TeamSizes,
 } from "./v2Route";
 import { prefersV2TouchControls } from "./v2Controls";
 import {
@@ -62,7 +63,16 @@ import {
 import { createQualifierGuide } from "./qualifierGuide";
 import { persistCareerMatch } from "./persistCareerMatch";
 import { createCareerSaveNotice } from "./careerSaveUi";
-import { describeLabSettings, isLabActive, loadLabSettings } from "./labSettings";
+import { describeLabSettings, isLabActive, readWindowStorage } from "./labSettings";
+import { completeBlindTestMatch } from "./labBlindTest";
+import { loadLabSession } from "./labSession";
+import {
+  createPlaytestReport,
+  PLAYTEST_REQUEST_EVENT,
+  PLAYTEST_TELEMETRY_EVENT,
+} from "./playtestReport";
+import { hidePlaytestPanel, showPlaytestPanel } from "./playtestPanel";
+import type { PlaytestTelemetrySummary } from "./core";
 
 const search = new URLSearchParams(window.location.search);
 const platformServices = createStandalonePlatformServices({
@@ -72,7 +82,8 @@ const platformServices = createStandalonePlatformServices({
 });
 void platformServices.sdk.initialize();
 // Applies and persists a `?lab=` switch on any page, so it survives menu navigation.
-const labSettings = loadLabSettings();
+const labSession = loadLabSession();
+let labMatchFinished = false;
 const matchEntryPoint = readMatchEntryPoint(search);
 const qualifierActive = isQualifierMatch(search);
 const qualifierAttemptKind = readQualifierAttemptKind(search);
@@ -155,10 +166,59 @@ if (showV2Menu) {
     const usesTouchControls = prefersV2TouchControls(activeRoute.controls);
     gameUtility?.classList.toggle("is-touch-controls", usesTouchControls);
     const labBadge = document.querySelector<HTMLElement>("#v2-lab-badge");
-    if (labBadge && isLabActive(labSettings)) {
-      labBadge.textContent = describeLabSettings(labSettings);
+    if (labBadge && isLabActive(labSession.settings)) {
+      labBadge.textContent = describeLabSettings(labSession.settings, labSession.blindSlot);
       labBadge.classList.remove("is-hidden");
     }
+    const playtestPanel = document.querySelector<HTMLElement>("#v2-playtest-panel");
+    hidePlaytestPanel(playtestPanel);
+    /** Owner playtest: advance the blind test and offer questionnaire + export. */
+    const finishLabMatch = (input: {
+      readonly outcome: "win" | "loss" | "draw";
+      readonly blueScore: number;
+      readonly redScore: number;
+    }): void => {
+      if (labMatchFinished) return;
+      labMatchFinished = true;
+      const storage = readWindowStorage();
+      if (labSession.blindTest && labSession.blindSlot) {
+        completeBlindTestMatch(storage, labSession.blindTest);
+      }
+      if (!labSession.settings.telemetry || !playtestPanel) return;
+      let telemetry: PlaytestTelemetrySummary | null = null;
+      const receive = (event: Event): void => {
+        telemetry = (event as CustomEvent<PlaytestTelemetrySummary>).detail ?? null;
+      };
+      window.addEventListener(PLAYTEST_TELEMETRY_EVENT, receive);
+      window.dispatchEvent(new CustomEvent(PLAYTEST_REQUEST_EVENT));
+      window.removeEventListener(PLAYTEST_TELEMETRY_EVENT, receive);
+      const teamSizes = resolveV2TeamSizes(activeRoute);
+      const blindSlot = labSession.blindSlot;
+      showPlaytestPanel(playtestPanel, createPlaytestReport({
+        match: {
+          mapId: activeRoute.map,
+          mode: activeRoute.mode,
+          blueTeamSize: teamSizes.blue,
+          redTeamSize: teamSizes.red,
+          blueBotDifficulty: activeRoute.blueBotDifficulty,
+          redBotDifficulty: activeRoute.redBotDifficulty,
+          botRules: labSession.botRules,
+          blind: blindSlot
+            ? {
+                runId: blindSlot.runId,
+                label: blindSlot.label,
+                matchNumber: blindSlot.matchNumber,
+                total: blindSlot.total,
+              }
+            : null,
+          context: qualifierActive ? "qualifier" : leagueMatchContext ? "league" : "quick-play",
+          outcome: input.outcome,
+          blueScore: input.blueScore,
+          redScore: input.redScore,
+        },
+        telemetry,
+      }), storage);
+    };
     const activeModeId = activeRoute
       ? modeIdForRoute(activeRoute.mode)
       : "team-deathmatch";
@@ -573,6 +633,11 @@ if (showV2Menu) {
         (document.getElementById("v2-result-play-again") as HTMLButtonElement).disabled = !leagueResultRecorded;
         if (!leagueSaveFailed) void saveLeagueResult();
       }
+      finishLabMatch({
+        outcome: qualifierOutcome,
+        blueScore: detail.scores?.find((entry) => entry.teamId === "blue")?.score ?? 0,
+        redScore: detail.scores?.find((entry) => entry.teamId === "red")?.score ?? 0,
+      });
     });
   showArenaLoadingUi(
     getWorldMap(activeRoute.map)?.displayName ?? "Arena",

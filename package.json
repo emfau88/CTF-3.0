@@ -9,7 +9,8 @@
     "bot:diagnostics": "node --import tsx ./scripts/run-bot-diagnostics.ts",
     "bot:audit:premium": "node --import tsx ./scripts/run-premium-bot-audit.ts",
     "bot:duel": "node --import tsx ./scripts/run-bot-duel-benchmark.ts",
-    "map:probe": "node --import tsx ./scripts/run-map-quality-probe.ts"
+    "map:probe": "node --import tsx ./scripts/run-map-quality-probe.ts",
+    "playtest:summary": "node --import tsx ./scripts/summarize-playtests.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

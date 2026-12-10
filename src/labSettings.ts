@@ -1,4 +1,5 @@
 import type { BotRulesVersion } from "./core";
+import { LAB_BLIND_TEST_STORAGE_KEY, type BlindTestSlot } from "./labBlindTest";
 
 /**
  * Lab switches for owner playtests. They are opt-in, stored locally and never
@@ -7,11 +8,14 @@ import type { BotRulesVersion } from "./core";
  * Set them with `?lab=` on any page, for example:
  * - `?lab=bots-v2` – play against the new bot rules
  * - `?lab=bots-v2,telemetry` – additionally record playtest data
+ * - `?lab=blind,telemetry` – blind A/B comparison (see `labBlindTest.ts`)
  * - `?lab=off` – back to the normal game
  */
 export interface LabSettings {
   readonly botRules: BotRulesVersion;
   readonly telemetry: boolean;
+  /** Blind A/B test: the bot rules come from the hidden test sequence. */
+  readonly blind: boolean;
 }
 
 export const LAB_SETTINGS_STORAGE_KEY = "core-arena.lab.v1";
@@ -20,9 +24,10 @@ export const LAB_URL_PARAM = "lab";
 export const DEFAULT_LAB_SETTINGS: LabSettings = {
   botRules: "legacy",
   telemetry: false,
+  blind: false,
 };
 
-type LabStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+export type LabStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 /** Parses a `lab` URL value. Unknown tokens are ignored; `off` resets everything. */
 export function parseLabParam(raw: string): LabSettings {
@@ -36,6 +41,7 @@ export function parseLabParam(raw: string): LabSettings {
       ? "v2"
       : DEFAULT_LAB_SETTINGS.botRules,
     telemetry: tokens.includes("telemetry"),
+    blind: tokens.includes("blind"),
   };
 }
 
@@ -43,13 +49,15 @@ export function serializeLabSettings(settings: LabSettings): string {
   const tokens = [
     ...(settings.botRules === "v2" ? ["bots-v2"] : []),
     ...(settings.telemetry ? ["telemetry"] : []),
+    ...(settings.blind ? ["blind"] : []),
   ];
   return tokens.length > 0 ? tokens.join(",") : "off";
 }
 
 export function isLabActive(settings: LabSettings): boolean {
   return settings.botRules !== DEFAULT_LAB_SETTINGS.botRules ||
-    settings.telemetry !== DEFAULT_LAB_SETTINGS.telemetry;
+    settings.telemetry !== DEFAULT_LAB_SETTINGS.telemetry ||
+    settings.blind !== DEFAULT_LAB_SETTINGS.blind;
 }
 
 /**
@@ -69,6 +77,8 @@ export function loadLabSettings(
       } else {
         storage?.removeItem(LAB_SETTINGS_STORAGE_KEY);
       }
+      // A lab URL without `blind` ends any running blind test.
+      if (!settings.blind) storage?.removeItem(LAB_BLIND_TEST_STORAGE_KEY);
     } catch {
       // Storage may be unavailable (privacy mode); the URL still applies.
     }
@@ -82,19 +92,41 @@ export function loadLabSettings(
   }
 }
 
-export function describeLabSettings(settings: LabSettings): string {
+/**
+ * Badge text. In blind mode it names only the variant, never the rule set.
+ */
+export function describeLabSettings(
+  settings: LabSettings,
+  blindSlot?: BlindTestSlot | null,
+): string {
+  const rules = !settings.blind
+    ? [settings.botRules === "v2" ? "Bots v2" : "Bots legacy"]
+    : blindSlot
+    ? ["Blindtest", `Variante ${blindSlot.label}`, `Match ${blindSlot.matchNumber}/${blindSlot.total}`]
+    : ["Blindtest abgeschlossen"];
   return [
     "LAB",
-    settings.botRules === "v2" ? "Bots v2" : "Bots legacy",
+    ...rules,
     ...(settings.telemetry ? ["Telemetry"] : []),
   ].join(" · ");
+}
+
+/**
+ * Bot rules for the next match: the blind slot while a blind test runs,
+ * otherwise the explicit lab setting.
+ */
+export function resolveLabBotRules(
+  settings: LabSettings,
+  blindSlot?: BlindTestSlot | null,
+): BotRulesVersion {
+  return settings.blind && blindSlot ? blindSlot.botRules : settings.botRules;
 }
 
 function readWindowSearch(): string {
   return typeof window === "undefined" ? "" : window.location.search;
 }
 
-function readWindowStorage(): LabStorage | null {
+export function readWindowStorage(): LabStorage | null {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
   } catch {
