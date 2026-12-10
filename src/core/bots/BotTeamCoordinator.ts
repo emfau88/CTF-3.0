@@ -4,6 +4,7 @@ import type {
   WorldPosition,
 } from "../actors";
 import type { GameModeId } from "../modes";
+import { enemyKnownToTeam } from "./BotTeamKnowledge";
 import type { ArenaParticipant } from "../spawning";
 import type { WorldMapData, WorldSnapshot } from "../world";
 import {
@@ -125,7 +126,7 @@ export class ArenaBotTeamCoordinator {
     actors: readonly Readonly<ActorState>[],
     snapshot: WorldSnapshot,
   ): void {
-    const enemies = snapshot.actors.filter((candidate) =>
+    const allEnemies = snapshot.actors.filter((candidate) =>
       candidate.lifeState === "active" &&
       candidate.teamId !== null &&
       candidate.teamId !== actors[0]?.teamId
@@ -133,6 +134,17 @@ export class ArenaBotTeamCoordinator {
     const reservations = new Map<string, number>();
     for (const actor of [...actors].sort(actorIdOrder)) {
       const difficulty = this.difficultyFor(actor.id);
+      // v2: the team only shares what one of its players can see.
+      const enemies = difficulty.fairness
+        ? allEnemies.filter((enemy) =>
+          enemyKnownToTeam(
+            enemy,
+            actor.teamId,
+            snapshot,
+            difficulty.awarenessRange,
+          )
+        )
+        : allEnemies;
       const personality = this.personalityByActorId.get(actor.id);
       if (!difficulty.coordinatesCombatTargets) {
         this.assignments.set(actor.id, baseAssignment(actor.id, {
@@ -257,7 +269,7 @@ export class ArenaBotTeamCoordinator {
       const coordinatedObjectives = difficulty.coordinatesObjectives ||
         actorCommand !== "auto";
       const target = difficulty.coordinatesCombatTargets
-        ? coordinatedCombatTarget(actor, snapshot)
+        ? coordinatedCombatTarget(actor, snapshot, difficulty)
         : null;
       this.assignments.set(actor.id, baseAssignment(actor.id, {
         combatTargetActorId: target?.id ?? null,
@@ -344,7 +356,7 @@ export class ArenaBotTeamCoordinator {
       }
       const difficulty = this.difficultyFor(actor.id);
       const target = difficulty.coordinatesCombatTargets
-        ? coordinatedCombatTarget(actor, snapshot)
+        ? coordinatedCombatTarget(actor, snapshot, difficulty)
         : null;
       const coordinatedRole = !carrier &&
           difficulty.landmarkRouteMode === "distributed" &&
@@ -504,12 +516,22 @@ function baseAssignment(
 function coordinatedCombatTarget(
   actor: Readonly<ActorState>,
   snapshot: WorldSnapshot,
+  difficulty: BotDifficultyProfile,
 ): Readonly<ActorState> | null {
   return snapshot.actors
     .filter((candidate) =>
       candidate.lifeState === "active" &&
       candidate.teamId !== null &&
-      candidate.teamId !== actor.teamId
+      candidate.teamId !== actor.teamId &&
+      (
+        !difficulty.fairness ||
+        enemyKnownToTeam(
+          candidate,
+          actor.teamId,
+          snapshot,
+          difficulty.awarenessRange,
+        )
+      )
     )
     .sort((left, right) =>
       targetThreatScore(actor, right, snapshot) -

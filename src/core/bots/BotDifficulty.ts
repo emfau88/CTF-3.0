@@ -53,6 +53,11 @@ export interface BotFairnessTuning {
    * still. Humans strafe while trading shots; legacy bots stand.
    */
   readonly combatStrafeShare: number;
+  /**
+   * Range in which a bot senses an enemy without line of sight (footsteps).
+   * Legacy: 165 px on every difficulty.
+   */
+  readonly proximitySenseRange: number;
 }
 
 export interface BotDifficultyProfile {
@@ -203,6 +208,7 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     grenadeScatterPx: 70,
     reacquireReactionShare: 1,
     combatStrafeShare: .5,
+    proximitySenseRange: 0,
   },
   normal: {
     weaponHoldMinMs: 800,
@@ -213,6 +219,7 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     grenadeScatterPx: 45,
     reacquireReactionShare: .6,
     combatStrafeShare: .75,
+    proximitySenseRange: 80,
   },
   strong: {
     weaponHoldMinMs: 500,
@@ -223,6 +230,7 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     grenadeScatterPx: 25,
     reacquireReactionShare: .4,
     combatStrafeShare: .9,
+    proximitySenseRange: 120,
   },
 };
 
@@ -230,9 +238,25 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
 export const BOT_DIFFICULTY_PROFILES_V2: Readonly<
   Record<BotDifficultyId, BotDifficultyProfile>
 > = {
-  casual: { ...BOT_DIFFICULTY_PROFILES.casual, rules: "v2", fairness: BOT_FAIRNESS_V2.casual },
-  normal: { ...BOT_DIFFICULTY_PROFILES.normal, rules: "v2", fairness: BOT_FAIRNESS_V2.normal },
-  strong: { ...BOT_DIFFICULTY_PROFILES.strong, rules: "v2", fairness: BOT_FAIRNESS_V2.strong },
+  // v2 sight ranges stay close to what a player sees on screen.
+  casual: {
+    ...BOT_DIFFICULTY_PROFILES.casual,
+    rules: "v2",
+    awarenessRange: 650,
+    fairness: BOT_FAIRNESS_V2.casual,
+  },
+  normal: {
+    ...BOT_DIFFICULTY_PROFILES.normal,
+    rules: "v2",
+    awarenessRange: 820,
+    fairness: BOT_FAIRNESS_V2.normal,
+  },
+  strong: {
+    ...BOT_DIFFICULTY_PROFILES.strong,
+    rules: "v2",
+    awarenessRange: 950,
+    fairness: BOT_FAIRNESS_V2.strong,
+  },
 };
 
 export function resolveBotDifficultyProfile(

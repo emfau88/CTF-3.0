@@ -114,6 +114,13 @@ export {
   type BotLocalSteering,
 } from "./BotLocalMovement";
 export {
+  BOT_SEARCH_GIVE_UP_MS,
+  BOT_SEARCH_REACHED_DISTANCE,
   BotTargetSelector,
+  LEGACY_PROXIMITY_SENSE_RANGE,
   type BotTargetSelection,
 } from "./BotTargetSelector";
+export {
+  enemyKnownToTeam,
+  isObjectiveCarrier,
+} from "./BotTeamKnowledge";
