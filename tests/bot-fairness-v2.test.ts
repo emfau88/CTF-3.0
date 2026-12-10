@@ -13,7 +13,9 @@ import {
   BOT_COMBAT_STRAFE_MAX_MS,
   BotCombatStrafe,
   BotProjectileMemory,
+  BotTargetSelector,
   createBotPersonality,
+  enemyKnownToTeam,
   planLocalBotSteering,
   projectileThreatens,
   type ActorState,
@@ -434,4 +436,102 @@ test("v2 strafing never runs into a gap or wall", () => {
   }).filter((frame) => frame.reason === "combat-strafe");
   assert.ok(pitAbove.length > 0);
   assert.ok(pitAbove.every((frame) => frame.direction.y > 0));
+});
+
+/** A bot at (300, 300) and one enemy; optional walls. */
+function perceptionWorld(enemyPosition: { x: number; y: number }, solids: { id: string; x: number; y: number; width: number; height: number }[] = []) {
+  const { world, bot, target } = createDuelWorld(300);
+  world.geometry = { bounds: { minX: 0, minY: 0, maxX: 2_400, maxY: 1_200 }, solids, gaps: [] };
+  target.position = { ...enemyPosition };
+  world.spawnPoints = [
+    { id: "blue-spawn-a", position: { x: 2_100, y: 300 }, teamId: "blue" },
+    { id: "red-spawn-a", position: { x: 200, y: 900 }, teamId: "red" },
+  ];
+  return { world, bot, target };
+}
+
+test("v2 senses enemies behind walls only at short range", () => {
+  // Enemy 140 px away, wall in between.
+  const wall = { id: "wall", x: 360, y: 250, width: 20, height: 100 };
+  const select = (profile: BotDifficultyProfile, distance: number) => {
+    const { world, bot } = perceptionWorld({ x: 300 + distance, y: 300 }, [wall]);
+    const selector = new BotTargetSelector(profile, createBotPersonality(bot.id, 1));
+    return selector.select(bot, createWorldSnapshot(world), FRAME_MS);
+  };
+  assert.equal(select(BOT_DIFFICULTY_PROFILES.normal, 140).perceptionReason, "proximity");
+  assert.equal(select(BOT_DIFFICULTY_PROFILES_V2.strong, 110).perceptionReason, "proximity");
+  assert.notEqual(select(BOT_DIFFICULTY_PROFILES_V2.strong, 140).perceptionReason, "proximity");
+  assert.notEqual(select(BOT_DIFFICULTY_PROFILES_V2.casual, 110).perceptionReason, "proximity");
+});
+
+test("v2 has no radar: an unseen enemy is searched for, not tracked", () => {
+  // Enemy far away behind a long wall with a passage at the bottom.
+  const wall = { id: "wall", x: 1_000, y: 0, width: 40, height: 1_000 };
+  const enemyAt = { x: 1_800, y: 700 };
+  const legacy = (() => {
+    const { world, bot } = perceptionWorld(enemyAt, [wall]);
+    const selector = new BotTargetSelector(BOT_DIFFICULTY_PROFILES.normal, createBotPersonality(bot.id, 1));
+    return selector.select(bot, createWorldSnapshot(world), FRAME_MS);
+  })();
+  // Legacy knows the real position.
+  assert.deepEqual(legacy.target?.position, enemyAt);
+  assert.equal(legacy.targetPerceived, false);
+
+  const { world, bot } = perceptionWorld(enemyAt, [wall]);
+  const selector = new BotTargetSelector(BOT_DIFFICULTY_PROFILES_V2.strong, createBotPersonality(bot.id, 1));
+  const v2 = selector.select(bot, createWorldSnapshot(world), FRAME_MS);
+  assert.equal(v2.perceptionReason, "search");
+  assert.equal(v2.targetPerceived, false);
+  // It heads for the map centre or the enemy spawn (moved onto a navigable
+  // cell), never the real position.
+  const patrol = [{ x: 1_200, y: 600 }, { x: 2_100, y: 300 }];
+  const near = (a: { x: number; y: number }, b: { x: number; y: number }, range: number) =>
+    Math.hypot(a.x - b.x, a.y - b.y) <= range;
+  assert.ok(patrol.some((point) => near(point, v2.target!.position, 48)), JSON.stringify(v2.target!.position));
+  assert.ok(!near(enemyAt, v2.target!.position, 200));
+});
+
+test("v2 searches the last known position, then patrols", () => {
+  const wall = { id: "wall", x: 1_000, y: 0, width: 40, height: 1_200 };
+  const { world, bot, target } = perceptionWorld({ x: 700, y: 300 }, [wall]);
+  const selector = new BotTargetSelector(BOT_DIFFICULTY_PROFILES_V2.strong, createBotPersonality(bot.id, 1));
+  world.timeMs = 0;
+  assert.equal(selector.select(bot, createWorldSnapshot(world), FRAME_MS).perceptionReason, "visible");
+  // The enemy runs behind the wall; memory runs out after 1.25 s.
+  target.position = { x: 1_800, y: 700 };
+  world.timeMs = 2_000;
+  const lead = selector.select(bot, createWorldSnapshot(world), FRAME_MS);
+  assert.equal(lead.perceptionReason, "search");
+  assert.deepEqual(lead.target?.position, { x: 700, y: 300 });
+  // Reaching the spot without finding anyone: patrol instead.
+  bot.position = { x: 690, y: 300 };
+  world.timeMs = 3_000;
+  const patrol = selector.select(bot, createWorldSnapshot(world), FRAME_MS);
+  assert.equal(patrol.perceptionReason, "search");
+  assert.notDeepEqual(patrol.target?.position, { x: 700, y: 300 });
+  assert.notDeepEqual(patrol.target?.position, target.position);
+});
+
+test("v2 team knowledge: seen by a teammate or carrying an objective", () => {
+  const wall = { id: "wall", x: 1_000, y: 0, width: 40, height: 1_200 };
+  const { world, target } = perceptionWorld({ x: 1_800, y: 700 }, [wall]);
+  assert.equal(enemyKnownToTeam(target, "red", createWorldSnapshot(world), 950), false);
+  const scout = createActorState({ id: "red-scout", kind: "bot", teamId: "red", position: { x: 1_500, y: 700 }, radius: 16 });
+  world.actors.push(scout);
+  assert.equal(enemyKnownToTeam(target, "red", createWorldSnapshot(world), 950), true);
+  // Out of the scout's range.
+  scout.position = { x: 1_100, y: 100 };
+  assert.equal(enemyKnownToTeam(target, "red", createWorldSnapshot(world), 650), false);
+});
+
+test("v2 ignores team assignments of enemies nobody on the team sees", () => {
+  const wall = { id: "wall", x: 1_000, y: 0, width: 40, height: 1_200 };
+  const { world, bot, target } = perceptionWorld({ x: 1_800, y: 700 }, [wall]);
+  const legacy = new BotTargetSelector(BOT_DIFFICULTY_PROFILES.normal, createBotPersonality(bot.id, 1))
+    .select(bot, createWorldSnapshot(world), FRAME_MS, target.id);
+  assert.equal(legacy.perceptionReason, "team-assignment");
+  assert.deepEqual(legacy.target?.position, target.position);
+  const v2 = new BotTargetSelector(BOT_DIFFICULTY_PROFILES_V2.normal, createBotPersonality(bot.id, 1))
+    .select(bot, createWorldSnapshot(world), FRAME_MS, target.id);
+  assert.equal(v2.perceptionReason, "search");
 });

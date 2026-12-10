@@ -34,6 +34,7 @@ export {
   isBotRulesVersion,
   resolveBotDifficultyProfile,
   BotTargetSelector,
+  enemyKnownToTeam,
   BotUtilityArbiter,
   BotLandmarkRoutePlanner,
   createBotArchetypePersonality,
