@@ -22,7 +22,8 @@ Baseline-Dateien oben bleiben unberührt.
 | URL-Zusatz | Wirkung |
 | --- | --- |
 | `?lab=bots-v2` | Bots nutzen die Regeln `v2`. Die Badge „LAB · Bots v2“ erscheint oben links im Match. |
-| `?lab=bots-v2,telemetry` | zusätzlich Owner-Telemetrie (ab PR 3) |
+| `?lab=bots-v2,telemetry` | zusätzlich Owner-Telemetrie mit Fragebogen und JSON-Export im Ergebnisdialog |
+| `?lab=blind,telemetry` | Blindtest A-B-B-A-B-A mit verdeckter Zuordnung, siehe [Owner-Spieltest](OWNER_PLAYTEST.md) |
 | `?lab=off` | zurück zum ausgelieferten Verhalten |
 
 Der Schalter wird im Browser gespeichert (`localStorage`, Schlüssel
