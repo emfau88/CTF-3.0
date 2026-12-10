@@ -70,6 +70,7 @@ Zwei Punkte müssen inzwischen aktualisiert werden:
 - `ArenaBotControllerGroupOptions` ersetzt die fehleranfällige öffentliche Positionsargumentliste und reicht die gewählten Profile an TDM, Classic CTF und One Flag weiter.
 - Team-Vorgaben können intern pro Bot über `difficultyByActorId` überschrieben werden. Die Quick-Play-Oberfläche bleibt bewusst bei einer Stufe pro Team, damit die Konfiguration schnell lesbar bleibt.
 - Liga-Partien verwenden vorerst bewusst das unveränderte Normal-Profil, solange keine Progressionsregel beschlossen wurde.
+  *Nachtrag 2026-12-10: überholt. Im Contender-Circuit spielen die gegnerischen Bots in Runde 3 auf Hard (`opponentBotDifficulties` in `src/meta/league/leagueCatalog.ts`, je Runde indiziert).*
 - Schaden, Bewegungsgeschwindigkeit und Objective-Regeln bleiben unverändert.
   Phase 2 verband zunächst Wahrnehmung, Reaktion, Zielwechsel, Jitter und
   Vorhersage; Phase 6 ergänzt darauf aufbauend die strategischen Unterschiede.
