@@ -634,9 +634,24 @@ der Abnahme von M1.
     Linksklick. Das ersetzt die Direktfeuer-Kürzel aus der
     Steuerungs-Korrektur vom 2026-09-04.
   - Pulse und Shard sind optisch zu ähnlich.
-  - Perspektive: Grafik schräg von oben, Kollision flach; das erschwert das
-    Einschätzen von Schusslinien. Prüfung in M3 mit Overlay und
-    Schuss-Telemetrie.
+  - Perspektive: Die Ursache ist weniger der Blickwinkel als die fehlende
+    Deckung von Grafik und Kollision. Das Overlay aller drei Premium-Karten
+    (2026-12-10) fand:
+    - Temple, rote Seite: sechs Deckungsinseln 30–50 px neben ihrer
+      Kollision. Am 2026-12-11 behoben, indem die Grafik an die symmetrische
+      Kollision angepasst wurde; das Gameplay bleibt unverändert.
+    - Offen, Temple: Der Arm des Galerie-Eckkübels ragt auf beiden Seiten
+      38 px über die Zeichnung in den Boden. Ein Kürzen auf die gezeichnete
+      Form verschob Temple-CTF-Botwerte stark in beide Richtungen (40 Seeds,
+      Captures je Lauf: `legacy` 2v2 1,10 → 0,63, `v2` 2v2 0,33 → 0,93,
+      `v2` 4v4 0,30 → 0,07). Erst die Bot-Routen an dieser Stelle prüfen.
+    - Offen: Helix-Terminals (rund gezeichnet, eckig kollidierend);
+      Barrierenrahmen auf Foundry und Kübelränder auf Helix lassen Schüsse
+      durch; Randmaschinen auf Foundry ohne Kollision; die Ecken auf Temple
+      sind Treppenstufen.
+    - Wandtreffer-Telemetrie verworfen (Owner, 2026-12-11): Spieler schießen
+      oft absichtlich vorausschauend auf Ecken, die Zahl wäre nicht
+      aussagekräftig.
 
 ## Phase 6 – Karriereausbau, Variante B
 

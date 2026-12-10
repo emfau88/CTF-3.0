@@ -162,6 +162,21 @@ menschlichen Abnahme unveraendert aus
 Edit-Ziel und technische Leitplanken stehen in
 `docs/concepts/foundry-circuit-rebuild-target-v2-prompt.md`.
 
+## Temple of the Drowned Sun: Spiegelkorrektur der roten Seite
+
+Am 2026-12-11 wurden `public/assets/jungle-temple/arena-master-v2.png` und
+`public/assets/map-previews/drowned-sun-temple-v2-overview.png` lokal
+nachbearbeitet, ohne neue Bildgenerierung:
+
+- Die Kollision der Karte ist spiegelsymmetrisch, das Bild war es auf der
+  roten (östlichen) Seite nicht. Sechs Deckungsinseln lagen dort 30–50 px
+  neben ihrer Kollision und hatten teils eine andere Form.
+- Für jede dieser Inseln wurde der gespiegelte Ausschnitt der blauen Seite
+  samt 20 px Bodenrand mit weich auslaufender Maske eingesetzt (Pillow,
+  horizontal gespiegelt, keine Skalierung des Masters).
+- Bildgröße, Farbtyp (RGB) und alle übrigen Pixel bleiben unverändert. Der
+  vorherige Stand ist über die Git-Historie wiederherstellbar.
+
 ## Arena-Twilight-Menüassets
 
 Die folgenden Assets wurden am 2026-08-24 mit dem eingebauten

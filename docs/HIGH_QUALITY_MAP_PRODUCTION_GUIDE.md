@@ -95,7 +95,9 @@ Technische Grenzen:
 - **Ist-Stand der Sprungregel (Audit 2026-12-10):** Während eines Sprungs
   ignoriert die Kollision alle Solids, sobald die Sprunghöhe
   `solidClearHeight` übersteigt (`applyWorldCollision.ts`). Spieler können
-  dadurch jedes Hindernis bis ca. 212 px Tiefe überspringen. Bots springen
+  dadurch jedes Hindernis bis ca. 212 px Tiefe überspringen (rechnerische
+  Obergrenze; in der Simulation vom 2026-12-11 gelang ein gehaltener Sprung
+  je nach Absprungpunkt über 140–180 px, ein kurz angetippter über keins). Bots springen
   nur über die authored Vault-Links. Ob das so bleibt (z. B. nur
   niedrige Deckung überspringbar, Vollwände nie), ist Owner-Entscheidung
   **K1** im [Umsetzungsplan](audits/2026-12-10-gameplay/UMSETZUNGSPLAN.md),
@@ -255,6 +257,11 @@ Regeln ergeben:
 - Für jeden Fix sowohl gesperrte Deko-Stichproben als auch ausdrücklich offene
   Boden-Stichproben in Maptests festhalten. Nur „irgendwo gibt es blockierte
   Samples“ ist als Regressionstest zu schwach.
+- Gespiegelte Kollision setzt ein gespiegeltes Bild voraus. Temple hatte bis
+  2026-12-11 eine symmetrische Kollision, aber eine abweichend gezeichnete
+  rote Seite; sechs Deckungsinseln lagen 30–50 px neben ihrer Kollision. Der
+  Maptest prüft nur die Symmetrie der Daten. Deshalb bei jeder symmetrischen
+  Karte beide Hälften im Overlay vergleichen, nicht nur eine.
 - `collisionDebug=1` dient zum Vergleich von rohem Solid und effektiver
   Actor-Sperrzone. `clearanceHeatmap=1` zeigt zusätzlich, ob sichtbarer Boden
   unbeabsichtigt eng wird. Beide Ansichten und ein normaler Matchstart gehören
