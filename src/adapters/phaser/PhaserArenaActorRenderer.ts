@@ -18,6 +18,7 @@ import {
 import {
   V2_CHARACTER_DIRECTIONS,
   V2_CHARACTER_SKINS,
+  V2BotCharacterFacing,
   resolveV2CharacterPresentation,
   v2CharacterAnimationKey,
   v2CharacterAnimationState,
@@ -26,6 +27,7 @@ import {
   v2CharacterDirectionRow,
   v2CharacterFrame,
   type V2CharacterAnimationState,
+  type V2CharacterDirection,
   type V2CharacterPresentation,
   type V2CharacterRosterPresentation,
   type V2CharacterSkinConfig,
@@ -43,6 +45,8 @@ interface ArenaActorView {
   readonly playerMarker: Phaser.GameObjects.Graphics | null;
   readonly shieldLabel: Phaser.GameObjects.Text;
   readonly character: V2CharacterPresentation;
+  /** Null for human players, whose sprite follows their input directly. */
+  readonly botFacing: V2BotCharacterFacing | null;
   idleStartedAtMs: number;
   statusSignature: string;
   shieldBucket: number;
@@ -60,6 +64,9 @@ export class PhaserArenaActorRenderer {
     private readonly scene: Phaser.Scene,
     private readonly playerSkinId: V2PlayerSkinId,
     private readonly rosterPresentation?: V2CharacterRosterPresentation,
+    private readonly humanActorIds: readonly ActorId[] = [
+      PRIMARY_CONTROLLED_ACTOR_ID,
+    ],
   ) {
     ensurePlayerSkinAnimations(scene);
   }
@@ -136,7 +143,12 @@ export class PhaserArenaActorRenderer {
       .setRotation(actor.lifeState === "falling" ? fallProgress * 1.3 : 0)
       .setAlpha(active ? 1 : Math.max(.05, 1 - fallProgress))
       .setVisible(actor.lifeState !== "dead");
-    updateActorSprite(view.sprite, view.character, actor);
+    updateActorSprite(
+      view.sprite,
+      view.character,
+      actor,
+      view.botFacing?.update(actor) ?? v2CharacterDirection(actor),
+    );
     const isIdle = v2CharacterAnimationState(actor) === "idle";
     if (!isIdle) view.idleStartedAtMs = this.scene.time.now;
     const idleMotion = isIdle && view.character.skin
@@ -233,6 +245,9 @@ export class PhaserArenaActorRenderer {
       playerMarker,
       shieldLabel,
       character,
+      botFacing: this.humanActorIds.includes(actor.id)
+        ? null
+        : new V2BotCharacterFacing(),
       idleStartedAtMs: this.scene.time.now,
       statusSignature: "",
       shieldBucket: -1,
@@ -439,16 +454,17 @@ function updateActorSprite(
   sprite: Phaser.GameObjects.Sprite,
   character: V2CharacterPresentation,
   actor: Readonly<ActorState>,
+  direction: V2CharacterDirection,
 ): void {
-  updatePlayerSkinSprite(sprite, character.skin, actor);
+  updatePlayerSkinSprite(sprite, character.skin, actor, direction);
 }
 
 function updatePlayerSkinSprite(
   sprite: Phaser.GameObjects.Sprite,
   skin: V2CharacterSkinConfig,
   actor: Readonly<ActorState>,
+  direction: V2CharacterDirection,
 ): void {
-  const direction = v2CharacterDirection(actor);
   const state = v2CharacterAnimationState(actor);
   const columns = v2CharacterColumns(skin, state, direction);
   if (columns.length > 1) {
@@ -456,7 +472,7 @@ function updatePlayerSkinSprite(
     return;
   }
   sprite.stop();
-  sprite.setFrame(v2CharacterFrame(skin, actor, state));
+  sprite.setFrame(v2CharacterFrame(skin, actor, state, direction));
 }
 
 function ensurePlayerSkinAnimations(scene: Phaser.Scene): void {

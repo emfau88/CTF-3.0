@@ -79,6 +79,7 @@ export class PhaserArenaRendererPort implements RendererPort {
     cameraMode: ArenaCameraMode = "desktop",
     collisionDiagnostics: ArenaCollisionDiagnostics = "off",
     rosterPresentation?: V2CharacterRosterPresentation,
+    humanActorIds?: readonly ActorId[],
   ) {
     this.cameraController = new PhaserArenaCameraController(
       scene,
@@ -91,6 +92,7 @@ export class PhaserArenaRendererPort implements RendererPort {
       scene,
       playerSkinId,
       rosterPresentation,
+      humanActorIds,
     );
     this.pickupRenderer = new PhaserArenaPickupRenderer(scene);
     this.objectiveRenderer = new PhaserArenaObjectiveRenderer(scene);
