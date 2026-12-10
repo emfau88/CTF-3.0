@@ -3,24 +3,23 @@
 ## Dokumentstatus
 
 - **Status:** ACTIVE – CANONICAL ROADMAP
-- **Letzte Aktualisierung:** 2026-10-07
-- **Aktive Phasen:** Phase 5 – Produktvalidierung und Phase 6 – Karriereausbau
-  (beide `IN PROGRESS`)
-- **Nächstes Gate:** echten Owner-Durchlauf des Sechs-Match-Wegs fortsetzen und
-  Combat-/Versorgungsfeedback auswerten; externe First-Run-Tests bleiben offen.
-- **Kanonischer Integrationsstand:** `main` @ `9794575` (PR #9, 2026-09-30;
-  per GitHub-API am 2026-10-07 geprüft).
-- **Veröffentlichter Stand:** GitHub Pages @ `9794575`; Run `36772659966`
-  am 2026-09-30 erfolgreich. Dialog-Fix, Helix-Kraftfelder und reine
-  Audio-Dateiumbenennung sind integriert.
-- **Fix-Branch:** `codex/league-result-dialog-viewport`; die zusätzliche
-  Todes-Drop-Darstellungskorrektur vom 2026-10-07 ist lokal, noch nicht
-  committed oder veröffentlicht. Sonstiger lokaler WIP bleibt außerhalb
-  des Release-Scopes.
-- **Nächste geplante Umsetzung:** erst Owner-Feedback zu Proving → Contender
-  und die ausdrückliche Apex-Entscheidung;
-  Bulk 5 bleibt bis dahin gesperrt.
-  Der technische Stand steht im [Bulk-Plan](release/PHASE_6_CAREER_EXPANSION_PLAN.md).
+- **Letzte Aktualisierung:** 2026-12-10
+- **Aktive Phasen:** Phase 5b – Gameplay-Kalibrierung, Meilenstein M1
+  „Messbasis und Bot-Fairness“ (`IN PROGRESS`, Schwerpunkt). Phase 5 und
+  Phase 6 bleiben `IN PROGRESS`, ruhen aber bis zur M1-Abnahme.
+- **Nächstes Gate:** M1-Owner-Spieltest (Blindvergleich alte gegen neue
+  Bot-Regeln am Referenz-Slice Helix TDM 2v2 Normal); siehe Phase 5b.
+- **Kanonischer Integrationsstand:** `main` @ `dac0407` (PR #12, 2026-12-10).
+- **Veröffentlichter Stand:** GitHub Pages wird bei jedem Merge in `main`
+  neu gebaut. Seit 2026-12-10 enthalten: Todes-Drop-Darstellung (PR #10),
+  CI-Runner auf Ubuntu 24.04 festgelegt (PR #11), Messwerkzeuge (PR #12).
+- **Grundlage:** [Gameplay- und Release-Audit vom 2026-12-10](audits/2026-12-10-gameplay/README.md)
+  und [Umsetzungsplan](audits/2026-12-10-gameplay/UMSETZUNGSPLAN.md).
+- **Nächste geplante Umsetzung:** M1 gemäß Umsetzungsplan (Labor-Schalter,
+  Telemetrie, Bot-Regelgleichheit, Ausweichen, Zielen, Informationsfairness).
+  Apex/Bulk 5 bleibt gesperrt; der Audit empfiehlt, Apex aus dem ersten
+  Release zu nehmen (Entscheidung K6 offen).
+  Der technische Karrierestand steht im [Bulk-Plan](release/PHASE_6_CAREER_EXPANSION_PLAN.md).
 
 > Diese Datei ist die verbindliche Produkt- und Release-Roadmap für Core Arena.
 > Frühere Produkt-, Audit- und Umsetzungspläne bleiben als historische oder
@@ -134,6 +133,7 @@ Ein Release Candidate liegt erst vor, wenn:
 | 3 – League- und Karrierefluss | Kompakte Teamgründung und geschlossener Proving-Flow | `COMPLETE` | Phase 2 `COMPLETE` |
 | 4 – Relevantes Recruitment | Wahrnehmbare KI-Archetypen ohne Statvorteile | `COMPLETE` | Phase 3 `COMPLETE` |
 | 5 – Produktvalidierung | Getesteter kompletter Release-Slice | `IN PROGRESS` | Phase 4 `COMPLETE` |
+| 5b – Gameplay-Kalibrierung | Faire, lesbare Bots und Kämpfe vor weiterem Content (M1–M3) | `IN PROGRESS` (M1) | Audit vom 2026-12-10, Plan vom Owner freigegeben |
 | 6 – Karriereausbau, Variante B | Erst sechs, nach Abnahme neun Karriere-Matches | `IN PROGRESS` | Proving → Contender technisch abgeschlossen; Owner-Entscheidung vor Apex offen |
 | 7 – Portal-/Build-Vorbereitung | Schlanker Standalone-/CrazyGames-Build | `PLANNED` | Phase 6 `COMPLETE`, Karrierescope abgenommen |
 | 8 – Release-Candidate-QA | Technisch und inhaltlich abgenommener Kandidat | `PLANNED` | Phase 7 `COMPLETE` |
@@ -543,6 +543,49 @@ ein Release-Nachweis aus einer Ein-Personen-Stichprobe wird daraus nicht.
 Testfragen, Stichprobe und Erfolgsschwellen werden vor dem ersten externen Test
 versioniert festgelegt, damit das Gate nicht nachträglich passend gemacht wird.
 
+## Phase 5b – Gameplay-Kalibrierung
+
+**Status:** `IN PROGRESS` – Meilenstein M1 „Messbasis und Bot-Fairness“.
+
+**Warum:** Der [Audit vom 2026-12-10](audits/2026-12-10-gameplay/README.md)
+hat gezeigt, dass Bots schwierigkeitsunabhängige Vorteile haben:
+
+- sie feuern zwei Automatikwaffen abwechselnd;
+- sie weichen jedem Projektil perfekt aus;
+- sie zielen mit Direktwaffen ohne Fehler;
+- sie kennen per Radar die echte Position unsichtbarer Gegner.
+
+Dadurch trennen Easy, Normal und Hard kaum. Dazu kommen Tempo- und
+Lesbarkeitsprobleme (Matchformat, Letalität, Kollisionssemantik). Weiterer
+Karriere-Content baut auf diesem Kern auf; deshalb wird er zuerst kalibriert.
+
+**Arbeitsweise:**
+
+- **Labor-Schalter:** Neue Bot-Regeln laufen hinter `?lab=bots-v2`. Standard
+  bleibt `legacy`, bis der Owner-Spieltest sie abnimmt.
+- **Alter Modus bitgleich:** `legacy` muss in `npm run bot:duel` und
+  `npm run bot:audit:premium` exakt die Baseline liefern.
+- **Merges:** PRs, die das öffentliche Spiel nicht verändern, dürfen nach
+  grüner CI gemergt werden. Der Wechsel des Standards braucht die
+  Owner-Abnahme.
+
+**Meilensteine:**
+
+| Meilenstein | Inhalt | Status | Gate |
+| --- | --- | --- | --- |
+| M1 – Messbasis und Bot-Fairness | Duell-Benchmark und Map-Sonde, Labor-Schalter, Owner-Telemetrie mit Fragebogen, Bot-Waffenregel, Ausweichen, Zielen, Informationsfairness | `IN PROGRESS` | Simulationsziele aus der [Baseline](qa/m1-bot-fairness/BASELINE.md) und Owner-Blindtest A/B |
+| M2 – Matchformat, Druck, Audio | Matchformat nach Teamgröße, Bedrohungs-Token, Quick-Start-Konfiguration; Vorschlag: Audio-Ersatz der 17 WAVs vorziehen | `PLANNED` | M1 abgenommen; Entscheidung zur Audio-Reihenfolge (bisher Phase 9) |
+| M3 – Maps und gemeinsame Regeln | Sprungregel, Foundry Forge, Temple-Spalt und -Diagonalen, Helix-Kerben, Map-Gates; Normsichtfeld, Waffenwechselzeit, Arc-Lash-Kegel, Startrüstung | `PLANNED` | Owner-Entscheidungen K1–K4 |
+
+Detailplanung erfolgt rollierend: Den Detailplan für M2 gibt es erst nach
+der Abnahme von M1.
+
+**Nachweise M1:**
+
+- 2026-12-10, PR #12: `npm run bot:duel` und `npm run map:probe` sind im Repo.
+  Sie reproduzieren die Audit-Werte exakt. Ausgangswerte und Zielwerte stehen
+  in der [Baseline](qa/m1-bot-fairness/BASELINE.md).
+
 ## Phase 6 – Karriereausbau, Variante B
 
 **Status:** `IN PROGRESS` – Proving → Contender ist technisch als
@@ -724,12 +767,15 @@ Datenschutz-/Plattformentscheidung extern versendet:
 | GitHub Actions erzwingt Node 24 für auf Node 20 zielende Action-Versionen | Offizielle Action-Versionen in eigenem Build-Infrastruktur-Slice aktualisieren und vollständige CI/Pages-Pipeline prüfen | Phase 7 |
 | Mobile ist umfangreich, aber nicht abgenommen | Code erhalten, nicht als Releaseversprechen behandeln | nach erstem Portaltest |
 | Build ist für Portale zu groß | aktive Assets, Preload und Messung optimieren | Phase 7 |
-| Audioherkunft ist teilweise unklar | keine frühe Audiointegration; kompletter Rechte-Gate | Phase 9 |
+| Audioherkunft ist teilweise unklar | keine frühe Audiointegration; kompletter Rechte-Gate. Der Audit vom 2026-12-10 empfiehlt, die 17 ausgelieferten WAVs schon in Phase 5b/M2 zu ersetzen, weil die Originalnamen auf Fremdspiele deuten und sie öffentlich ausgeliefert werden. | Phase 9; Vorziehen bei M2-Start entscheiden |
+| Bots haben schwierigkeitsunabhängige Vorteile; Easy/Normal/Hard trennen kaum | Phase 5b/M1 hinter Labor-Schalter, gemessen mit `npm run bot:duel` | Phase 5b |
+| `ubuntu-latest` wechselt das Image (2026-12: 26.04 bricht `playwright install --with-deps`) | Runner auf `ubuntu-24.04` festgelegt (PR #11); Playwright-Update für 26.04 in eigenem Infrastruktur-Slice | Phase 7 |
 | Untracked WIP vermischt sich mit Releasearbeit | Schutzliste und selektives Staging | Phase 0 |
 
 ## Arbeits- und Aktualisierungsregeln
 
-- Jede größere Phase erhält einen kurzen `codex/...`-Branch.
+- Jede größere Phase erhält einen kurzen Branch (`codex/...`, `gameplay/...`,
+  `fix/...` oder `docs/...`).
 - Nach Implementierung folgen Tests, Browserprüfung, manuelle Abnahme, Pull
   Request und Integration in `main`.
 - Die Roadmap wird im selben Commit/PR aktualisiert, wenn eine Phase beginnt,
@@ -746,6 +792,7 @@ Datenschutz-/Plattformentscheidung extern versendet:
 
 | Datum | Entscheidung | Begründung |
 | --- | --- | --- |
+| 2026-12-10 | Phase 5b „Gameplay-Kalibrierung“ vor weiterem Karriere-Content; rollierende Planung mit Masterplan M1–M4 und Detailplan nur für den nächsten Meilenstein. | Der Audit zeigt behebbare Kernprobleme bei Bot-Fairness, Tempo und Kollisionssemantik; späterer Content würde auf ihnen aufbauen. Der Owner hat den Plan freigegeben und autonome Umsetzung erlaubt. |
 | 2026-09-04 | Den technisch grünen Hybridsteuerungs-Branch vor Phase-6-Code sauber integrieren. | Circuit-/Save-Arbeit soll auf dem tatsächlich getesteten Desktop-Steuerungsstand aufbauen; die offene Produktabnahme bleibt davon getrennt. |
 | 2026-09-05 | V3-Karriere vor Apex gegen Schreibkonflikte und Speicherfehler absichern. | Ein längerer Karriereweg ist nur sinnvoll, wenn ein Matchresultat weder verloren gehen noch doppelt zählen kann. |
 | 2026-08-31 | Variante B als 3+3+3-Match-Ausbau planen; zuerst Contender, danach Sechs-Match-Gate, erst dann Apex. | Der Nutzer bevorzugt die längere Karriere; kleine prüfbare Etappen begrenzen Risiko und verhindern ungeprüfte Zusatzlänge. |
@@ -769,6 +816,7 @@ und Veröffentlichungsstand ist im Dokumentstatus und Änderungsverlauf belegt.
 
 | Datum | Änderung |
 | --- | --- |
+| 2026-12-10 | Gameplay- und Release-Audit plus Umsetzungsplan als Repo-Kopie unter `docs/audits/2026-12-10-gameplay/`. Phase 5b mit M1–M3 eingeführt. Integriert: Todes-Drop-Darstellung (PR #10), CI-Runner Ubuntu 24.04 (PR #11; `ubuntu-latest` = 26.04 brach die Playwright-Installation), Duell-Benchmark und Map-Sonde mit Baseline (PR #12). README, Map-Guide und Audit-Status korrigiert. |
 | 2026-10-07 | Owner-Feedback geprüft: Pulse Repeater hat im Qualifier und regulären Helix-Match dieselbe Runtime-Feuerrate (Vergleich von Linksklick/R und drei Framezeiten). Nur Todes-Drop-Darstellung lokal korrigiert: keine Spawnstation, Ringe, Labels oder Spawn-Partikel; Drops behalten Munition und vier Sekunden Lebensdauer. Veröffentlichungsangaben nach API-Abgleich auf `main`/Pages `9794575` berichtigt. Neue Korrektur noch nicht veröffentlicht; Produktabnahme bleibt offen. |
 | 2026-09-30 | Auf ausdrücklichen Owner-Wunsch alle 17 eingecheckten WAV-Dateien funktionsbezogen umbenannt, Ladepfade angepasst und Alt-/Neunamen in `ASSET_PROVENANCE.md` gesichert. Die Audiodaten blieben byteidentisch. Das war eine eng begrenzte Ausnahme von der Audio-Sperre; Klangbearbeitung, Ersatz und Rechteprüfung bleiben Phase 9. Sechs ungetrackte Audio-WIP-Dateien blieben unangetastet. |
 | 2026-09-27 | Owner-Spieltest nach Proving-Match 1 durch abgeschnittenen Fortschrittsdialog blockiert. Ursache in CSS-Containing-Blocks lokal behoben und durch Viewport-Geometrie im vollständigen Karriere-Browsertest abgesichert; 257 Unit-Tests, Typecheck, Build und 13 Browser-E2E grün. Noch keine Veröffentlichung oder erneute Owner-Abnahme behauptet. |

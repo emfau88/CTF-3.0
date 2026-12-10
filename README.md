@@ -152,12 +152,13 @@ the next rival, then compete through the **Proving Circuit**:
 
 1. Team Deathmatch on Helix Canopy
 2. One Flag in the Temple of the Drowned Sun
-3. Classic CTF in the Temple final
+3. Classic CTF in the Foundry Final on Foundry Circuit
 
 Finishing Proving in the top two lets you enter the playable **Contender
 Circuit**, with three more matches: One Flag on Helix Canopy, Team Deathmatch
-on Foundry Circuit and Classic CTF in the Temple of the Drowned Sun. If you do
-not qualify, you can repeat the current circuit without losing earlier
+on Foundry Circuit and Classic CTF in the Temple of the Drowned Sun. In the
+Contender final (round 3) the opposing bots use the Hard profile; every other
+league match uses Normal. If you do not qualify, you can repeat the current circuit without losing earlier
 progress. League HQ tracks each four-team table, match performance and
 cosmetic wingman unlocks. Defeating a rival team can make its fighters
 available in Team Manager. **Apex is visible as a locked preview**, not a
@@ -167,11 +168,11 @@ playable championship or completed career ending.
 
 ## Premium arenas
 
-The current arena roster contains seven playable maps. **Helix Canopy**,
-**Temple of the Drowned Sun** and **Foundry Circuit** are the three premium
-arenas and define the visual, collision and competitive quality target for
-future map work. The remaining arenas are playable iteration and prototype
-spaces.
+The map selection offers three premium arenas: **Helix Canopy**,
+**Temple of the Drowned Sun** and **Foundry Circuit**. They define the visual,
+collision and competitive quality target for future map work. Four older
+prototype maps remain in the code for testing; they can only be opened by URL
+parameter and are not part of the release scope.
 
 ### Helix Canopy
 

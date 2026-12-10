@@ -92,6 +92,15 @@ Technische Grenzen:
 - Echte übereinanderliegende Stockwerke existieren nicht.
 - Sprünge der Bots und Spieler bleiben authored Traversals. Keine zufälligen
   Combat- oder Bunny-Hops einbauen.
+- **Ist-Stand der Sprungregel (Audit 2026-12-10):** Während eines Sprungs
+  ignoriert die Kollision alle Solids, sobald die Sprunghöhe
+  `solidClearHeight` übersteigt (`applyWorldCollision.ts`). Spieler können
+  dadurch jedes Hindernis bis ca. 212 px Tiefe überspringen. Bots springen
+  nur über die authored Vault-Links. Ob das so bleibt (z. B. nur
+  niedrige Deckung überspringbar, Vollwände nie), ist Owner-Entscheidung
+  **K1** im [Umsetzungsplan](audits/2026-12-10-gameplay/UMSETZUNGSPLAN.md),
+  Meilenstein M3. Bis dahin gilt: Eine Wand, die nicht übersprungen werden
+  soll, muss tiefer als 212 px sein.
 - Portale, dynamische Schalter, bewegliche Geometrie und kontrollierbare
   Gefahren sind keine bloßen Mapfeatures. Sie benötigen neue Engine-, Bot-,
   Objective-, Rendering- und Diagnostiksysteme.
@@ -337,8 +346,10 @@ Aktueller technischer Stand:
 
 - Map-ID: `helix-canopy-v2`
 - Welt: `2208×1104`
-- Master: `public/assets/helix-canopy/arena-master.png`
-- 30 innere Solids plus 20 Solids für die geschlossene Kuppel-/Gartenmaske
+- Master: `public/assets/helix-canopy/arena-master-v2.png` (v2.1; die alte
+  `arena-master.png` wird nicht mehr geladen)
+- 32 Solids insgesamt: Kuppelrand, Gartenmaske, Innenplanter und die beiden
+  Terminal-Kraftfelder (Stand 2026-12-10, aus `helixCanopyV2.ts` gezählt)
 - keine Gaps
 - 4 authored Vault-Links
 - 8 Spawnslots
