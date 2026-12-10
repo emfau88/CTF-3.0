@@ -37,10 +37,83 @@ export class BotProjectileMemory {
   }
 }
 
-/** v2 evasion inputs; without them (or with legacy rules) evasion is unchanged. */
+/**
+ * v2: strafe segments last 700-1400 ms on every difficulty. Shorter
+ * segments make a bot slow down near the middle of its path so often that
+ * it is easier, not harder, to hit (measured in the duel benchmark).
+ */
+export const BOT_COMBAT_STRAFE_MIN_MS = 700;
+export const BOT_COMBAT_STRAFE_MAX_MS = 1_400;
+
+/**
+ * v2: sideways strafing while a bot holds its combat position. Segments of
+ * random length alternate left and right; a share of them, depending on the
+ * difficulty, stands still instead. Owned by one bot controller.
+ */
+export class BotCombatStrafe {
+  private lifeKey: string | null = null;
+  private segment = 0;
+  private segmentEndsMs = 0;
+  private sign: 1 | -1 = 1;
+  private moving = false;
+
+  direction(
+    actor: Readonly<ActorState>,
+    target: WorldPosition,
+    snapshot: WorldSnapshot,
+    fairness: BotFairnessTuning,
+  ): WorldPosition | null {
+    const lifeKey = `${actor.id}:${actor.lifeId}`;
+    if (this.lifeKey !== lifeKey) {
+      this.lifeKey = lifeKey;
+      this.segment = 0;
+      this.sign = deterministicUnit(`${lifeKey}:strafe-sign`) < .5 ? 1 : -1;
+      this.startSegment(lifeKey, snapshot.timeMs, fairness);
+    } else if (snapshot.timeMs >= this.segmentEndsMs) {
+      this.segment++;
+      this.sign = this.sign === 1 ? -1 : 1;
+      this.startSegment(lifeKey, snapshot.timeMs, fairness);
+    }
+    if (!this.moving) return null;
+    const axis = normalize({
+      x: target.x - actor.position.x,
+      y: target.y - actor.position.y,
+    });
+    if (axis.x === 0 && axis.y === 0) return null;
+    const preferred = { x: -axis.y * this.sign, y: axis.x * this.sign };
+    if (directionHasClearance(actor, preferred, snapshot)) return preferred;
+    // Wall, gap or arena edge ahead: turn round like a player would.
+    const alternate = { x: -preferred.x, y: -preferred.y };
+    if (!directionHasClearance(actor, alternate, snapshot)) return null;
+    this.sign = this.sign === 1 ? -1 : 1;
+    return alternate;
+  }
+
+  reset(): void {
+    this.lifeKey = null;
+  }
+
+  private startSegment(
+    lifeKey: string,
+    timeMs: number,
+    fairness: BotFairnessTuning,
+  ): void {
+    const key = `${lifeKey}:strafe:${this.segment}`;
+    this.segmentEndsMs = timeMs + BOT_COMBAT_STRAFE_MIN_MS +
+      deterministicUnit(`${key}:length`) *
+        (BOT_COMBAT_STRAFE_MAX_MS - BOT_COMBAT_STRAFE_MIN_MS);
+    this.moving = deterministicUnit(`${key}:moving`) < fairness.combatStrafeShare;
+  }
+}
+
+/** v2 movement inputs; without them (or with legacy rules) steering is unchanged. */
 export interface BotEvasionContext {
   readonly fairness: BotFairnessTuning | null;
   readonly memory: BotProjectileMemory;
+  /** v2: strafe state, used while the bot holds a combat position. */
+  readonly strafe?: BotCombatStrafe;
+  /** v2: position of the enemy the bot holds its position against. */
+  readonly holdAgainst?: WorldPosition | null;
 }
 
 export interface BotLocalSteering {
@@ -50,6 +123,7 @@ export interface BotLocalSteering {
     | "none"
     | "avoid-ally"
     | "evade-projectile"
+    | "combat-strafe"
     | "stuck-recovery";
 }
 
@@ -79,6 +153,21 @@ export function planLocalBotSteering(
       overrideHold: true,
       reason: "evade-projectile",
     };
+  }
+  if (evasion?.fairness && evasion.strafe && evasion.holdAgainst) {
+    const strafe = evasion.strafe.direction(
+      actor,
+      evasion.holdAgainst,
+      snapshot,
+      evasion.fairness,
+    );
+    if (strafe) {
+      return {
+        direction: strafe,
+        overrideHold: true,
+        reason: "combat-strafe",
+      };
+    }
   }
   const allyAvoidance = nearbyAllyAvoidance(actor, snapshot);
   if (!allyAvoidance) {

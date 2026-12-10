@@ -118,6 +118,8 @@ export interface PremiumBotAuditActorMetric {
   readonly pickups: number;
   readonly kills: number;
   readonly deaths: number;
+  /** Deaths by falling into a gap or off the map. */
+  readonly fallDeaths: number;
   readonly damageEventsCaused: number;
   readonly decisionFrames: Readonly<Record<string, number>>;
   readonly commandMeasuredFrames: number;
@@ -184,6 +186,8 @@ export interface PremiumBotAuditAggregate {
   readonly maximumWeaponlessStandoffMs: number;
   readonly blockedGoalFrameRatio: number;
   readonly pathMissFrameRatio: number;
+  /** Fall deaths of all actors in all runs of this configuration. */
+  readonly fallDeaths: number;
   readonly maximumP95DecisionCpuMsPerFrame: number;
   readonly commandProfiles: Readonly<Record<string, {
     readonly runs: number;
@@ -260,6 +264,7 @@ interface MutableActorMetric {
   pickups: number;
   kills: number;
   deaths: number;
+  fallDeaths: number;
   damageEventsCaused: number;
   readonly decisionFrames: Record<string, number>;
   commandMeasuredFrames: number;
@@ -697,6 +702,7 @@ function createMutableMetric(
     pickups: 0,
     kills: 0,
     deaths: 0,
+    fallDeaths: 0,
     damageEventsCaused: 0,
     decisionFrames: {},
     commandMeasuredFrames: 0,
@@ -881,7 +887,12 @@ function captureEventMetrics(
     if (event.type === "actor.died") {
       if (event.targetActorId) {
         const victim = metrics.get(event.targetActorId);
-        if (victim) victim.deaths += 1;
+        if (victim) {
+          victim.deaths += 1;
+          if ((event.payload as { readonly reason?: unknown } | undefined)?.reason === "fall") {
+            victim.fallDeaths += 1;
+          }
+        }
       }
       if (event.sourceActorId && event.sourceActorId !== event.targetActorId) {
         const killer = metrics.get(event.sourceActorId);
@@ -1080,6 +1091,7 @@ function freezeMetric(
     pickups: metric.pickups,
     kills: metric.kills,
     deaths: metric.deaths,
+    fallDeaths: metric.fallDeaths,
     damageEventsCaused: metric.damageEventsCaused,
     decisionFrames: { ...metric.decisionFrames },
     commandMeasuredFrames: metric.commandMeasuredFrames,
@@ -1376,6 +1388,7 @@ function createAggregates(
           actors.reduce((sum, actor) => sum + actor.pathMissFrames, 0),
           activeFrames,
         ), 4),
+        fallDeaths: actors.reduce((sum, actor) => sum + actor.fallDeaths, 0),
         maximumP95DecisionCpuMsPerFrame: Math.max(
           0,
           ...selected.map((run) => run.p95DecisionCpuMsPerFrame),
@@ -1409,8 +1422,8 @@ export function formatPremiumBotAuditMarkdown(
     "",
     "## Aggregierte Ergebnisse",
     "",
-    "| Map | Modus | Team | Laeufe | Kritisch | Warnungen | Score Avg | Flag-Pickups Avg | Captures Avg | Weg/s | max. Move-Stall | max. stiller Hold | max. waffenloser Hold | blockierte Ziele | Pfadfehler | KI p95 |",
-    "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| Map | Modus | Team | Laeufe | Kritisch | Warnungen | Score Avg | Flag-Pickups Avg | Captures Avg | Weg/s | max. Move-Stall | max. stiller Hold | max. waffenloser Hold | blockierte Ziele | Pfadfehler | Sturz-Tode | KI p95 |",
+    "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...report.aggregates.map((aggregate) => [
       aggregate.mapId,
       labelForMode(aggregate.modeId),
@@ -1427,6 +1440,7 @@ export function formatPremiumBotAuditMarkdown(
       `${aggregate.maximumWeaponlessStandoffMs} ms`,
       percent(aggregate.blockedGoalFrameRatio),
       percent(aggregate.pathMissFrameRatio),
+      aggregate.fallDeaths,
       `${aggregate.maximumP95DecisionCpuMsPerFrame} ms`,
     ].join(" | ").replace(/^/, "| ").replace(/$/, " |")),
     "",

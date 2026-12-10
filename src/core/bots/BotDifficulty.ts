@@ -48,6 +48,11 @@ export interface BotFairnessTuning {
    * reaction time applies again before the bot fires.
    */
   readonly reacquireReactionShare: number;
+  /**
+   * Share of combat-hold time the bot strafes sideways instead of standing
+   * still. Humans strafe while trading shots; legacy bots stand.
+   */
+  readonly combatStrafeShare: number;
 }
 
 export interface BotDifficultyProfile {
@@ -197,6 +202,7 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     directLeadFactor: .2,
     grenadeScatterPx: 70,
     reacquireReactionShare: 1,
+    combatStrafeShare: .5,
   },
   normal: {
     weaponHoldMinMs: 800,
@@ -206,6 +212,7 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     directLeadFactor: .6,
     grenadeScatterPx: 45,
     reacquireReactionShare: .6,
+    combatStrafeShare: .75,
   },
   strong: {
     weaponHoldMinMs: 500,
@@ -215,6 +222,7 @@ export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning
     directLeadFactor: .9,
     grenadeScatterPx: 25,
     reacquireReactionShare: .4,
+    combatStrafeShare: .9,
   },
 };
 
