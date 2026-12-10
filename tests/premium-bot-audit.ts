@@ -2,7 +2,7 @@ import {
   ClassicCtfBotController,
   ClassicCtfMode,
   ArenaBotTeamCoordinator,
-  BOT_DIFFICULTY_PROFILES,
+  resolveBotDifficultyProfile,
   assessCombatOpportunity,
   createArenaRoster,
   createClassicCtfWorldState,
@@ -24,6 +24,7 @@ import {
   type ArenaParticipant,
   type ArenaTeamId,
   type ArenaTeamSize,
+  type BotRulesVersion,
   type ClassicCtfBotControllerDebugState,
   type ClassicCtfTeamCommand,
   type CoreActionIntent,
@@ -71,6 +72,8 @@ export interface PremiumBotAuditOptions {
   readonly durationMs?: number;
   readonly teamSize?: ArenaTeamSize;
   readonly teamSizes?: readonly ArenaTeamSize[];
+  /** Bot rule set under test; defaults to the shipped `legacy` rules. */
+  readonly botRules?: BotRulesVersion;
 }
 
 export interface PremiumBotAuditRunProfile {
@@ -204,6 +207,7 @@ export interface PremiumBotAuditReport {
     readonly maps: readonly string[];
     readonly modes: readonly AuditModeId[];
     readonly deterministicVariation: string;
+    readonly botRules: BotRulesVersion;
   };
   readonly logicInventory: ReturnType<typeof createLogicInventory>;
   readonly runs: readonly PremiumBotAuditRunResult[];
@@ -319,6 +323,7 @@ export function runPremiumBotAudit(
     options.teamSizes ??
       (options.teamSize ? [options.teamSize] : PREMIUM_BOT_AUDIT_DEFAULT_TEAM_SIZES),
   );
+  const botRules = options.botRules ?? "legacy";
   const runs = PREMIUM_BOT_AUDIT_MAPS.flatMap((map) =>
     PREMIUM_BOT_AUDIT_MODES.flatMap((modeId) =>
       teamSizes.flatMap((teamSize) =>
@@ -333,6 +338,7 @@ export function runPremiumBotAudit(
                 ...profile,
                 seed: `${profile.seed}:team-${teamSize}`,
               },
+              botRules,
             }),
         )
       )
@@ -350,6 +356,7 @@ export function runPremiumBotAudit(
       modes: PREMIUM_BOT_AUDIT_MODES,
       deterministicVariation:
         "Stable start-position perturbations; CTF compares auto, defend, follow, attack and a timed command cycle.",
+      botRules,
     },
     logicInventory: createLogicInventory(),
     runs,
@@ -364,7 +371,9 @@ export function runPremiumBotAuditScenario(input: {
   readonly teamSize: ArenaTeamSize;
   readonly durationMs: number;
   readonly profile: PremiumBotAuditRunProfile;
+  readonly botRules?: BotRulesVersion;
 }): PremiumBotAuditRunResult {
+  const botRules = input.botRules ?? "legacy";
   const participants = createArenaRoster(input.teamSize);
   const runtime = new GameplayCoreRuntime({
     mode: createMode(input.modeId, input.map),
@@ -394,6 +403,12 @@ export function runPremiumBotAuditScenario(input: {
     input.map,
     coordinatorParticipants,
     input.profile.usesHumanProxy ? ["blue-player"] : [],
+    botRules === "legacy"
+      ? undefined
+      : new Map(coordinatorParticipants.map((participant) => [
+        participant.actorId,
+        resolveBotDifficultyProfile("normal", botRules),
+      ])),
   );
   const harnesses = participants.map((participant) =>
     createHarness(
@@ -404,6 +419,7 @@ export function runPremiumBotAuditScenario(input: {
       input.profile.usesHumanProxy && participant.actorId === "blue-player"
         ? undefined
         : coordinator,
+      botRules,
     )
   );
   const metrics = new Map(
@@ -562,8 +578,9 @@ function createHarness(
   participant: ArenaParticipant,
   profile: PremiumBotAuditRunProfile,
   coordinator?: ArenaBotTeamCoordinator,
+  botRules: BotRulesVersion = "legacy",
 ): BotHarness {
-  const difficulty = BOT_DIFFICULTY_PROFILES.normal;
+  const difficulty = resolveBotDifficultyProfile("normal", botRules);
   const navigator = new GridBotNavigator(
     V2_BOT_NAVIGATION_CONFIG,
     {
@@ -1388,6 +1405,7 @@ export function formatPremiumBotAuditMarkdown(
     `- Matrix: 3 Maps x 3 Modi x ${report.config.teamSizes.length} Teamgroessen x ${report.config.runsPerMapMode} Laeufe`,
     `- Teamgroessen: ${report.config.teamSizes.map((size) => `${size}v${size}`).join(", ")}`,
     `- Dauer je Lauf: ${report.config.durationMs} ms bei ${report.config.frameDeltaMs} ms/Frame`,
+    `- Bot-Regeln: ${report.config.botRules}`,
     "",
     "## Aggregierte Ergebnisse",
     "",

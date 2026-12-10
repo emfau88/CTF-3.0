@@ -8,6 +8,7 @@ import {
   type V2PlayerSkinId,
 } from "../../../v2Route";
 import { prefersV2TouchControls } from "../../../v2Controls";
+import { loadLabSettings } from "../../../labSettings";
 import {
   ArenaBotControllerGroup,
   ClassicCtfMode,
@@ -208,6 +209,7 @@ export class GameplayV2Scene extends Phaser.Scene {
           red: route.redBotDifficulty,
         },
         personalityByActorId: leaguePersonalityByActorId,
+        botRules: loadLabSettings().botRules,
       });
     this.sound.mute = route.sfx === "off";
     const runtime = new GameplayCoreRuntime({

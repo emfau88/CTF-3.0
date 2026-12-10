@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isBotRulesVersion, type BotRulesVersion } from "../src/core";
 
 export interface DiagnosticsGitMetadata {
   readonly commit: string;
@@ -39,6 +40,14 @@ export function readStringOption(name: string, fallback: string): string {
   if (index < 0) return fallback;
   const value = process.argv[index + 1];
   if (!value || value.startsWith("--")) throw new Error(`${name} requires a value.`);
+  return value;
+}
+
+export function readBotRulesOption(): BotRulesVersion {
+  const value = readStringOption("--bot-rules", "legacy");
+  if (!isBotRulesVersion(value)) {
+    throw new Error("--bot-rules must be legacy or v2.");
+  }
   return value;
 }
 

@@ -2,8 +2,22 @@ import type { ArenaTeamSlot } from "../spawning";
 
 export type BotDifficultyId = "casual" | "normal" | "strong";
 
+/**
+ * Bot rule set. `legacy` is the shipped behaviour; `v2` holds the fairness
+ * changes of milestone M1 and is only active through the lab switch until the
+ * owner playtest accepts it.
+ */
+export type BotRulesVersion = "legacy" | "v2";
+
+export const BOT_RULES_VERSIONS: readonly BotRulesVersion[] = ["legacy", "v2"];
+
+export function isBotRulesVersion(value: unknown): value is BotRulesVersion {
+  return value === "legacy" || value === "v2";
+}
+
 export interface BotDifficultyProfile {
   readonly id: BotDifficultyId;
+  readonly rules: BotRulesVersion;
   readonly reactionMs: number;
   readonly intentCommitMs: number;
   readonly targetCommitMs: number;
@@ -71,6 +85,7 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
 > = {
   casual: {
     id: "casual",
+    rules: "legacy",
     reactionMs: 480,
     intentCommitMs: 900,
     targetCommitMs: 1_150,
@@ -91,6 +106,7 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
   },
   normal: {
     id: "normal",
+    rules: "legacy",
     reactionMs: 300,
     intentCommitMs: 700,
     targetCommitMs: 950,
@@ -111,6 +127,7 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
   },
   strong: {
     id: "strong",
+    rules: "legacy",
     reactionMs: 180,
     intentCommitMs: 520,
     targetCommitMs: 720,
@@ -130,6 +147,24 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
     coordinatesPickups: true,
   },
 };
+
+/** M1 profiles. Each fairness PR adds its fields here; legacy keeps neutral values. */
+export const BOT_DIFFICULTY_PROFILES_V2: Readonly<
+  Record<BotDifficultyId, BotDifficultyProfile>
+> = {
+  casual: { ...BOT_DIFFICULTY_PROFILES.casual, rules: "v2" },
+  normal: { ...BOT_DIFFICULTY_PROFILES.normal, rules: "v2" },
+  strong: { ...BOT_DIFFICULTY_PROFILES.strong, rules: "v2" },
+};
+
+export function resolveBotDifficultyProfile(
+  difficultyId: BotDifficultyId,
+  rules: BotRulesVersion = "legacy",
+): BotDifficultyProfile {
+  return rules === "v2"
+    ? BOT_DIFFICULTY_PROFILES_V2[difficultyId]
+    : BOT_DIFFICULTY_PROFILES[difficultyId];
+}
 
 export function createBotPersonality(
   actorId: string,

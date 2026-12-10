@@ -1,13 +1,14 @@
 import {
-  BOT_DIFFICULTY_PROFILES,
   createTeamDeathmatchWorldState,
   GameplayCoreRuntime,
   HELIX_CANOPY_V2,
+  resolveBotDifficultyProfile,
   TdmBotController,
   TeamDeathmatchMode,
   type ActorState,
   type BotDifficultyId,
   type BotDifficultyProfile,
+  type BotRulesVersion,
   type CoreActionIntent,
   type WorldMapData,
   type WorldPosition,
@@ -62,6 +63,8 @@ export interface BotDuelOptions {
   readonly scenarios?: readonly BotDuelScenario[];
   readonly difficulties?: readonly BotDifficultyId[];
   readonly map?: WorldMapData;
+  /** Bot rule set under test; defaults to the shipped `legacy` rules. */
+  readonly botRules?: BotRulesVersion;
   readonly resolveProfile?: (difficulty: BotDifficultyId) => BotDifficultyProfile;
 }
 
@@ -90,6 +93,7 @@ export interface BotDuelCellResult {
 
 export interface BotDuelReport {
   readonly mapId: string;
+  readonly botRules: BotRulesVersion;
   readonly frameMs: number;
   readonly duelsPerCell: number;
   readonly lanes: Readonly<Record<string, { readonly a: WorldPosition; readonly b: WorldPosition }>>;
@@ -101,8 +105,9 @@ export function runBotDuelBenchmark(options: BotDuelOptions = {}): BotDuelReport
   const duelsPerCell = options.duelsPerCell ?? BOT_DUEL_DEFAULT_DUELS_PER_CELL;
   const scenarios = options.scenarios ?? BOT_DUEL_SCENARIOS;
   const difficulties = options.difficulties ?? BOT_DUEL_DIFFICULTIES;
+  const botRules = options.botRules ?? "legacy";
   const resolveProfile = options.resolveProfile ??
-    ((difficulty: BotDifficultyId) => BOT_DIFFICULTY_PROFILES[difficulty]);
+    ((difficulty: BotDifficultyId) => resolveBotDifficultyProfile(difficulty, botRules));
   const lanes = new Map<number, DuelLane>();
   const cells: BotDuelCellResult[] = [];
   for (const scenario of scenarios) {
@@ -145,6 +150,7 @@ export function runBotDuelBenchmark(options: BotDuelOptions = {}): BotDuelReport
   }
   return {
     mapId: map.id,
+    botRules,
     frameMs: BOT_DUEL_FRAME_MS,
     duelsPerCell,
     lanes: Object.fromEntries([...lanes.entries()].map(([distance, lane]) => [String(distance), lane])),
@@ -313,14 +319,14 @@ export function runBotDuel(
 
 export function formatBotDuelMarkdown(
   report: BotDuelReport,
-  meta: { readonly runId: string; readonly timestamp: string; readonly gitCommit: string; readonly gitDirty: boolean; readonly botRules?: string },
+  meta: { readonly runId: string; readonly timestamp: string; readonly gitCommit: string; readonly gitDirty: boolean },
 ): string {
   const lines = [
     "# Bot-Duell-Benchmark",
     "",
     `- Lauf: ${meta.runId}`,
     `- Git: ${meta.gitCommit}${meta.gitDirty ? " (dirty)" : ""}`,
-    ...(meta.botRules ? [`- Bot-Regeln: ${meta.botRules}`] : []),
+    `- Bot-Regeln: ${report.botRules}`,
     `- Map: ${report.mapId}; ${report.duelsPerCell} Duelle je Zeile und Stufe; ${report.frameMs} ms/Frame; max. ${BOT_DUEL_MAX_FRAMES * BOT_DUEL_FRAME_MS / 1_000} s je Duell`,
     "- Skript-Proxy gegen echten TdmBotController. **Kein menschlicher Spieltest**; die Werte zeigen Richtungen, keine absoluten Siegquoten echter Spieler.",
     "- Statistische Unschärfe bei 40 Duellen: etwa ±8 Prozentpunkte.",

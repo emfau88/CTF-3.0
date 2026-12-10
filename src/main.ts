@@ -62,6 +62,7 @@ import {
 import { createQualifierGuide } from "./qualifierGuide";
 import { persistCareerMatch } from "./persistCareerMatch";
 import { createCareerSaveNotice } from "./careerSaveUi";
+import { describeLabSettings, isLabActive, loadLabSettings } from "./labSettings";
 
 const search = new URLSearchParams(window.location.search);
 const platformServices = createStandalonePlatformServices({
@@ -70,6 +71,8 @@ const platformServices = createStandalonePlatformServices({
   windowPort: window,
 });
 void platformServices.sdk.initialize();
+// Applies and persists a `?lab=` switch on any page, so it survives menu navigation.
+const labSettings = loadLabSettings();
 const matchEntryPoint = readMatchEntryPoint(search);
 const qualifierActive = isQualifierMatch(search);
 const qualifierAttemptKind = readQualifierAttemptKind(search);
@@ -151,6 +154,11 @@ if (showV2Menu) {
     );
     const usesTouchControls = prefersV2TouchControls(activeRoute.controls);
     gameUtility?.classList.toggle("is-touch-controls", usesTouchControls);
+    const labBadge = document.querySelector<HTMLElement>("#v2-lab-badge");
+    if (labBadge && isLabActive(labSettings)) {
+      labBadge.textContent = describeLabSettings(labSettings);
+      labBadge.classList.remove("is-hidden");
+    }
     const activeModeId = activeRoute
       ? modeIdForRoute(activeRoute.mode)
       : "team-deathmatch";

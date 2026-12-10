@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import {
   formatPremiumBotAuditMarkdown,
   PREMIUM_BOT_AUDIT_DEFAULT_DURATION_MS,
@@ -10,6 +10,7 @@ import {
   runPremiumBotAudit,
 } from "../tests/premium-bot-audit";
 import type { ArenaTeamSize } from "../src/core";
+import { readBotRulesOption } from "./diagnosticsOutput";
 
 const runs = readIntegerOption("--runs", PREMIUM_BOT_AUDIT_DEFAULT_RUNS);
 const durationMs = readIntegerOption(
@@ -36,6 +37,7 @@ if (teamSizes.some((teamSize) => ![1, 2, 3, 4].includes(teamSize))) {
   throw new Error("--team-size/--team-sizes only accepts 1, 2, 3 or 4.");
 }
 
+const botRules = readBotRulesOption();
 const timestamp = new Date().toISOString();
 const runId = timestamp.replace(/[:.]/g, "-");
 const git = readGitMetadata();
@@ -43,6 +45,7 @@ const report = runPremiumBotAudit({
   runsPerMapMode: runs,
   durationMs,
   teamSizes,
+  botRules,
 });
 const artifact = {
   runId,
@@ -50,11 +53,13 @@ const artifact = {
   git,
   ...report,
 };
+// Legacy keeps the baseline location; other rule sets get their own folder.
 const outputDirectory = join(
   process.cwd(),
   "diagnostics",
   "bots",
   "premium",
+  ...(botRules === "legacy" ? [] : [botRules]),
 );
 const historyDirectory = join(outputDirectory, "history");
 mkdirSync(historyDirectory, { recursive: true });
@@ -69,6 +74,7 @@ writeFileSync(join(outputDirectory, "latest.json"), json, "utf8");
 writeFileSync(join(outputDirectory, "latest.md"), markdown, "utf8");
 writeFileSync(join(historyDirectory, `${runId}.json`), json, "utf8");
 
+const displayDirectory = relative(process.cwd(), outputDirectory).split("\\").join("/");
 const critical = report.findings.filter((finding) =>
   finding.severity === "critical"
 ).length;
@@ -78,8 +84,9 @@ const warnings = report.findings.filter((finding) =>
 process.stdout.write([
   `Premium bot audit ${runId}`,
   `${report.runs.length} runs; ${critical} critical findings; ${warnings} warnings`,
-  `JSON: diagnostics/bots/premium/latest.json`,
-  `Markdown: diagnostics/bots/premium/latest.md`,
+  `Bot rules: ${botRules}`,
+  `JSON: ${displayDirectory}/latest.json`,
+  `Markdown: ${displayDirectory}/latest.md`,
   "",
 ].join("\n"));
 
