@@ -83,6 +83,7 @@ export {
   BOT_ARCHETYPE_PERSONALITIES,
   BOT_DIFFICULTY_PROFILES,
   BOT_DIFFICULTY_PROFILES_V2,
+  BOT_FAIRNESS_V2,
   BOT_RULES_VERSIONS,
   isBotRulesVersion,
   resolveBotDifficultyProfile,
@@ -92,6 +93,7 @@ export {
   type BotArchetypeId,
   type BotDifficultyId,
   type BotRulesVersion,
+  type BotFairnessTuning,
   type BotDifficultyProfile,
   type BotPersonality,
 } from "./BotDifficulty";

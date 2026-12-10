@@ -15,9 +15,24 @@ export function isBotRulesVersion(value: unknown): value is BotRulesVersion {
   return value === "legacy" || value === "v2";
 }
 
+/**
+ * Fairness tuning of the M1 bot rules (`v2`). Legacy profiles carry `null`,
+ * so every fairness change is skipped and the shipped behaviour stays
+ * bit-identical.
+ */
+export interface BotFairnessTuning {
+  /**
+   * The bot keeps one active weapon like a human holding one trigger. It
+   * switches early only when that weapon cannot be used; otherwise it waits
+   * this long before switching to a clearly better weapon.
+   */
+  readonly weaponHoldMinMs: number;
+}
+
 export interface BotDifficultyProfile {
   readonly id: BotDifficultyId;
   readonly rules: BotRulesVersion;
+  readonly fairness: BotFairnessTuning | null;
   readonly reactionMs: number;
   readonly intentCommitMs: number;
   readonly targetCommitMs: number;
@@ -86,6 +101,7 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
   casual: {
     id: "casual",
     rules: "legacy",
+    fairness: null,
     reactionMs: 480,
     intentCommitMs: 900,
     targetCommitMs: 1_150,
@@ -107,6 +123,7 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
   normal: {
     id: "normal",
     rules: "legacy",
+    fairness: null,
     reactionMs: 300,
     intentCommitMs: 700,
     targetCommitMs: 950,
@@ -128,6 +145,7 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
   strong: {
     id: "strong",
     rules: "legacy",
+    fairness: null,
     reactionMs: 180,
     intentCommitMs: 520,
     targetCommitMs: 720,
@@ -148,13 +166,26 @@ export const BOT_DIFFICULTY_PROFILES: Readonly<
   },
 };
 
-/** M1 profiles. Each fairness PR adds its fields here; legacy keeps neutral values. */
+/** M1 fairness values per difficulty (implementation plan, PR 4–7). */
+export const BOT_FAIRNESS_V2: Readonly<Record<BotDifficultyId, BotFairnessTuning>> = {
+  casual: {
+    weaponHoldMinMs: 1_200,
+  },
+  normal: {
+    weaponHoldMinMs: 800,
+  },
+  strong: {
+    weaponHoldMinMs: 500,
+  },
+};
+
+/** M1 profiles: the legacy profiles plus the fairness tuning. */
 export const BOT_DIFFICULTY_PROFILES_V2: Readonly<
   Record<BotDifficultyId, BotDifficultyProfile>
 > = {
-  casual: { ...BOT_DIFFICULTY_PROFILES.casual, rules: "v2" },
-  normal: { ...BOT_DIFFICULTY_PROFILES.normal, rules: "v2" },
-  strong: { ...BOT_DIFFICULTY_PROFILES.strong, rules: "v2" },
+  casual: { ...BOT_DIFFICULTY_PROFILES.casual, rules: "v2", fairness: BOT_FAIRNESS_V2.casual },
+  normal: { ...BOT_DIFFICULTY_PROFILES.normal, rules: "v2", fairness: BOT_FAIRNESS_V2.normal },
+  strong: { ...BOT_DIFFICULTY_PROFILES.strong, rules: "v2", fairness: BOT_FAIRNESS_V2.strong },
 };
 
 export function resolveBotDifficultyProfile(

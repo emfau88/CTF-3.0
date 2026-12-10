@@ -40,6 +40,9 @@ export interface BotCombatAssessment {
   readonly opportunities: readonly BotWeaponOpportunity[];
 }
 
+/** Score bonus of a weapon that can fire this frame. */
+export const BOT_WEAPON_READY_SCORE_BONUS = .05;
+
 interface TacticalRange {
   readonly minimum: number;
   readonly preferred: number;
@@ -147,7 +150,7 @@ function evaluateWeapon(
   );
   const score = hasAmmo
     ? tactics.baseScore + rangeFit * .22 +
-      (ready ? .05 : 0) +
+      (ready ? BOT_WEAPON_READY_SCORE_BONUS : 0) +
       (geometryAllowsShot ? .04 : -.35) +
       (inTacticalRange ? .08 : -.12)
     : -1;

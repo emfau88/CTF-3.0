@@ -57,6 +57,8 @@ Skript-Proxy gegen echten `TdmBotController`.
 
 - **Die Stufen trennen kaum.** Im Pulse-Duell gegen „average“ liegen Easy und Hard nur 10 Punkte auseinander, und Normal liegt sogar über Hard.
 - **Das Waffen-Interleaving ist der größte Einzelfaktor.** Pulse+Shard liegt gegen „average“ 28–35 Punkte über dem reinen Pulse-Duell, gegen „good“ 65–80 Punkte.
+  - Seit PR 4 misst der Benchmark das Interleaving auch direkt. Die Spalte „Schnelle Wechsel“ zählt Bot-Schüsse mit einer anderen Waffe als der vorige Schuss, weniger als 500 ms danach.
+  - Legacy: 22–32 schnelle Wechsel je Pulse+Shard-Duell; die Bot-DPS steigt von 14–15 (nur Pulse) auf 19–20.
 - **Perfektes Ausweichen** bringt gegen „average“ 5–22 Punkte.
 - **Kein Vorhalt mit Pulse:** Gegen diszipliniertes Strafen gewinnen Bots mit Pulse fast nie.
 
@@ -97,7 +99,10 @@ Details: `diagnostics/bots/premium/latest.md`.
 ## Zielwerte für Meilenstein 1 (Bot-Regeln `v2`)
 
 - **Stufen:** Easy < Normal < Hard, Abstand Easy–Hard mindestens 20 Punkte im Pulse-Duell gegen „average“.
-- **Interleaving:** Pulse+Shard liegt höchstens 10 Punkte über dem reinen Pulse-Duell.
+- **Interleaving:**
+  - Im Pulse+Shard-Duell gibt es höchstens 1 schnellen Wechsel je Duell.
+  - Die Bot-DPS liegt dort nicht über der besten Einzelwaffe.
+  - *Präzisiert in PR 4:* Das ursprüngliche Ziel „Pulse+Shard höchstens 10 Punkte über reinem Pulse“ misst auch die Waffenwahl. Der Proxy nutzt in diesem Szenario nur Pulse, der Bot darf den zielsuchenden Shard wählen, gegen den Strafen kaum hilft. Die Siegquote wird weiter berichtet, ist aber kein reines Interleaving-Maß.
 - **Strafen:** Gegen „good“ gewinnt Hard mit Pulse mindestens 20 %.
 - **Ausweichen:** Easy liegt gegen „average“ höchstens 5 Punkte über dem Wert ohne Ausweichen.
 - **Audit:** 270er-Audit mit 0 kritischen Befunden; TDM-Aktivität mindestens 60 % der Baseline; Objective-Kontakt nicht schlechter als hier.

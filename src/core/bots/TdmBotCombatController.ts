@@ -8,17 +8,23 @@ import {
 import type { ArenaWeaponId } from "../weapons";
 import {
   assessCombatOpportunity,
+  BOT_WEAPON_READY_SCORE_BONUS,
   distanceBetween,
   hasLineOfSight,
+  type BotWeaponOpportunity,
 } from "./BotCombatOpportunity";
 import {
   BOT_DIFFICULTY_PROFILES,
   type BotDifficultyProfile,
+  type BotFairnessTuning,
 } from "./BotDifficulty";
 
 type BotWeaponId = ArenaWeaponId;
 
 export { distanceBetween, hasLineOfSight } from "./BotCombatOpportunity";
+
+/** v2: a held weapon is replaced early only by a clearly better one. */
+export const BOT_WEAPON_SWITCH_SCORE_MARGIN = .08;
 
 export class TdmBotCombatController {
   private targetReactionRemainingMs = 0;
@@ -28,6 +34,9 @@ export class TdmBotCombatController {
   private railTargetKey: string | null = null;
   private railShotSequence = 0;
   private rocketShotSequence = 0;
+  private activeWeaponId: BotWeaponId | null = null;
+  private activeWeaponHeldMs = 0;
+  private activeWeaponLifeKey: string | null = null;
 
   constructor(
     private readonly config: BotCombatConfig = V2_BOT_COMBAT_CONFIG,
@@ -46,6 +55,7 @@ export class TdmBotCombatController {
       0,
       this.rocketDecisionCooldownMs - Math.max(0, deltaMs),
     );
+    if (this.difficulty.fairness) this.updateActiveWeapon(actor, deltaMs);
     const lineOfSight = hasLineOfSight(
       actor.position,
       target.position,
@@ -103,6 +113,28 @@ export class TdmBotCombatController {
     this.resetRailTarget();
     this.railShotSequence = 0;
     this.rocketShotSequence = 0;
+    this.activeWeaponId = null;
+    this.activeWeaponHeldMs = 0;
+    this.activeWeaponLifeKey = null;
+  }
+
+  /** v2: the weapon the bot currently holds (null before the first choice). */
+  get activeWeapon(): BotWeaponId | null {
+    return this.activeWeaponId;
+  }
+
+  private updateActiveWeapon(
+    actor: Readonly<ActorState>,
+    deltaMs: number,
+  ): void {
+    const lifeKey = `${actor.id}:${actor.lifeId}`;
+    if (this.activeWeaponLifeKey !== lifeKey) {
+      this.activeWeaponLifeKey = lifeKey;
+      this.activeWeaponId = null;
+      this.activeWeaponHeldMs = 0;
+      return;
+    }
+    this.activeWeaponHeldMs += Math.max(0, deltaMs);
   }
 
   private updateReactionTarget(
@@ -231,6 +263,12 @@ export class TdmBotCombatController {
       snapshot,
       this.config,
     );
+    if (this.difficulty.fairness) {
+      return this.chooseHeldWeapon(
+        assessment.opportunities,
+        this.difficulty.fairness,
+      );
+    }
     const readyOpportunities = assessment.opportunities.filter((opportunity) =>
       opportunity.ready &&
       opportunity.geometryAllowsShot &&
@@ -249,6 +287,59 @@ export class TdmBotCombatController {
       )
     )?.weaponId ?? null;
   }
+
+  /**
+   * v2 weapon rule: one active weapon at a time. The bot fires it whenever it
+   * is ready and otherwise waits; it does not fill the cooldown with another
+   * weapon. It switches when the active weapon is unusable (no ammo, no shot,
+   * out of tactical range) or, after `weaponHoldMinMs`, when another weapon
+   * scores clearly higher.
+   */
+  private chooseHeldWeapon(
+    opportunities: readonly BotWeaponOpportunity[],
+    fairness: BotFairnessTuning,
+  ): BotWeaponId | null {
+    const usable = opportunities.filter((opportunity) =>
+      opportunity.hasAmmo &&
+      opportunity.geometryAllowsShot &&
+      opportunity.inTacticalRange
+    );
+    const best = [...usable].sort((left, right) =>
+      heldWeaponScore(right) - heldWeaponScore(left) ||
+      left.weaponId.localeCompare(right.weaponId)
+    )[0] ?? null;
+    const active = usable.find((opportunity) =>
+      opportunity.weaponId === this.activeWeaponId
+    ) ?? null;
+    const chosen = !active
+      ? best
+      : best &&
+          best.weaponId !== active.weaponId &&
+          this.activeWeaponHeldMs >= fairness.weaponHoldMinMs &&
+          heldWeaponScore(best) - heldWeaponScore(active) >=
+            BOT_WEAPON_SWITCH_SCORE_MARGIN
+      ? best
+      : active;
+    if (!chosen) return null;
+    if (chosen.weaponId !== this.activeWeaponId) {
+      this.activeWeaponId = chosen.weaponId;
+      this.activeWeaponHeldMs = 0;
+    }
+    if (!chosen.ready) return null;
+    if (chosen.weaponId === "rail" && this.railReactionRemainingMs > 0) {
+      return null;
+    }
+    if (chosen.weaponId === "rocket" && this.rocketDecisionCooldownMs > 0) {
+      return null;
+    }
+    return chosen.weaponId;
+  }
+}
+
+/** Weapon fit without the bonus for being ready this frame. */
+function heldWeaponScore(opportunity: BotWeaponOpportunity): number {
+  return opportunity.score -
+    (opportunity.ready ? BOT_WEAPON_READY_SCORE_BONUS : 0);
 }
 
 function clamp01(value: number): number {
