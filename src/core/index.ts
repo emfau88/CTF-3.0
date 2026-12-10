@@ -51,6 +51,8 @@ export {
   selectBotStrategicPickup,
   projectToNavigablePosition,
   toggleClassicCtfTeamCommand,
+  BOT_STATIONARY_STEP_FRAME_MS,
+  BOT_STATIONARY_STEP_PX,
   GridBotNavigator,
   OneFlagBotController,
   OneFlagBotDecisionController,

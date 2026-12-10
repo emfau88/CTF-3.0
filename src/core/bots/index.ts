@@ -42,6 +42,8 @@ export {
   type OneFlagBotControllerDebugState,
 } from "./OneFlagBotController";
 export {
+  BOT_STATIONARY_STEP_FRAME_MS,
+  BOT_STATIONARY_STEP_PX,
   GridBotNavigator,
   navigationPathExists,
   projectToNavigablePosition,

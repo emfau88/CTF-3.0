@@ -97,6 +97,16 @@ export interface BotNavigator {
   reset(): void;
 }
 
+/**
+ * A bot counts as standing while it moves at most 1.25 px per 34 ms (about
+ * 37 px/s). The step scales with the frame time so the check does not depend
+ * on the display rate: with a fixed 1.25 px per frame, a bot on a 240 Hz
+ * display (0.95 px per frame at full speed) always counted as stuck and kept
+ * running escape moves. At 34 ms per frame the check is unchanged.
+ */
+export const BOT_STATIONARY_STEP_PX = 1.25;
+export const BOT_STATIONARY_STEP_FRAME_MS = 34;
+
 export class GridBotNavigator implements BotNavigator {
   private path: PathWaypoint[] = [];
   private pathIndex = 0;
@@ -370,7 +380,11 @@ export class GridBotNavigator implements BotNavigator {
       this.recoveryStage = 0;
       return;
     }
-    if (distance(position, this.lastPosition) <= 1.25) {
+    if (
+      distance(position, this.lastPosition) <=
+        BOT_STATIONARY_STEP_PX *
+          (Math.max(0, deltaMs) / BOT_STATIONARY_STEP_FRAME_MS)
+    ) {
       this.stationaryMs += Math.max(0, deltaMs);
       return;
     }
