@@ -4,8 +4,11 @@ import {
   createActorState,
   createArenaBotControllerGroup,
   createArenaRoster,
+  createEmptyWorldState,
   createTeamDeathmatchWorldState,
+  createWorldSnapshot,
   GameplayCoreRuntime,
+  GridBotNavigator,
   HELIX_CANOPY_V2,
   TeamDeathmatchMode,
   type BotRulesVersion,
@@ -151,4 +154,32 @@ test("a bot sprite follows its movement, keeps its facing at rest and turns axes
   facing.update(bot);
   bot.lifeState = "active";
   assert.equal(at(0, 0, { x: 1, y: 0 }), "right");
+});
+
+test("a bot moving at full speed on a 360 Hz display does not count as stuck", () => {
+  const world = createEmptyWorldState("bot-navigation-refresh-rate");
+  world.geometry = {
+    bounds: { minX: 0, minY: 0, maxX: 1_200, maxY: 400 },
+    solids: [],
+    gaps: [],
+  };
+  const snapshot = createWorldSnapshot(world);
+  const target = { x: 1_100, y: 200 };
+  const frameMs = 1_000 / 360;
+  const stepPx = 228 * frameMs / 1_000; // full speed: 0.63 px per frame
+  const moving = new GridBotNavigator();
+  let x = 100;
+  for (let elapsedMs = 0; elapsedMs < 2_500; elapsedMs += frameMs) {
+    moving.navigate({ x, y: 200 }, target, "far-target", snapshot, frameMs);
+    x += stepPx;
+  }
+  assert.equal(moving.debugSnapshot().recoveryStage, 0);
+  assert.equal(moving.debugSnapshot().stationaryMs, 0);
+
+  // A bot that really stands still is still detected at the same rate.
+  const blocked = new GridBotNavigator();
+  for (let elapsedMs = 0; elapsedMs < 2_000; elapsedMs += frameMs) {
+    blocked.navigate({ x: 100, y: 200 }, target, "far-target", snapshot, frameMs);
+  }
+  assert.equal(blocked.debugSnapshot().recoveryStage, 3);
 });

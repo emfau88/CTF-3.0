@@ -613,6 +613,27 @@ der Abnahme von M1.
     tatsächlichen Bewegung, und Bots denken im Countdown nicht.
   - Eine Glättung des Abstandhaltens selbst wurde verworfen, weil sie im
     Premium-Audit Classic CTF verschlechterte.
+- 2026-12-10, Owner-Beobachtung „Gegner-Bots stecken in der Basis fest“:
+  - Ursache: Die Feststeck-Erkennung des Navigators zählte einen Bot als
+    stehend, wenn er weniger als 1,25 px pro Frame vorankam. Ab etwa 200 Hz
+    gilt das auch bei voller Geschwindigkeit.
+  - Gemessen auf Helix TDM 2v2, Anteil der Bot-Zeit im Befreiungsmodus:
+    - 360 Hz (Owner-Bildschirm): 94 % mit `legacy`, 74 % mit `v2`;
+    - 240 Hz: 62 %;
+    - 60–165 Hz: höchstens 0,3 %.
+  - Die Erkennung skaliert jetzt mit der Framezeit; danach 0 % bei allen
+    Raten.
+  - Audit (34 ms) und Duell-Benchmark (16 ms) sind bitgleich.
+  - Der erste Owner-Spieltest lief mit diesen Bots; er zählt nicht als
+    Ergebnis.
+- 2026-12-10, weitere Owner-Rückmeldungen, offen:
+  - Die Helix-Terminals sind als runde Kuppel gezeichnet, aber als Rechteck
+    von 124 × 104 px kollidierend (M3, Lesbarkeit).
+  - Waffentasten feuern beim Auswählen (Entscheidung des Owners offen).
+  - Pulse und Shard sind optisch zu ähnlich.
+  - Perspektive: Grafik schräg von oben, Kollision flach; das erschwert das
+    Einschätzen von Schusslinien. Prüfung in M3 mit Overlay und
+    Schuss-Telemetrie.
 
 ## Phase 6 – Karriereausbau, Variante B
 
