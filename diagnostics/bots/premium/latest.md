@@ -1,8 +1,8 @@
 # Premium-Map Bot-Audit
 
-- Lauf: 2026-07-19T18-08-45-590Z
-- Zeitpunkt: 2026-07-19T18:08:45.590Z
-- Git: 72be4a90dd8fb55f3eea36712374eebc9ed98fe6 (dirty)
+- Lauf: 2026-12-10T17-52-05-356Z
+- Zeitpunkt: 2026-12-10T17:52:05.356Z
+- Git: 9794575fa6241f47845fb85352316564789e8d1c (dirty)
 - Matrix: 3 Maps x 3 Modi x 3 Teamgroessen x 10 Laeufe
 - Teamgroessen: 1v1, 2v2, 4v4
 - Dauer je Lauf: 60000 ms bei 34 ms/Frame
@@ -11,135 +11,132 @@
 
 | Map | Modus | Team | Laeufe | Kritisch | Warnungen | Score Avg | Flag-Pickups Avg | Captures Avg | Weg/s | max. Move-Stall | max. stiller Hold | max. waffenloser Hold | blockierte Ziele | Pfadfehler | KI p95 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| helix-canopy-v2 | TDM | 1v1 | 10 | 0 | 0 | 6.4 | 0 | 0 | 125.88 | 170 ms | 816 ms | 748 ms | 9.7 % | 0 % | 0.5964 ms |
-| helix-canopy-v2 | TDM | 2v2 | 10 | 0 | 0 | 13.5 | 0 | 0 | 146.54 | 170 ms | 2516 ms | 1224 ms | 9.6 % | 0 % | 1.0234 ms |
-| helix-canopy-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.1 | 0 | 0 | 159.67 | 102 ms | 2006 ms | 748 ms | 11 % | 0 % | 3.2631 ms |
-| helix-canopy-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 4 | 5.8 | 4 | 212.39 | 68 ms | 272 ms | 0 ms | 3 % | 0 % | 0.5901 ms |
-| helix-canopy-v2 | Classic CTF | 2v2 | 10 | 0 | 0 | 1.8 | 4.6 | 1.8 | 194.64 | 136 ms | 816 ms | 0 ms | 5.8 % | 0 % | 0.9506 ms |
-| helix-canopy-v2 | Classic CTF | 4v4 | 10 | 0 | 0 | 0.6 | 3.3 | 0.6 | 186.61 | 170 ms | 816 ms | 0 ms | 2 % | 0 % | 2.5851 ms |
-| helix-canopy-v2 | One Flag | 1v1 | 10 | 0 | 0 | 4.4 | 7.6 | 4.4 | 200.63 | 136 ms | 714 ms | 0 ms | 0.1 % | 0 % | 1.7686 ms |
-| helix-canopy-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3.3 | 9.2 | 3.3 | 199.21 | 680 ms | 816 ms | 0 ms | 0.2 % | 0 % | 1.2318 ms |
-| helix-canopy-v2 | One Flag | 4v4 | 10 | 0 | 0 | 3.2 | 10.1 | 3.2 | 193.05 | 238 ms | 816 ms | 0 ms | 3.5 % | 0 % | 2.0528 ms |
-| drowned-sun-temple-v2 | TDM | 1v1 | 10 | 0 | 0 | 4.7 | 0 | 0 | 122.21 | 34 ms | 2346 ms | 1020 ms | 3.1 % | 0 % | 1.0313 ms |
-| drowned-sun-temple-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.7 | 0 | 0 | 154.71 | 68 ms | 2618 ms | 1020 ms | 12.8 % | 0 % | 1.1155 ms |
-| drowned-sun-temple-v2 | TDM | 4v4 | 10 | 0 | 0 | 17.4 | 0 | 0 | 173.01 | 170 ms | 2346 ms | 1020 ms | 17.4 % | 0 % | 3.13 ms |
-| drowned-sun-temple-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 3.5 | 4 | 3.5 | 200.2 | 102 ms | 1122 ms | 0 ms | 0.1 % | 0 % | 0.9038 ms |
-| drowned-sun-temple-v2 | Classic CTF | 2v2 | 10 | 0 | 0 | 1.7 | 4 | 1.7 | 190.99 | 170 ms | 1122 ms | 0 ms | 0.2 % | 0 % | 1.6091 ms |
-| drowned-sun-temple-v2 | Classic CTF | 4v4 | 10 | 0 | 2 | 0 | 2.2 | 0 | 187.23 | 102 ms | 816 ms | 0 ms | 0.1 % | 0 % | 3.2287 ms |
-| drowned-sun-temple-v2 | One Flag | 1v1 | 10 | 0 | 0 | 4.6 | 4.8 | 4.6 | 191.85 | 102 ms | 1122 ms | 0 ms | 0 % | 0 % | 1.2565 ms |
-| drowned-sun-temple-v2 | One Flag | 2v2 | 10 | 0 | 0 | 4.2 | 6.5 | 4.2 | 193.75 | 102 ms | 1258 ms | 0 ms | 0 % | 0 % | 1.3168 ms |
-| drowned-sun-temple-v2 | One Flag | 4v4 | 10 | 0 | 0 | 4 | 10 | 4 | 193.06 | 272 ms | 1122 ms | 0 ms | 3.7 % | 0 % | 2.4647 ms |
-| flow-circuit-v2 | TDM | 1v1 | 10 | 0 | 0 | 3.3 | 0 | 0 | 129.67 | 136 ms | 2040 ms | 850 ms | 4.1 % | 0 % | 1.1917 ms |
-| flow-circuit-v2 | TDM | 2v2 | 10 | 0 | 0 | 11.4 | 0 | 0 | 152.41 | 170 ms | 2516 ms | 1224 ms | 10.4 % | 0 % | 1.2253 ms |
-| flow-circuit-v2 | TDM | 4v4 | 10 | 0 | 0 | 17.5 | 0 | 0 | 165.02 | 204 ms | 2550 ms | 1564 ms | 10.1 % | 0 % | 3.3244 ms |
-| flow-circuit-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 3.5 | 4.4 | 3.5 | 205.99 | 34 ms | 850 ms | 0 ms | 0.4 % | 0 % | 1.5212 ms |
-| flow-circuit-v2 | Classic CTF | 2v2 | 10 | 0 | 0 | 1.4 | 3.5 | 1.4 | 194.05 | 136 ms | 1700 ms | 0 ms | 3 % | 0 % | 2.9832 ms |
-| flow-circuit-v2 | Classic CTF | 4v4 | 10 | 0 | 3 | 0.4 | 2.1 | 0.4 | 188.28 | 136 ms | 1394 ms | 0 ms | 0.6 % | 0 % | 4.2065 ms |
-| flow-circuit-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5.2 | 5 | 199.74 | 34 ms | 1428 ms | 0 ms | 0.2 % | 0 % | 1.2396 ms |
-| flow-circuit-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3.5 | 9.1 | 3.5 | 192.6 | 68 ms | 1394 ms | 0 ms | 0 % | 0 % | 1.4968 ms |
-| flow-circuit-v2 | One Flag | 4v4 | 10 | 0 | 1 | 3.6 | 9.2 | 3.6 | 195.27 | 68 ms | 850 ms | 0 ms | 0.9 % | 0 % | 4.0301 ms |
+| helix-canopy-v2 | TDM | 1v1 | 10 | 0 | 0 | 4.2 | 0 | 0 | 125.95 | 68 ms | 2516 ms | 1224 ms | 2.3 % | 0 % | 0.4631 ms |
+| helix-canopy-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.7 | 0 | 0 | 132.12 | 170 ms | 2720 ms | 1224 ms | 1.9 % | 0 % | 0.632 ms |
+| helix-canopy-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.2 | 0 | 0 | 147.28 | 136 ms | 2516 ms | 1156 ms | 10.9 % | 0 % | 1.2073 ms |
+| helix-canopy-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 1.3 | 1.7 | 1.3 | 196.17 | 102 ms | 340 ms | 0 ms | 0 % | 0 % | 0.5122 ms |
+| helix-canopy-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 1.7 | 1.8 | 1.7 | 193.32 | 68 ms | 748 ms | 0 ms | 2.2 % | 0 % | 0.748 ms |
+| helix-canopy-v2 | Classic CTF | 4v4 | 10 | 0 | 4 | 0.5 | 1.1 | 0.5 | 188.54 | 272 ms | 816 ms | 0 ms | 1.1 % | 0 % | 1.3493 ms |
+| helix-canopy-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 201.93 | 34 ms | 374 ms | 0 ms | 0 % | 0 % | 0.6181 ms |
+| helix-canopy-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3.8 | 8.2 | 3.8 | 188.91 | 34 ms | 952 ms | 0 ms | 0.1 % | 0 % | 0.8562 ms |
+| helix-canopy-v2 | One Flag | 4v4 | 10 | 0 | 0 | 3.4 | 10.1 | 3.4 | 187.53 | 170 ms | 816 ms | 0 ms | 1.7 % | 0 % | 1.2545 ms |
+| drowned-sun-temple-v2 | TDM | 1v1 | 10 | 0 | 0 | 3 | 0 | 0 | 140.76 | 102 ms | 1904 ms | 1020 ms | 2.6 % | 0 % | 0.4702 ms |
+| drowned-sun-temple-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.9 | 0 | 0 | 158.22 | 204 ms | 3162 ms | 1020 ms | 5.7 % | 0 % | 0.6578 ms |
+| drowned-sun-temple-v2 | TDM | 4v4 | 10 | 0 | 0 | 16.5 | 0 | 0 | 175.49 | 170 ms | 1938 ms | 1394 ms | 11.1 % | 0 % | 1.3027 ms |
+| drowned-sun-temple-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 1.6 | 2.8 | 1.6 | 201.54 | 68 ms | 850 ms | 0 ms | 1.1 % | 0 % | 0.5474 ms |
+| drowned-sun-temple-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 1 | 1.8 | 1 | 200.02 | 136 ms | 1122 ms | 0 ms | 1.6 % | 0 % | 0.8293 ms |
+| drowned-sun-temple-v2 | Classic CTF | 4v4 | 10 | 0 | 5 | 0.2 | 0.7 | 0.2 | 197.31 | 238 ms | 816 ms | 0 ms | 0.7 % | 0 % | 1.3712 ms |
+| drowned-sun-temple-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 204.81 | 34 ms | 374 ms | 0 ms | 0 % | 0 % | 0.5486 ms |
+| drowned-sun-temple-v2 | One Flag | 2v2 | 10 | 0 | 0 | 4.3 | 8.2 | 4.3 | 196.25 | 34 ms | 1020 ms | 0 ms | 0 % | 0 % | 0.9511 ms |
+| drowned-sun-temple-v2 | One Flag | 4v4 | 10 | 0 | 0 | 2.8 | 11.9 | 2.8 | 194.55 | 204 ms | 1224 ms | 0 ms | 3.4 % | 0 % | 1.4518 ms |
+| flow-circuit-v2 | TDM | 1v1 | 10 | 0 | 0 | 2.8 | 0 | 0 | 123.92 | 136 ms | 2754 ms | 1224 ms | 1.1 % | 0 % | 0.5132 ms |
+| flow-circuit-v2 | TDM | 2v2 | 10 | 0 | 0 | 9.2 | 0 | 0 | 145.92 | 34 ms | 2584 ms | 1224 ms | 2.2 % | 0 % | 0.7504 ms |
+| flow-circuit-v2 | TDM | 4v4 | 10 | 0 | 0 | 17.2 | 0 | 0 | 166.58 | 170 ms | 2924 ms | 1088 ms | 5.7 % | 0 % | 1.5269 ms |
+| flow-circuit-v2 | Classic CTF | 1v1 | 10 | 0 | 0 | 0.5 | 1.9 | 0.5 | 202.69 | 34 ms | 612 ms | 0 ms | 0.3 % | 0 % | 0.8298 ms |
+| flow-circuit-v2 | Classic CTF | 2v2 | 10 | 0 | 1 | 0.7 | 1.2 | 0.7 | 197.11 | 238 ms | 986 ms | 0 ms | 1.7 % | 0 % | 1.0583 ms |
+| flow-circuit-v2 | Classic CTF | 4v4 | 10 | 0 | 8 | 0 | 0.2 | 0 | 196.07 | 170 ms | 816 ms | 0 ms | 0.4 % | 0 % | 1.7904 ms |
+| flow-circuit-v2 | One Flag | 1v1 | 10 | 0 | 0 | 5 | 5 | 5 | 206.33 | 34 ms | 646 ms | 0 ms | 0 % | 0 % | 0.833 ms |
+| flow-circuit-v2 | One Flag | 2v2 | 10 | 0 | 0 | 3 | 9.6 | 3 | 195.93 | 102 ms | 1462 ms | 0 ms | 0 % | 0 % | 1.0461 ms |
+| flow-circuit-v2 | One Flag | 4v4 | 10 | 0 | 0 | 2.4 | 10.8 | 2.4 | 194.71 | 170 ms | 1190 ms | 0 ms | 1 % | 0 % | 1.6567 ms |
 
 ## CTF-Kommandowirkung
 
 | Map | Team | Profil | Laeufe | Befolgt | Notfall-Override | Konflikt | Pickups Avg | Captures Avg |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| helix-canopy-v2 | 1v1 | auto | 3 | n/a | n/a | n/a | 6 | 4 |
-| helix-canopy-v2 | 1v1 | defend | 2 | n/a | n/a | n/a | 5 | 4 |
-| helix-canopy-v2 | 1v1 | follow | 2 | n/a | n/a | n/a | 6 | 4 |
-| helix-canopy-v2 | 1v1 | attack | 2 | n/a | n/a | n/a | 6 | 4 |
-| helix-canopy-v2 | 1v1 | cycle | 1 | n/a | n/a | n/a | 6 | 4 |
-| helix-canopy-v2 | 2v2 | auto | 3 | n/a | n/a | n/a | 4.33 | 2 |
-| helix-canopy-v2 | 2v2 | defend | 2 | 91.8 % | 8.2 % | 0 % | 4.5 | 1 |
-| helix-canopy-v2 | 2v2 | follow | 2 | 88.1 % | 11.9 % | 0 % | 5 | 2.5 |
-| helix-canopy-v2 | 2v2 | attack | 2 | n/a | n/a | n/a | 5 | 1.5 |
-| helix-canopy-v2 | 2v2 | cycle | 1 | 87.8 % | 12.2 % | 0 % | 4 | 2 |
-| helix-canopy-v2 | 4v4 | auto | 3 | n/a | n/a | n/a | 2.67 | 0.33 |
-| helix-canopy-v2 | 4v4 | defend | 2 | 97.7 % | 2.3 % | 0 % | 4.5 | 0.5 |
-| helix-canopy-v2 | 4v4 | follow | 2 | 96.8 % | 3.2 % | 0 % | 2.5 | 1 |
-| helix-canopy-v2 | 4v4 | attack | 2 | 98.2 % | 1.8 % | 0 % | 3 | 0 |
-| helix-canopy-v2 | 4v4 | cycle | 1 | 89.1 % | 10.9 % | 0 % | 5 | 2 |
-| drowned-sun-temple-v2 | 1v1 | auto | 3 | n/a | n/a | n/a | 4 | 3.33 |
-| drowned-sun-temple-v2 | 1v1 | defend | 2 | n/a | n/a | n/a | 4 | 3.5 |
-| drowned-sun-temple-v2 | 1v1 | follow | 2 | n/a | n/a | n/a | 4 | 3.5 |
-| drowned-sun-temple-v2 | 1v1 | attack | 2 | n/a | n/a | n/a | 4 | 3.5 |
-| drowned-sun-temple-v2 | 1v1 | cycle | 1 | n/a | n/a | n/a | 4 | 4 |
-| drowned-sun-temple-v2 | 2v2 | auto | 3 | n/a | n/a | n/a | 4 | 2 |
-| drowned-sun-temple-v2 | 2v2 | defend | 2 | 91 % | 9 % | 0 % | 4.5 | 1 |
-| drowned-sun-temple-v2 | 2v2 | follow | 2 | 87.7 % | 12.3 % | 0 % | 4 | 2 |
-| drowned-sun-temple-v2 | 2v2 | attack | 2 | n/a | n/a | n/a | 4 | 2 |
-| drowned-sun-temple-v2 | 2v2 | cycle | 1 | 94 % | 6 % | 0 % | 3 | 1 |
+| helix-canopy-v2 | 1v1 | auto | 3 | n/a | n/a | n/a | 2.33 | 1.67 |
+| helix-canopy-v2 | 1v1 | defend | 2 | n/a | n/a | n/a | 1 | 1 |
+| helix-canopy-v2 | 1v1 | follow | 2 | n/a | n/a | n/a | 1.5 | 1 |
+| helix-canopy-v2 | 1v1 | attack | 2 | n/a | n/a | n/a | 2 | 1.5 |
+| helix-canopy-v2 | 1v1 | cycle | 1 | n/a | n/a | n/a | 1 | 1 |
+| helix-canopy-v2 | 2v2 | auto | 3 | n/a | n/a | n/a | 1.33 | 1.33 |
+| helix-canopy-v2 | 2v2 | defend | 2 | 97.4 % | 2.6 % | 0 % | 1.5 | 1.5 |
+| helix-canopy-v2 | 2v2 | follow | 2 | 82.9 % | 17.1 % | 0 % | 2.5 | 2 |
+| helix-canopy-v2 | 2v2 | attack | 2 | n/a | n/a | n/a | 2 | 2 |
+| helix-canopy-v2 | 2v2 | cycle | 1 | 100 % | 0 % | 0 % | 2 | 2 |
+| helix-canopy-v2 | 4v4 | auto | 3 | n/a | n/a | n/a | 1.33 | 0.33 |
+| helix-canopy-v2 | 4v4 | defend | 2 | 96.3 % | 3.7 % | 0 % | 1 | 0.5 |
+| helix-canopy-v2 | 4v4 | follow | 2 | 97.8 % | 2.2 % | 0 % | 1 | 0 |
+| helix-canopy-v2 | 4v4 | attack | 2 | 89.3 % | 10.7 % | 0 % | 1 | 1 |
+| helix-canopy-v2 | 4v4 | cycle | 1 | 98.6 % | 1.4 % | 0 % | 1 | 1 |
+| drowned-sun-temple-v2 | 1v1 | auto | 3 | n/a | n/a | n/a | 2.67 | 1.67 |
+| drowned-sun-temple-v2 | 1v1 | defend | 2 | n/a | n/a | n/a | 3 | 2 |
+| drowned-sun-temple-v2 | 1v1 | follow | 2 | n/a | n/a | n/a | 3 | 1 |
+| drowned-sun-temple-v2 | 1v1 | attack | 2 | n/a | n/a | n/a | 2.5 | 1.5 |
+| drowned-sun-temple-v2 | 1v1 | cycle | 1 | n/a | n/a | n/a | 3 | 2 |
+| drowned-sun-temple-v2 | 2v2 | auto | 3 | n/a | n/a | n/a | 2.33 | 1 |
+| drowned-sun-temple-v2 | 2v2 | defend | 2 | 100 % | 0 % | 0 % | 0.5 | 0.5 |
+| drowned-sun-temple-v2 | 2v2 | follow | 2 | 83 % | 17 % | 0 % | 2.5 | 1.5 |
+| drowned-sun-temple-v2 | 2v2 | attack | 2 | n/a | n/a | n/a | 2 | 1 |
+| drowned-sun-temple-v2 | 2v2 | cycle | 1 | 100 % | 0 % | 0 % | 1 | 1 |
 | drowned-sun-temple-v2 | 4v4 | auto | 3 | n/a | n/a | n/a | 0.67 | 0 |
-| drowned-sun-temple-v2 | 4v4 | defend | 2 | 99.6 % | 0.4 % | 0 % | 1 | 0 |
-| drowned-sun-temple-v2 | 4v4 | follow | 2 | 100 % | 0 % | 0 % | 4 | 0 |
-| drowned-sun-temple-v2 | 4v4 | attack | 2 | 98.3 % | 1.7 % | 0 % | 3.5 | 0 |
-| drowned-sun-temple-v2 | 4v4 | cycle | 1 | 98.2 % | 1.8 % | 0 % | 3 | 0 |
-| flow-circuit-v2 | 1v1 | auto | 3 | n/a | n/a | n/a | 4 | 3.67 |
-| flow-circuit-v2 | 1v1 | defend | 2 | n/a | n/a | n/a | 5 | 4 |
-| flow-circuit-v2 | 1v1 | follow | 2 | n/a | n/a | n/a | 4 | 3 |
-| flow-circuit-v2 | 1v1 | attack | 2 | n/a | n/a | n/a | 4.5 | 3 |
-| flow-circuit-v2 | 1v1 | cycle | 1 | n/a | n/a | n/a | 5 | 4 |
-| flow-circuit-v2 | 2v2 | auto | 3 | n/a | n/a | n/a | 3 | 1.67 |
-| flow-circuit-v2 | 2v2 | defend | 2 | 86.6 % | 13.4 % | 0 % | 5 | 2 |
-| flow-circuit-v2 | 2v2 | follow | 2 | 78.5 % | 21.5 % | 0 % | 4 | 1 |
-| flow-circuit-v2 | 2v2 | attack | 2 | n/a | n/a | n/a | 2.5 | 1 |
-| flow-circuit-v2 | 2v2 | cycle | 1 | 94.4 % | 5.6 % | 0 % | 3 | 1 |
-| flow-circuit-v2 | 4v4 | auto | 3 | n/a | n/a | n/a | 0.33 | 0.33 |
-| flow-circuit-v2 | 4v4 | defend | 2 | 98.6 % | 1.4 % | 0 % | 2.5 | 0 |
-| flow-circuit-v2 | 4v4 | follow | 2 | 99.2 % | 0.8 % | 0 % | 2 | 0.5 |
-| flow-circuit-v2 | 4v4 | attack | 2 | 91.3 % | 8.7 % | 0 % | 5 | 1 |
-| flow-circuit-v2 | 4v4 | cycle | 1 | 100 % | 0 % | 0 % | 1 | 0 |
+| drowned-sun-temple-v2 | 4v4 | defend | 2 | 96.3 % | 3.7 % | 0 % | 0.5 | 0.5 |
+| drowned-sun-temple-v2 | 4v4 | follow | 2 | 98.7 % | 1.3 % | 0 % | 1 | 0.5 |
+| drowned-sun-temple-v2 | 4v4 | attack | 2 | 98.4 % | 1.6 % | 0 % | 0.5 | 0 |
+| drowned-sun-temple-v2 | 4v4 | cycle | 1 | 100 % | 0 % | 0 % | 1 | 0 |
+| flow-circuit-v2 | 1v1 | auto | 3 | n/a | n/a | n/a | 2 | 0.67 |
+| flow-circuit-v2 | 1v1 | defend | 2 | n/a | n/a | n/a | 2 | 1 |
+| flow-circuit-v2 | 1v1 | follow | 2 | n/a | n/a | n/a | 1.5 | 0 |
+| flow-circuit-v2 | 1v1 | attack | 2 | n/a | n/a | n/a | 2 | 0.5 |
+| flow-circuit-v2 | 1v1 | cycle | 1 | n/a | n/a | n/a | 2 | 0 |
+| flow-circuit-v2 | 2v2 | auto | 3 | n/a | n/a | n/a | 1 | 0.67 |
+| flow-circuit-v2 | 2v2 | defend | 2 | 95.3 % | 4.7 % | 0 % | 1 | 0 |
+| flow-circuit-v2 | 2v2 | follow | 2 | 95.7 % | 4.3 % | 0 % | 1 | 1 |
+| flow-circuit-v2 | 2v2 | attack | 2 | n/a | n/a | n/a | 2 | 1 |
+| flow-circuit-v2 | 2v2 | cycle | 1 | 100 % | 0 % | 0 % | 1 | 1 |
+| flow-circuit-v2 | 4v4 | auto | 3 | n/a | n/a | n/a | 0 | 0 |
+| flow-circuit-v2 | 4v4 | defend | 2 | 100 % | 0 % | 0 % | 0.5 | 0 |
+| flow-circuit-v2 | 4v4 | follow | 2 | 100 % | 0 % | 0 % | 0 | 0 |
+| flow-circuit-v2 | 4v4 | attack | 2 | 99.2 % | 0.8 % | 0 % | 0.5 | 0 |
+| flow-circuit-v2 | 4v4 | cycle | 1 | 100 % | 0 % | 0 % | 0 | 0 |
 
 ## Automatische Befunde
 
-- blocked-goal-rate: 279
-- direction-oscillation: 8
-- no-objective-contact: 4
-- decision-performance: 2
-- weaponless-standoff: 1
+- blocked-goal-rate: 139
+- no-objective-contact: 20
 
 ## Wichtigste Einzelbefunde
 
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · red-player: 10.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player: 19.6 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · red-player: 17.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · blue-player: 19.6 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player: 17.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · red-player: 10.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · red-player: 10.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · blue-player: 11.4 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · red-player: 8.4 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 7 · red-player: 10.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 9 · blue-player: 11.7 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 9 · red-player: 8.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player: 8.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player-2: 12.7 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · red-player: 15.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player: 8.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player-2: 8.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · red-player: 18 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · red-player-2: 10.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · blue-player-2: 23.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · red-player: 13.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · red-player-2: 20 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · blue-player-2: 11.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player: 13.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player-2: 20.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · blue-player-2: 11.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · red-player: 13.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · red-player-2: 10.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · blue-player-2: 10.6 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · red-player-2: 11.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · blue-player-2: 8.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · red-player: 8.8 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 7 · blue-player: 11.6 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 7 · blue-player-2: 8.6 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 8 · blue-player: 18.1 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 8 · red-player: 12.9 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 9 · red-player: 8.4 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player: 9.2 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player-2: 12.6 % der aktiven Frames zielten auf eine blockierte Zelle.
-- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player-3: 14.9 % der aktiven Frames zielten auf eine blockierte Zelle.
-- … 254 weitere Befunde stehen in der JSON-Datei.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player: 9.7 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · red-player-2: 8.8 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player-3: 24.1 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · blue-player-4: 12.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · red-player-2: 17.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · red-player-3: 12.8 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 0 · red-player-4: 25.7 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player: 15.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player-2: 11.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player-3: 8.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · blue-player-4: 13.9 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · red-player: 9.2 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 1 · red-player-4: 35.1 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · blue-player-3: 23.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · red-player: 21.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · red-player-3: 8.9 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 2 · red-player-4: 11.7 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · blue-player: 15.9 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player: 13.7 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player-2: 14.5 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player-3: 9.4 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 3 · red-player-4: 17 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · blue-player: 17.2 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · blue-player-3: 19.6 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · red-player: 11 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · red-player-2: 10.1 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 4 · red-player-4: 9.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · blue-player-3: 9.6 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · red-player-2: 13.1 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · red-player-3: 37.8 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 5 · red-player-4: 8.7 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · blue-player: 18.8 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · blue-player-3: 9.8 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · red-player: 38.4 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · red-player-2: 13.7 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 6 · red-player-4: 26.3 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 7 · blue-player: 37.4 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 7 · blue-player-4: 14.4 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 8 · blue-player: 11.4 % der aktiven Frames zielten auf eine blockierte Zelle.
+- **INFO blocked-goal-rate** · helix-canopy-v2 · TDM · Lauf 8 · blue-player-2: 10.6 % der aktiven Frames zielten auf eine blockierte Zelle.
+- … 119 weitere Befunde stehen in der JSON-Datei.
 
 ## Einordnung
 

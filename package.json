@@ -7,7 +7,9 @@
     "test:typecheck": "tsc -p tsconfig.tests.json",
     "preview": "vite preview",
     "bot:diagnostics": "node --import tsx ./scripts/run-bot-diagnostics.ts",
-    "bot:audit:premium": "node --import tsx ./scripts/run-premium-bot-audit.ts"
+    "bot:audit:premium": "node --import tsx ./scripts/run-premium-bot-audit.ts",
+    "bot:duel": "node --import tsx ./scripts/run-bot-duel-benchmark.ts",
+    "map:probe": "node --import tsx ./scripts/run-map-quality-probe.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

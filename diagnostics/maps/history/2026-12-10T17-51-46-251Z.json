@@ -1,0 +1,2091 @@
+{
+  "runId": "2026-12-10T17-51-46-251Z",
+  "timestamp": "2026-12-10T17:51:46.251Z",
+  "git": {
+    "commit": "9794575fa6241f47845fb85352316564789e8d1c",
+    "branch": "gameplay/m1-duel-benchmark",
+    "dirty": true
+  },
+  "slideRuns": 1600,
+  "sightlinePoints": 900,
+  "maps": [
+    {
+      "mapId": "helix-canopy-v2",
+      "bounds": {
+        "width": 2208,
+        "height": 1104
+      },
+      "solids": 32,
+      "gaps": 0,
+      "jumpLinks": 4,
+      "walkableAreaPx2": 771616,
+      "walkableAreaShare": 31.7,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 12,
+      "falseOpenings": [],
+      "tightPassages": [],
+      "unreachable": [],
+      "spawnCentroidDistance": 1323,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 992,
+        "snagRuns": 113,
+        "snagShareOfContacts": 11.4,
+        "hotSolids": [
+          [
+            "dome-rim-south",
+            20
+          ],
+          [
+            "dome-void-west",
+            20
+          ],
+          [
+            "dome-rim-north",
+            16
+          ],
+          [
+            "helix-terminal-north",
+            10
+          ],
+          [
+            "dome-void-east",
+            10
+          ],
+          [
+            "dome-planter-north-outer-east",
+            9
+          ]
+        ],
+        "samples": [
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 846,
+            "solidId": "helix-terminal-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1312,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 726,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 896,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 378,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 846,
+            "solidId": "helix-terminal-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 726,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1312,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1312,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 726,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1419,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 378,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1324,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 726,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 378,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1312,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1324,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 846,
+            "solidId": "helix-terminal-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 477,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 789,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 846,
+            "solidId": "helix-terminal-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 378,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 211,
+            "solidId": "helix-terminal-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 884,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 846,
+            "solidId": "dome-base-garden-south-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1182,
+            "y": 846,
+            "solidId": "helix-terminal-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 378,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 304,
+            "y": 726,
+            "solidId": "dome-void-west",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1419,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 378,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1904,
+            "y": 378,
+            "solidId": "dome-void-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1731,
+            "y": 211,
+            "solidId": "dome-base-garden-north-east",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 884,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 777,
+            "y": 211,
+            "solidId": "dome-rim-north",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1312,
+            "y": 846,
+            "solidId": "dome-planter-south-outer-east",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 896,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 896,
+            "y": 846,
+            "solidId": "dome-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1431,
+            "y": 211,
+            "solidId": "dome-planter-north-outer-east",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1026,
+            "y": 846,
+            "solidId": "helix-terminal-south",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          }
+        ]
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 36718,
+          "lineOfSightShare": 70.5
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 44704,
+          "lineOfSightShare": 35.8
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 31702,
+          "lineOfSightShare": 21.1
+        }
+      ]
+    },
+    {
+      "mapId": "drowned-sun-temple-v2",
+      "bounds": {
+        "width": 2280,
+        "height": 980
+      },
+      "solids": 53,
+      "gaps": 2,
+      "jumpLinks": 4,
+      "walkableAreaPx2": 1345312,
+      "walkableAreaShare": 60.2,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 27,
+      "falseOpenings": [
+        {
+          "a": "court-south-blue",
+          "b": "roots-center-blue",
+          "freeWidth": 31.6
+        },
+        {
+          "a": "court-south-red",
+          "b": "roots-center-red",
+          "freeWidth": 31.6
+        }
+      ],
+      "tightPassages": [],
+      "unreachable": [],
+      "spawnCentroidDistance": 1900,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 1008,
+        "snagRuns": 64,
+        "snagShareOfContacts": 6.3,
+        "hotSolids": [
+          [
+            "temple-rim-side-blue",
+            10
+          ],
+          [
+            "temple-rim-side-red",
+            8
+          ],
+          [
+            "temple-rim-south-step-4-blue",
+            4
+          ],
+          [
+            "temple-rim-south-step-1-blue",
+            3
+          ],
+          [
+            "temple-rim-south-step-5-blue",
+            3
+          ],
+          [
+            "temple-rim-north-step-5-red",
+            3
+          ]
+        ],
+        "samples": [
+          {
+            "x": 332,
+            "y": 854,
+            "solidId": "temple-rim-south-step-4-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1509,
+            "y": 771,
+            "solidId": "roots-elbow-vertical-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 2014,
+            "y": 88,
+            "solidId": "temple-rim-north-step-4-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 735,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 332,
+            "y": 854,
+            "solidId": "temple-rim-south-step-4-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 735,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 694,
+            "y": 714,
+            "solidId": "roots-elbow-vertical-blue",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 141,
+            "y": 189,
+            "solidId": "temple-rim-north-step-1-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 153,
+            "y": 765,
+            "solidId": "temple-rim-south-step-1-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 391,
+            "y": 884,
+            "solidId": "temple-rim-south-step-5-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 332,
+            "y": 854,
+            "solidId": "temple-rim-south-step-4-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 153,
+            "y": 765,
+            "solidId": "temple-rim-south-step-1-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1889,
+            "y": 884,
+            "solidId": "temple-rim-south-step-5-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 391,
+            "y": 884,
+            "solidId": "temple-rim-south-step-5-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1972,
+            "y": 73,
+            "solidId": "temple-rim-north-step-5-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 735,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2127,
+            "y": 765,
+            "solidId": "temple-rim-south-step-1-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 735,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 219,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 272,
+            "y": 825,
+            "solidId": "temple-rim-south-step-3-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 219,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 224,
+            "y": 117,
+            "solidId": "temple-rim-north-step-3-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 219,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 2127,
+            "y": 765,
+            "solidId": "temple-rim-south-step-1-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 266,
+            "y": 88,
+            "solidId": "temple-rim-north-step-5-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1509,
+            "y": 771,
+            "solidId": "roots-elbow-vertical-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 224,
+            "y": 117,
+            "solidId": "temple-rim-north-step-3-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 735,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 212,
+            "y": 795,
+            "solidId": "temple-rim-south-step-2-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2014,
+            "y": 88,
+            "solidId": "temple-rim-north-step-4-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 445,
+            "y": 914,
+            "solidId": "temple-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 735,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 212,
+            "y": 795,
+            "solidId": "temple-rim-south-step-2-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2139,
+            "y": 189,
+            "solidId": "temple-rim-north-step-1-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 735,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2175,
+            "y": 219,
+            "solidId": "temple-rim-side-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1972,
+            "y": 73,
+            "solidId": "temple-rim-north-step-5-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 332,
+            "y": 854,
+            "solidId": "temple-rim-south-step-4-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 219,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1835,
+            "y": 914,
+            "solidId": "temple-rim-south-step-6-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 153,
+            "y": 765,
+            "solidId": "temple-rim-south-step-1-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2068,
+            "y": 795,
+            "solidId": "temple-rim-south-step-2-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1948,
+            "y": 854,
+            "solidId": "temple-rim-south-step-4-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2097,
+            "y": 153,
+            "solidId": "temple-rim-north-step-2-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1835,
+            "y": 914,
+            "solidId": "temple-rim-south-step-6-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 735,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 735,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 445,
+            "y": 914,
+            "solidId": "temple-rim-south",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 391,
+            "y": 884,
+            "solidId": "temple-rim-south-step-5-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 735,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 308,
+            "y": 73,
+            "solidId": "temple-rim-north-step-5-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1586,
+            "y": 714,
+            "solidId": "roots-elbow-arm-red",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2139,
+            "y": 189,
+            "solidId": "temple-rim-north-step-1-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 766,
+            "y": 189,
+            "solidId": "gallery-elbow-arm-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 272,
+            "y": 825,
+            "solidId": "temple-rim-south-step-3-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 2097,
+            "y": 153,
+            "solidId": "temple-rim-north-step-2-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1972,
+            "y": 73,
+            "solidId": "temple-rim-north-step-5-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1835,
+            "y": 914,
+            "solidId": "temple-rim-south-step-6-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 771,
+            "y": 771,
+            "solidId": "roots-elbow-vertical-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 1889,
+            "y": 884,
+            "solidId": "temple-rim-south-step-5-red",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 735,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 219,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 2097,
+            "y": 153,
+            "solidId": "temple-rim-north-step-2-red",
+            "direction": [
+              0.71,
+              -0.71
+            ]
+          },
+          {
+            "x": 105,
+            "y": 219,
+            "solidId": "temple-rim-side-blue",
+            "direction": [
+              -0.71,
+              -0.71
+            ]
+          }
+        ]
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 23933,
+          "lineOfSightShare": 61.1
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 36066,
+          "lineOfSightShare": 30.8
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 36225,
+          "lineOfSightShare": 12.3
+        }
+      ]
+    },
+    {
+      "mapId": "flow-circuit-v2",
+      "bounds": {
+        "width": 2440,
+        "height": 1046
+      },
+      "solids": 20,
+      "gaps": 2,
+      "jumpLinks": 4,
+      "walkableAreaPx2": 1730112,
+      "walkableAreaShare": 67.8,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 18,
+      "falseOpenings": [],
+      "tightPassages": [],
+      "unreachable": [],
+      "spawnCentroidDistance": 1980,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 622,
+        "snagRuns": 0,
+        "snagShareOfContacts": 0,
+        "hotSolids": [],
+        "samples": []
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 20536,
+          "lineOfSightShare": 77.5
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 32078,
+          "lineOfSightShare": 54.1
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 32930,
+          "lineOfSightShare": 36.4
+        }
+      ]
+    },
+    {
+      "mapId": "training-crossing-v2",
+      "bounds": {
+        "width": 1500,
+        "height": 820
+      },
+      "solids": 10,
+      "gaps": 0,
+      "jumpLinks": 4,
+      "walkableAreaPx2": 974672,
+      "walkableAreaShare": 79.2,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 10,
+      "falseOpenings": [],
+      "tightPassages": [],
+      "unreachable": [],
+      "spawnCentroidDistance": 1090,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 504,
+        "snagRuns": 0,
+        "snagShareOfContacts": 0,
+        "hotSolids": [],
+        "samples": []
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 31700,
+          "lineOfSightShare": 65.8
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 45347,
+          "lineOfSightShare": 33.6
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 36395,
+          "lineOfSightShare": 11.1
+        }
+      ]
+    },
+    {
+      "mapId": "grand-archive-v2",
+      "bounds": {
+        "width": 2500,
+        "height": 820
+      },
+      "solids": 20,
+      "gaps": 4,
+      "jumpLinks": 8,
+      "walkableAreaPx2": 1597648,
+      "walkableAreaShare": 77.9,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 20,
+      "falseOpenings": [],
+      "tightPassages": [
+        {
+          "a": "wall-13",
+          "b": "wall-14",
+          "freeWidth": 38
+        },
+        {
+          "a": "wall-15",
+          "b": "wall-16",
+          "freeWidth": 38
+        }
+      ],
+      "unreachable": [],
+      "spawnCentroidDistance": 2130,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 560,
+        "snagRuns": 8,
+        "snagShareOfContacts": 1.4,
+        "hotSolids": [
+          [
+            "wall-10",
+            5
+          ],
+          [
+            "wall-11",
+            3
+          ]
+        ],
+        "samples": [
+          {
+            "x": 834,
+            "y": 576,
+            "solidId": "wall-10",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 834,
+            "y": 576,
+            "solidId": "wall-10",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1666,
+            "y": 576,
+            "solidId": "wall-11",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 834,
+            "y": 576,
+            "solidId": "wall-10",
+            "direction": [
+              0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1666,
+            "y": 576,
+            "solidId": "wall-11",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 1666,
+            "y": 576,
+            "solidId": "wall-11",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 918,
+            "y": 576,
+            "solidId": "wall-10",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          },
+          {
+            "x": 918,
+            "y": 576,
+            "solidId": "wall-10",
+            "direction": [
+              -0.71,
+              0.71
+            ]
+          }
+        ]
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 19807,
+          "lineOfSightShare": 65.8
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 30444,
+          "lineOfSightShare": 33.1
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 32181,
+          "lineOfSightShare": 12.5
+        }
+      ]
+    },
+    {
+      "mapId": "flank-switch-v2",
+      "bounds": {
+        "width": 2500,
+        "height": 820
+      },
+      "solids": 14,
+      "gaps": 4,
+      "jumpLinks": 8,
+      "walkableAreaPx2": 1659024,
+      "walkableAreaShare": 80.9,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 14,
+      "falseOpenings": [],
+      "tightPassages": [],
+      "unreachable": [],
+      "spawnCentroidDistance": 2120,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 502,
+        "snagRuns": 0,
+        "snagShareOfContacts": 0,
+        "hotSolids": [],
+        "samples": []
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 20273,
+          "lineOfSightShare": 62.4
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 31300,
+          "lineOfSightShare": 33.2
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 31932,
+          "lineOfSightShare": 16.8
+        }
+      ]
+    },
+    {
+      "mapId": "flow-lab-v2",
+      "bounds": {
+        "width": 2200,
+        "height": 900
+      },
+      "solids": 19,
+      "gaps": 1,
+      "jumpLinks": 4,
+      "walkableAreaPx2": 1530656,
+      "walkableAreaShare": 77.3,
+      "isolatedPocketAreas": [],
+      "jumpOnlyPocketCount": 0,
+      "jumpableSolids": 19,
+      "falseOpenings": [],
+      "tightPassages": [],
+      "unreachable": [],
+      "spawnCentroidDistance": 1820,
+      "slide": {
+        "runs": 1600,
+        "wallContactRuns": 579,
+        "snagRuns": 0,
+        "snagShareOfContacts": 0,
+        "hotSolids": [],
+        "samples": []
+      },
+      "sightlines": [
+        {
+          "minDistance": 150,
+          "maxDistance": 400,
+          "pairs": 19936,
+          "lineOfSightShare": 61.5
+        },
+        {
+          "minDistance": 400,
+          "maxDistance": 700,
+          "pairs": 32686,
+          "lineOfSightShare": 29.3
+        },
+        {
+          "minDistance": 700,
+          "maxDistance": 1100,
+          "pairs": 36252,
+          "lineOfSightShare": 12.3
+        }
+      ]
+    }
+  ]
+}
