@@ -1,6 +1,6 @@
 import type { ArenaWeaponId } from "../../core";
 
-export interface DesktopWeaponTrigger {
+export interface DesktopWeaponKey {
   readonly weaponId: ArenaWeaponId;
   readonly held: boolean;
   readonly wasHeld: boolean;
@@ -57,34 +57,25 @@ export function resolveDesktopWeaponFire(input: {
   readonly selectedWeaponId: ArenaWeaponId;
   readonly roster: readonly ArenaWeaponId[];
   readonly available: DesktopWeaponAvailability;
-  readonly directTriggers: readonly DesktopWeaponTrigger[];
+  readonly selectKeys: readonly DesktopWeaponKey[];
   readonly pointerHeld: boolean;
   readonly pointerWasHeld: boolean;
 }): DesktopWeaponFireResolution {
+  // Weapon keys only select a usable weapon; only the left mouse button
+  // fires. Switching weapons therefore never fires by accident (owner
+  // playtest, 2026-12-10). A semi-automatic weapon picked while the button
+  // is still held waits for the next click.
+  const pressedKey = input.selectKeys.find((key) =>
+    key.held &&
+    !key.wasHeld &&
+    input.roster.includes(key.weaponId) &&
+    input.available(key.weaponId)
+  );
   const selectedWeaponId = normalizeDesktopWeaponSelection(
-    input.selectedWeaponId,
+    pressedKey?.weaponId ?? input.selectedWeaponId,
     input.roster,
     input.available,
   );
-
-  for (const trigger of input.directTriggers) {
-    if (!shouldFireDesktopWeapon(
-      trigger.weaponId,
-      trigger.held,
-      trigger.wasHeld,
-    )) {
-      continue;
-    }
-
-    return {
-      selectedWeaponId:
-        input.roster.includes(trigger.weaponId) &&
-          input.available(trigger.weaponId)
-          ? trigger.weaponId
-          : selectedWeaponId,
-      fireWeaponId: trigger.weaponId,
-    };
-  }
 
   return {
     selectedWeaponId,

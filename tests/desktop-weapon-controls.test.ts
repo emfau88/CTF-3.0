@@ -51,38 +51,86 @@ test("pickups do not auto-switch, while empty selections fall back to Arc Lash",
   );
 });
 
-test("direct-fire shortcuts take priority, select their weapon, and emit one shot", () => {
-  const result = resolveDesktopWeaponFire({
-    selectedWeaponId: "whip",
-    roster,
-    available: availability("whip", "pulse"),
-    directTriggers: [
-      { weaponId: "pulse", held: true, wasHeld: false },
-      { weaponId: "whip", held: true, wasHeld: false },
-    ],
-    pointerHeld: true,
-    pointerWasHeld: false,
-  });
+test("weapon keys select a collected weapon without firing it", () => {
+  assert.deepEqual(
+    resolveDesktopWeaponFire({
+      selectedWeaponId: "whip",
+      roster,
+      available: availability("whip", "pulse"),
+      selectKeys: [{ weaponId: "pulse", held: true, wasHeld: false }],
+      pointerHeld: false,
+      pointerWasHeld: false,
+    }),
+    { selectedWeaponId: "pulse", fireWeaponId: null },
+  );
 
-  assert.deepEqual(result, {
-    selectedWeaponId: "pulse",
-    fireWeaponId: "pulse",
-  });
+  // Holding the key keeps firing off as well.
+  assert.deepEqual(
+    resolveDesktopWeaponFire({
+      selectedWeaponId: "pulse",
+      roster,
+      available: availability("whip", "pulse"),
+      selectKeys: [{ weaponId: "pulse", held: true, wasHeld: true }],
+      pointerHeld: false,
+      pointerWasHeld: false,
+    }),
+    { selectedWeaponId: "pulse", fireWeaponId: null },
+  );
 });
 
-test("an empty direct-fire shortcut does not replace the usable selection", () => {
+test("a weapon key for an empty or missing weapon keeps the current selection", () => {
   assert.deepEqual(
     resolveDesktopWeaponFire({
       selectedWeaponId: "whip",
       roster,
       available: availability("whip"),
-      directTriggers: [
+      selectKeys: [
         { weaponId: "pulse", held: true, wasHeld: false },
+        { weaponId: "rocket", held: true, wasHeld: false },
       ],
       pointerHeld: false,
       pointerWasHeld: false,
     }),
-    { selectedWeaponId: "whip", fireWeaponId: "pulse" },
+    { selectedWeaponId: "whip", fireWeaponId: null },
+  );
+});
+
+test("a weapon picked by key fires with the next left click", () => {
+  const available = availability("whip", "rail", "pulse");
+  // The mouse is still held from the Arc Lash: the Railgun waits for a click.
+  assert.deepEqual(
+    resolveDesktopWeaponFire({
+      selectedWeaponId: "whip",
+      roster,
+      available,
+      selectKeys: [{ weaponId: "rail", held: true, wasHeld: false }],
+      pointerHeld: true,
+      pointerWasHeld: true,
+    }),
+    { selectedWeaponId: "rail", fireWeaponId: null },
+  );
+  assert.deepEqual(
+    resolveDesktopWeaponFire({
+      selectedWeaponId: "rail",
+      roster,
+      available,
+      selectKeys: [{ weaponId: "rail", held: false, wasHeld: true }],
+      pointerHeld: true,
+      pointerWasHeld: false,
+    }),
+    { selectedWeaponId: "rail", fireWeaponId: "rail" },
+  );
+  // Key and click in the same frame fire the newly picked weapon.
+  assert.deepEqual(
+    resolveDesktopWeaponFire({
+      selectedWeaponId: "whip",
+      roster,
+      available,
+      selectKeys: [{ weaponId: "pulse", held: true, wasHeld: false }],
+      pointerHeld: true,
+      pointerWasHeld: false,
+    }),
+    { selectedWeaponId: "pulse", fireWeaponId: "pulse" },
   );
 });
 
@@ -97,7 +145,7 @@ test("left click repeats automatic weapons but not semi-automatic weapons", () =
       selectedWeaponId: "pulse",
       roster,
       available: availability("whip", "pulse"),
-      directTriggers: [],
+      selectKeys: [],
       pointerHeld: true,
       pointerWasHeld: true,
     }),
