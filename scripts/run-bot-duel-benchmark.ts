@@ -12,8 +12,9 @@ import {
 
 const duelsPerCell = readIntegerOption("--duels", BOT_DUEL_DEFAULT_DUELS_PER_CELL);
 const botRules = readBotRulesOption();
-if (duelsPerCell < 1 || duelsPerCell > 200) {
-  throw new Error("--duels must be between 1 and 200.");
+// Calibration needs large samples: 40 duels per cell vary by about ±8 points.
+if (duelsPerCell < 1 || duelsPerCell > 1_000) {
+  throw new Error("--duels must be between 1 and 1000.");
 }
 
 const timestamp = new Date().toISOString();

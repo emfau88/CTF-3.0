@@ -573,7 +573,7 @@ Karriere-Content baut auf diesem Kern auf; deshalb wird er zuerst kalibriert.
 
 | Meilenstein | Inhalt | Status | Gate |
 | --- | --- | --- | --- |
-| M1 – Messbasis und Bot-Fairness | Duell-Benchmark und Map-Sonde, Labor-Schalter, Owner-Telemetrie mit Fragebogen, Bot-Waffenregel, Ausweichen, Zielen, Informationsfairness | `IN PROGRESS` | Simulationsziele aus der [Baseline](qa/m1-bot-fairness/BASELINE.md) und Owner-Blindtest A/B |
+| M1 – Messbasis und Bot-Fairness | Duell-Benchmark und Map-Sonde, Labor-Schalter, Owner-Telemetrie mit Fragebogen, Bot-Waffenregel, Ausweichen, Zielen, Kampf-Strafen, Informationsfairness | `IN PROGRESS` – Simulationsziele erreicht, Owner-Blindtest offen | Simulationsziele aus der [Baseline](qa/m1-bot-fairness/BASELINE.md) und Owner-Blindtest A/B |
 | M2 – Matchformat, Druck, Audio | Matchformat nach Teamgröße, Bedrohungs-Token, Quick-Start-Konfiguration; Vorschlag: Audio-Ersatz der 17 WAVs vorziehen | `PLANNED` | M1 abgenommen; Entscheidung zur Audio-Reihenfolge (bisher Phase 9) |
 | M3 – Maps und gemeinsame Regeln | Sprungregel, Foundry Forge, Temple-Spalt und -Diagonalen, Helix-Kerben, Map-Gates; Normsichtfeld, Waffenwechselzeit, Arc-Lash-Kegel, Startrüstung | `PLANNED` | Owner-Entscheidungen K1–K4 |
 
@@ -588,9 +588,21 @@ der Abnahme von M1.
 - 2026-12-10, PR #13: Labor-Schalter `?lab=` mit Bot-Regel-Versionen
   `legacy`/`v2`. Ohne Schalter ist das Verhalten bitgleich (Duell 27/27,
   Premium-Audit identisch).
-- 2026-12-10, PR 3: Owner-Telemetrie, Fragebogen, lokaler JSON-Export und
+- 2026-12-10, PR #15: Owner-Telemetrie, Fragebogen, lokaler JSON-Export und
   Blindmodus A-B-B-A-B-A; Auswertung mit `npm run playtest:summary`.
   Anleitung: [Owner-Spieltest](qa/m1-bot-fairness/OWNER_PLAYTEST.md).
+- 2026-12-10, PRs #16–#20: Bot-Regeln `v2`.
+  - #16: eine aktive Waffe halten statt Waffen im Wechsel feuern.
+  - #17: Ausweichen nur bei vorhergesagtem Treffer, mit Reaktionszeit und
+    Chance.
+  - #18: Zielfehler, Vorhalt, Granatenstreuung und Reaktion bei Wiedersicht.
+  - #19: Kampf-Strafen.
+  - #20: kein Radar, Suche und Patrouille, Teamwissen nur aus Sicht.
+  - `legacy` blieb nach jedem PR bitgleich.
+- 2026-12-10, PR 8: Ergebnisbericht. Alle Simulationsziele der Baseline sind
+  erreicht; das DPS-Kriterium für Pulse+Shard wird knapp verfehlt
+  (begründet). Offen ist nur der Owner-Blindtest. Bericht:
+  [Ergebnisse](qa/m1-bot-fairness/RESULTS.md).
 
 ## Phase 6 – Karriereausbau, Variante B
 
