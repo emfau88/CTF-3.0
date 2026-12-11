@@ -159,6 +159,7 @@ export {
   applyGroundMovement,
   applyJumpMovement,
   applyWorldCollision,
+  isOuterWallSolid,
   V2_COLLISION_GROUNDWORK_CONFIG,
   V2_GROUND_PARITY_CONFIG,
   V2_JUMP_PARITY_CONFIG,

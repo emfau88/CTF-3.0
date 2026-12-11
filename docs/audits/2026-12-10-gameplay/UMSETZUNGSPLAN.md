@@ -98,7 +98,7 @@ Im Projektordner liegen nicht committete Änderungen. Damit sie nicht später mi
 | vor M1-Start | Schritt 0, Merge-Regel (A2) | keine Merges in `main` |
 | vor M1-Abnahme | K5 Zielgruppe | Gelegenheitsspieler; Normal-Ziel 40–55 % Siegquote |
 | vor M2-Start | Audio-Quelle | selbst erzeugte Sounds (jsfxr o. ä.) |
-| vor M3-Start | K1 Sprungregel, K2 Arc Lash, K3 Diagonalen, K4 Foundry-Absicht | ohne Entscheidung startet M3 nicht |
+| vor M3-Start | K1 Sprungregel (entschieden 2026-12-11, siehe Roadmap), K2 Arc Lash, K3 Diagonalen, K4 Foundry-Absicht | ohne Entscheidung startet M3 nicht |
 | vor M4-Start | K6 Apex | Apex nicht im ersten Release |
 
 ### Querschnitt: in die Projekt-Roadmap übernehmen
