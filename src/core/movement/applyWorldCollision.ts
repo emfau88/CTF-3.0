@@ -1,6 +1,6 @@
 import type { ActorState, WorldPosition } from "../actors";
 import type { GameEvent } from "../events";
-import type { WorldGeometry, WorldRect } from "../world";
+import type { WorldBounds, WorldGeometry, WorldRect } from "../world";
 import type {
   CollisionConfig,
   WorldCollisionResult,
@@ -37,9 +37,15 @@ export function applyWorldCollision(
   }
 
   clampToWorldBounds(actor, geometry);
-  const collided = actor.jump.height <= config.solidClearHeight
-    ? resolveSolidCollisions(actor, geometry.solids, config)
-    : false;
+  // High in a jump an actor clears inner obstacles, but never the outer wall.
+  const collided = resolveSolidCollisions(
+    actor,
+    geometry.solids,
+    config,
+    actor.jump.height <= config.solidClearHeight
+      ? null
+      : (solid) => isOuterWallSolid(solid, geometry.bounds, actor.radius),
+  );
   const dangerZones = geometry.gaps.map((gap) =>
     insetRect(gap, config.gapDangerInsetRatio)
   );
@@ -103,16 +109,39 @@ function clampToWorldBounds(
   );
 }
 
+/**
+ * A solid with no room for an actor between it and the map boundary belongs to
+ * the outer wall. A jump over it could only end inside or behind it, so it
+ * blocks actors even high in a jump.
+ */
+export function isOuterWallSolid(
+  solid: WorldRect,
+  bounds: WorldBounds,
+  actorRadius: number,
+): boolean {
+  const room = actorRadius * 2;
+  return (
+    solid.x - bounds.minX < room ||
+    solid.y - bounds.minY < room ||
+    bounds.maxX - (solid.x + solid.width) < room ||
+    bounds.maxY - (solid.y + solid.height) < room
+  );
+}
+
 function resolveSolidCollisions(
   actor: ActorState,
   solids: readonly WorldRect[],
   config: CollisionConfig,
+  blocksAirborne: ((solid: WorldRect) => boolean) | null,
 ): boolean {
   let collided = false;
 
   for (let pass = 0; pass < config.collisionPasses; pass++) {
     let hitThisPass = false;
     for (const solid of solids) {
+      if (blocksAirborne && !blocksAirborne(solid)) {
+        continue;
+      }
       const hit = resolveCircleRect(actor.position, actor.radius, solid);
       if (!hit) {
         continue;

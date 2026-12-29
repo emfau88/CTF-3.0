@@ -92,17 +92,23 @@ Technische Grenzen:
 - Echte übereinanderliegende Stockwerke existieren nicht.
 - Sprünge der Bots und Spieler bleiben authored Traversals. Keine zufälligen
   Combat- oder Bunny-Hops einbauen.
-- **Ist-Stand der Sprungregel (Audit 2026-12-10):** Während eines Sprungs
-  ignoriert die Kollision alle Solids, sobald die Sprunghöhe
-  `solidClearHeight` übersteigt (`applyWorldCollision.ts`). Spieler können
-  dadurch jedes Hindernis bis ca. 212 px Tiefe überspringen (rechnerische
-  Obergrenze; in der Simulation vom 2026-12-11 gelang ein gehaltener Sprung
-  je nach Absprungpunkt über 140–180 px, ein kurz angetippter über keins). Bots springen
-  nur über die authored Vault-Links. Ob das so bleibt (z. B. nur
-  niedrige Deckung überspringbar, Vollwände nie), ist Owner-Entscheidung
-  **K1** im [Umsetzungsplan](audits/2026-12-10-gameplay/UMSETZUNGSPLAN.md),
-  Meilenstein M3. Bis dahin gilt: Eine Wand, die nicht übersprungen werden
-  soll, muss tiefer als 212 px sein.
+- **Sprungregel (Owner-Entscheidung K1, 2026-12-11):**
+  - Hindernisse im Spielfeld sind überspringbar. Sobald die Sprunghöhe
+    `solidClearHeight` übersteigt, ignoriert die Kollision sie
+    (`applyWorldCollision.ts`). Ein gehaltener Sprung schafft je nach
+    Absprungpunkt 140–180 px Tiefe (Simulation 2026-12-11; rechnerische
+    Obergrenze ca. 212 px), ein kurz angetippter keins.
+  - Der Außenrand ist nie überspringbar. Ein Solid, zwischen dem und der
+    Kartengrenze keine Figur Platz hat (weniger als zwei Akteurradien),
+    zählt als Außenwand und blockiert auch im Sprung (`isOuterWallSolid`).
+    `tests/outer-wall-jumps.test.ts` springt auf jeder Karte gegen jede
+    Außenwand. Bis 2026-12-11 landete ein gehaltener Sprung auf Temple und
+    Foundry hinter der Randwand, außerhalb der Karte.
+  - Hohe Einzelobjekte im Feld, die nie überspringbar sein sollen
+    (vorgesehen: Helix-Kuppeln), brauchen noch eine eigene Markierung.
+  - Schüsse gehen durch kein Hindernis. Eine niedrige Deckung, über die man
+    schießen kann, gibt es nicht.
+  - Bots springen nur über die authored Vault-Links.
 - Portale, dynamische Schalter, bewegliche Geometrie und kontrollierbare
   Gefahren sind keine bloßen Mapfeatures. Sie benötigen neue Engine-, Bot-,
   Objective-, Rendering- und Diagnostiksysteme.

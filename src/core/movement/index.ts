@@ -1,6 +1,9 @@
 export { applyGroundMovement } from "./applyGroundMovement";
 export { applyJumpMovement } from "./applyJumpMovement";
-export { applyWorldCollision } from "./applyWorldCollision";
+export {
+  applyWorldCollision,
+  isOuterWallSolid,
+} from "./applyWorldCollision";
 export {
   V2_COLLISION_GROUNDWORK_CONFIG,
 } from "./CollisionConfig";

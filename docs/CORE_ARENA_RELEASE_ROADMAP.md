@@ -575,7 +575,7 @@ Karriere-Content baut auf diesem Kern auf; deshalb wird er zuerst kalibriert.
 | --- | --- | --- | --- |
 | M1 – Messbasis und Bot-Fairness | Duell-Benchmark und Map-Sonde, Labor-Schalter, Owner-Telemetrie mit Fragebogen, Bot-Waffenregel, Ausweichen, Zielen, Kampf-Strafen, Informationsfairness | `IN PROGRESS` – Simulationsziele erreicht, Owner-Blindtest offen | Simulationsziele aus der [Baseline](qa/m1-bot-fairness/BASELINE.md) und Owner-Blindtest A/B |
 | M2 – Matchformat, Druck, Audio | Matchformat nach Teamgröße, Bedrohungs-Token, Quick-Start-Konfiguration; Vorschlag: Audio-Ersatz der 17 WAVs vorziehen | `PLANNED` | M1 abgenommen; Entscheidung zur Audio-Reihenfolge (bisher Phase 9) |
-| M3 – Maps und gemeinsame Regeln | Sprungregel, Foundry Forge, Temple-Spalt und -Diagonalen, Helix-Kerben, Map-Gates; Normsichtfeld, Waffenwechselzeit, Arc-Lash-Kegel, Startrüstung | `PLANNED` | Owner-Entscheidungen K1–K4 |
+| M3 – Maps und gemeinsame Regeln | Sprungregel, Foundry Forge, Temple-Spalt und -Diagonalen, Helix-Kerben, Map-Gates; Normsichtfeld, Waffenwechselzeit, Arc-Lash-Kegel, Startrüstung | `PLANNED` | Owner-Entscheidungen K1–K4 (K1 entschieden 2026-12-11) |
 
 Detailplanung erfolgt rollierend: Den Detailplan für M2 gibt es erst nach
 der Abnahme von M1.
@@ -652,6 +652,24 @@ der Abnahme von M1.
     - Wandtreffer-Telemetrie verworfen (Owner, 2026-12-11): Spieler schießen
       oft absichtlich vorausschauend auf Ecken, die Zahl wäre nicht
       aussagekräftig.
+  - Hindernis- und Sprungregel (Owner, 2026-12-11; entscheidet K1):
+    - Schüsse gehen durch kein Hindernis. Das Landmark-Feld
+      `cover: "low"` hat keine Spielwirkung und soll entfernt werden
+      (offen).
+    - Über Hindernisse im Spielfeld springt man, über den Außenrand nie,
+      ebenso nie über hohe Einzelobjekte wie die Helix-Kuppeln. Was
+      überspringbar ist, muss logisch und leicht lesbar sein.
+    - Kollision soll der gezeichneten Form folgen, z. B. rund bei runden
+      Objekten (offen; die Engine kennt bisher nur Rechtecke).
+    - Behoben 2026-12-11: Auf Temple (54 von 54 simulierten Sprüngen) und
+      Foundry (48 von 48) landete ein gehaltener Sprung gegen die Außenwand
+      hinter ihr, außerhalb der Karte; Helix hielt. Außenwände blockieren
+      jetzt auch im Sprung.
+    - Pausiert (Owner): Helix-Kuppeln. Heute überspringbar und eckig
+      kollidierend. Bei Wiederaufnahme: runde Kollision, nicht
+      überspringbar und ein sichtbarer Hinweis, Idee des Owners: ein
+      schwarz-gelber Warnstreifen entlang der Kuppelkontur. Möglicherweise
+      ist die Stelle auch schlicht ungünstig entworfen.
 
 ## Phase 6 – Karriereausbau, Variante B
 
